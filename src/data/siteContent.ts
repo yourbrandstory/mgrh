@@ -142,18 +142,18 @@ export const settings: SiteSettings = {
   opd_hours_morning: '09:00 am – 01:00 pm',
   opd_hours_evening: '04:00 pm – 06:00 pm',
   casualty_hours: 'Open 24 hours',
-  logo_url: '/images/00-shared/logo.png',
+  logo_url: '/images/logo.webp',
   hero_title: 'Quality healthcare, provided free of charge.',
   hero_subtitle:
     'Comprehensive healthcare for the local and rural population and tourists, with consultations, diagnostic tests, medication and hospital stay provided free of charge under one roof.',
-  hero_image_url: '/images/01-home/home-hero-doctors.png',
+  hero_image_url: '/images/home-hero-doctors.webp',
   about_eyebrow: 'About the hospital',
   about_title: 'A legacy of healthcare since 1914.',
   about_text:
     'Shri Moraji Gokuldas donated the building to the Central Government in 1914. Custody has passed through the Zilla Parishad, the municipal council and the Government of Maharashtra. In February 2019, a tripartite agreement was signed by the Health Ministry, the Government of Maharashtra, the Red Cross Society and Bel-Air.',
   about_text_2:
     'Medical investigations, treatment and operations, hospital stay and medicines are provided free of cost.',
-  about_image_url: '/images/02-about/about-who-we-are-hospital-front.png',
+  about_image_url: '/images/02-about/about-who-we-are-hospital-front.webp',
   about_image_caption: 'The hospital on Mahabaleshwar - Medha Road',
   founded_year: 1914,
   promise_text:
@@ -182,7 +182,7 @@ export const settings: SiteSettings = {
   footer_free_note: 'All consultations, tests, medicines and stays are free of charge.',
   emergency_strip_title: 'In an emergency, come straight in.',
   emergency_strip_text: 'Casualty is open 24 hours, every day. No appointment needed.',
-  stats_background_url: '/images/01-home/home-numbers-band-aerial.png',
+  stats_background_url: '/images/01-home/home-numbers-band-aerial.webp',
 };
 
 export const navItems: NavItem[] = [
@@ -218,7 +218,7 @@ export const facilities: Facility[] = [
     description:
       'The door that never closes. Triage, resuscitation and an intensive care unit with monitored beds, ventilator support and a resident officer through the night.',
     units: ['Casualty ward', 'Intensive Care Unit', 'Ambulance service'],
-    image_url: '/images/hospital-building.jpg',
+    image_url: '/images/hospital-building.webp',
     show_on_home: true,
     sort_order: 1,
   },
@@ -229,7 +229,7 @@ export const facilities: Facility[] = [
     description:
       'A major theatre for abdominal, orthopaedic and obstetric surgery, and a minor theatre for procedures that need sterile conditions but not a full list.',
     units: ['Major OT', 'Minor OT', 'Post-operative recovery'],
-    image_url: '/images/operation-theatre.jpg',
+    image_url: '/images/operation-theatre.webp',
     show_on_home: true,
     sort_order: 2,
   },
@@ -240,7 +240,7 @@ export const facilities: Facility[] = [
     description:
       'Antenatal visits through every trimester, supervised deliveries with round-the-clock nursing cover, and postnatal care for mother and baby before discharge.',
     units: ['Labour room', 'Antenatal clinic', 'Postnatal ward', 'Immunisation'],
-    image_url: '/images/maternity-ward.jpg',
+    image_url: '/images/maternity-ward.webp',
     show_on_home: true,
     sort_order: 3,
   },
@@ -251,7 +251,7 @@ export const facilities: Facility[] = [
     description:
       'Blood work, X-ray, sonography and 2D echo on the same campus, so the doctor who ordered a test reads the result the same visit rather than the next week.',
     units: ['Pathology Lab', 'X-ray', 'Sonography', '2D Echo', 'ECG'],
-    image_url: '/images/pathology-lab.jpg',
+    image_url: '/images/pathology-lab.webp',
     show_on_home: false,
     sort_order: 4,
   },
@@ -262,7 +262,7 @@ export const facilities: Facility[] = [
     description:
       'General consultation from nine to five, visiting specialist clinics on fixed days, and a dental chair for extractions, fillings and oral cancer screening.',
     units: ['General OPD', 'Specialist clinics', 'Dental'],
-    image_url: '/images/corridor.png',
+    image_url: '/images/corridor.webp',
     show_on_home: false,
     sort_order: 5,
   },
@@ -273,7 +273,7 @@ export const facilities: Facility[] = [
     description:
       'Separate male and female wards, a paediatric corner, and the pharmacy, linen and kitchen that keep an inpatient stay running — without a bill at the end.',
     units: ['Male ward', 'Female ward', 'Paediatric beds', 'Pharmacy'],
-    image_url: '/images/01-home/home-card-wards-support.png',
+    image_url: '/images/01-home/home-card-wards-support.webp',
     show_on_home: false,
     sort_order: 6,
   },

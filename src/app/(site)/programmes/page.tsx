@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { Fragment, useState } from 'react';
 import { introFacts, programmeGroups, programmeItems, type ProgrammeGroup } from './data';
 import styles from './programmes.module.css';
@@ -7,10 +8,10 @@ import styles from './programmes.module.css';
 const MAX_W = 1800;
 
 const GROUP_IMAGES: Record<string, string> = {
-  'Mother & Child Health': '/images/programme-mother-child-health.png',
-  'Communicable Disease Control': '/images/programme-communicable-disease-control.png',
-  'Non-Communicable Disease & Prevention': '/images/programme-non-communicable-disease-prevention.png',
-  'Community Outreach': '/images/programme-community-outreach.png',
+  'Mother & Child Health': '/images/programme-mother-child-health.webp',
+  'Communicable Disease Control': '/images/programme-communicable-disease-control.webp',
+  'Non-Communicable Disease & Prevention': '/images/programme-non-communicable-disease-prevention.webp',
+  'Community Outreach': '/images/programme-community-outreach.webp',
 };
 
 const BODY_TEXT = { fontSize: 21, lineHeight: 1.62, color: '#45605A' } as const;
@@ -141,7 +142,14 @@ function ProgramCard({
           </div>
         </div>
         <div className={styles.programImageWrap}>
-          <img src={GROUP_IMAGES[group.title]} alt={group.title} className={styles.programImage} />
+          <Image
+            src={GROUP_IMAGES[group.title]}
+            width={1600}
+            height={2143}
+            alt={group.title}
+            className={styles.programImage}
+            loading="lazy"
+          />
         </div>
       </div>
     </div>
@@ -165,11 +173,14 @@ export default function ProgrammesPage() {
           }}
         />
         <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
-          <img
-            src="/images/programmes-hero-clinic.png"
+          <Image
+            src="/images/programmes-hero-clinic.webp"
+            width={1600}
+            height={533}
             alt=""
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '78% 30%', display: 'block' }}
-          />
+          
+            priority/>
         </div>
         <div
           className="siteBannerOverlay"

@@ -37,8 +37,8 @@ export function Header({ logoHeight = 140 }: { logoHeight?: number }) {
   return (
     <header style={headerStyle}>
       <div style={containerStyle}>
-        <Link href="/" style={{ display: 'block', flex: '0 0 auto' }} aria-label="Morarji Gokuldas Rural Hospital — home">
-          <img src="/images/00-shared/logo.png" alt="Morarji Gokuldas Rural Hospital" style={logoStyle} />
+        <Link href="/" style={{ display: 'block', flex: '0 0 auto' }} aria-label="Morarji Gokuldas Rural Hospital ï¿½ home">
+          <img src="/images/logo.webp" alt="Morarji Gokuldas Rural Hospital" style={logoStyle} />
         </Link>
         <nav style={navStyle}>
           <div style={navListStyle}>

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { giveWays, roles } from './data';
 import styles from './support.module.css';
 
@@ -8,7 +9,10 @@ export default function SupportPage() {
       <section data-sec="s0" style={{ position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, zIndex: 0, background: 'linear-gradient(100deg, #10A08A 0%, #14A695 34%, #1BAAA8 66%, #2BB2C4 100%)' }} />
         <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
-          <img src="/images/support-hero.png" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 68%', display: 'block' }} />
+          <Image src="/images/support-hero.webp"
+            width={1024}
+            height={1024} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 68%', display: 'block' }}
+            priority/>
         </div>
         <div className="siteBannerOverlay" style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(90deg, rgba(3,96,84,0.93) 0%, rgba(4,110,100,0.82) 38%, rgba(10,140,140,0.38) 68%, rgba(69,184,204,0.08) 100%)' }} />
         <div style={{ position: 'absolute', zIndex: 2, right: -120, top: -160, width: 520, height: 520, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 68%)', animation: 'mgBloom 18s ease-in-out infinite' }} />
@@ -44,7 +48,10 @@ export default function SupportPage() {
         <div className={styles.introGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))', gap: 56, alignItems: 'start' }}>
           <div>
             <div style={{ borderTop: '4px solid #E1332A', overflow: 'hidden', background: '#EEF3F1', aspectRatio: '16/9', maxWidth: 640 }}>
-              <img src="https://lh3.googleusercontent.com/d/1MEkfPPsG9jXEdCctJd7dlRtqva3N0H9f" alt="The hospital campus at Mahabaleshwar, seen from above" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <Image src="/images/campus-aerial.webp"
+                width={1600}
+                height={900} alt="The hospital campus at Mahabaleshwar, seen from above" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            loading="lazy"/>
             </div>
             <div style={{ margin: '11px 2px 0', fontSize: 17, color: '#5A6A66', maxWidth: 640 }}>The campus at Mahabaleshwar, Medha Road</div>
           </div>

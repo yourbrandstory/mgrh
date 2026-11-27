@@ -14,7 +14,7 @@ export default function SupportPage() {
 
   return (
     <>
-      <PageHero src="/images/07-support/support-hero.png" />
+      <PageHero src="/images/support-hero.webp" />
       <section className="bg-white">
         <Container className="pt-[46px] pb-[60px]">
           <div className="mb-6 text-[15px] font-medium text-muted">
@@ -50,7 +50,7 @@ export default function SupportPage() {
               <div>
                 <div className="aspect-[16/9] max-w-[640px] overflow-hidden border-t-4 border-emergency bg-surface">
                   <img
-                    src="/images/07-support/support-why-we-need-you-aerial.png"
+                    src="/images/07-support/support-why-we-need-you-aerial.webp"
                     alt="The hospital campus at Mahabaleshwar, seen from above"
                     className="block h-full w-full object-cover"
                   />

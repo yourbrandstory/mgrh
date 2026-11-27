@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { aboutSections, historyItems, historyPills, whyCards } from './data';
 import styles from './about.module.css';
@@ -262,8 +263,10 @@ export default function AboutView() {
             overflow: 'hidden',
           }}
         >
-          <img
-            src="/images/about-hero-aerial.png"
+          <Image
+            src="/images/about-hero-aerial.webp"
+            width={652}
+            height={485}
             alt=""
             style={{
               width: '100%',
@@ -274,7 +277,8 @@ export default function AboutView() {
               animation: 'mgPan 28s ease-in-out infinite',
               willChange: 'transform',
             }}
-          />
+          
+            priority/>
         </div>
         <div
           className="siteBannerOverlay"
@@ -401,11 +405,14 @@ export default function AboutView() {
           </div>
           <div>
             <div style={{ maxWidth: 695, overflow: 'hidden', background: '#EEF3F1', borderTop: '4px solid #E1332A' }}>
-              <img
-                src="/images/about-hospital-front.png"
+              <Image
+                src="/images/about-hospital-front.webp"
+                width={695}
+                height={487}
                 alt="The renovated hospital building, Mahabaleshwar"
                 style={{ width: '100%', maxWidth: 695, display: 'block' }}
-              />
+              
+            loading="lazy"/>
             </div>
             <div style={{ margin: '11px 2px 0', fontSize: 18, color: '#5A6A66' }}>Renovated Hospital Building in 2019</div>
           </div>
@@ -791,8 +798,10 @@ export default function AboutView() {
         >
           <div>
             <div style={{ borderTop: '4px solid #E1332A', overflow: 'hidden', background: '#EEF3F1', aspectRatio: '16 / 10' }}>
-              <img
-                src="https://lh3.googleusercontent.com/d/1MEkfPPsG9jXEdCctJd7dlRtqva3N0H9f"
+              <Image
+                src="/images/campus-aerial.webp"
+                width={1600}
+                height={900}
                 alt="Close aerial view of the hospital building"
                 style={{
                   width: '100%',
@@ -802,7 +811,8 @@ export default function AboutView() {
                   display: 'block',
                   animation: 'mgPan 28s ease-in-out infinite',
                 }}
-              />
+              
+            loading="lazy"/>
             </div>
             <div style={{ margin: '11px 2px 0', fontSize: 17, color: '#5A6A66' }}>The hospital building, seen from above</div>
           </div>
@@ -815,11 +825,14 @@ export default function AboutView() {
             </p>
           </div>
           <div>
-            <img
-              src="/images/about-map-full.png"
+            <Image
+              src="/images/about-map-full.webp"
+              width={360}
+              height={282}
               alt="Map of Maharashtra showing Mumbai, Pune, Mahabaleshwar and Satara"
               style={{ width: '100%', maxWidth: 360, display: 'block' }}
-            />
+            
+            loading="lazy"/>
             <div style={{ margin: '11px 2px 0', fontSize: 17, color: '#5A6A66' }}>
               Mahabaleshwar sits in Satara District, south of Pune
             </div>

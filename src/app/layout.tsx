@@ -6,11 +6,11 @@ export const metadata: Metadata = {
   title: 'Morarji Gokuldas Rural Hospital, Mahabaleshwar | Free Healthcare Since 1914',
   description:
     'A 30-bed government rural hospital in Mahabaleshwar. Consultation, diagnostic tests, medicines and hospital stay — free of charge, for everyone. Casualty open 24 hours.',
-  icons: { icon: '/images/00-shared/logo.png' },
+  icons: { icon: '/images/logo.webp' },
   openGraph: {
     title: 'Morarji Gokuldas Rural Hospital, Mahabaleshwar',
     description: 'Quality healthcare, provided free of charge — since 1914.',
-    images: ['/images/hospital-building.jpg'],
+    images: ['/images/hospital-building.webp'],
   },
 };
 

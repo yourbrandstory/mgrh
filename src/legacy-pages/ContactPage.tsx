@@ -23,7 +23,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero src="/images/08-contact/contact-hero.png" />
+      <PageHero src="/images/contact-hero.webp" />
       <section className="bg-white">
         <Container className="pt-[46px] pb-[60px]">
           <div className="mb-6 text-[15px] font-medium text-muted">
@@ -51,7 +51,7 @@ export default function ContactPage() {
             <div>
               <div className="mb-3 aspect-[693/484] overflow-hidden border-t-4 border-emergency bg-surface">
                 <img
-                  src="/images/08-contact/contact-reach-hospital-building.png"
+                  src="/images/08-contact/contact-reach-hospital-building.webp"
                   alt="The hospital building at Mahabaleshwar"
                   className="block h-full w-full object-cover"
                 />
@@ -91,7 +91,7 @@ export default function ContactPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <img
-              src="/images/08-contact/contact-aerial-lightbox.png"
+              src="/images/08-contact/contact-aerial-lightbox.webp"
               alt="Aerial view of Morarji Gokuldas Rural Hospital among the trees"
               className="block h-auto w-full"
             />

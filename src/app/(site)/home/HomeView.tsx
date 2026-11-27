@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { centres, glance, support } from './data';
 import styles from './home.module.css';
@@ -184,12 +185,15 @@ export default function HomeView() {
       {/* ===== HERO ===== */}
       <section id="top" style={{ position: 'relative', overflow: 'hidden', background: '#EAF6F3' }}>
         <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
-          <img
-            src="/images/home-hero-doctors.png"
+          <Image
+            src="/images/home-hero-doctors.webp"
+            width={1600}
+            height={800}
             alt=""
             className={styles.heroPhoto}
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '72% 64%', display: 'block' }}
-          />
+          
+            priority/>
         </div>
         <div
           style={{
@@ -374,11 +378,14 @@ export default function HomeView() {
           <div>
             <div style={{ position: 'relative', maxWidth: 760 }}>
               <div style={{ borderTop: '4px solid #E1332A', overflow: 'hidden', background: '#EEF3F1', aspectRatio: '4 / 3' }}>
-                <img
-                  src="/images/contact-building.png"
+                <Image
+                  src="/images/contact-building.webp"
+                  width={693}
+                  height={484}
                   alt="The hospital building on Medha Road"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                />
+                
+            loading="lazy"/>
               </div>
               <div
                 className={styles.statBadge}
@@ -423,7 +430,7 @@ export default function HomeView() {
           style={{
             position: 'absolute',
             inset: 0,
-            backgroundImage: "url('/images/contact-aerial.png')",
+            backgroundImage: "url('/images/contact-aerial.webp')",
             backgroundSize: 'cover',
             backgroundPosition: 'center',
             opacity: 0.18,

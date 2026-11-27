@@ -45,14 +45,14 @@ export const historyItems: HistoryItem[] = [
   {
     year: '1914',
     text: 'Shri Moraji Gokuldas donated the Hospital Building to the Central Government in 1914.',
-    img: '/images/about-foundation-stone.png',
+    img: '/images/about-foundation-stone.webp',
     ratio: '432 / 285',
     caption: 'Foundation stone, laid 22nd May 1914',
   },
   {
     year: '1914-62',
     text: 'The Hospital was run by the Central Government under the name of “Moraji Gokuldas General Hospital” till 1962.',
-    img: '/images/about-building.png',
+    img: '/images/about-building.webp',
     ratio: '613 / 345',
     caption: 'The original hospital building, donated in 1914',
   },
@@ -71,7 +71,7 @@ export const historyItems: HistoryItem[] = [
   {
     year: '2019 - present',
     text: 'In February 2019, a tripartite agreement was signed by Health Ministry, Government of Maharashtra, the Red Cross Society and Bel-Air.',
-    img: '/images/about-building-new.png',
+    img: '/images/about-building-new.webp',
     ratio: '515 / 216',
     caption: 'The hospital today, after renovation',
   },

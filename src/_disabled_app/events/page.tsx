@@ -82,7 +82,7 @@ export default async function EventsPage({
     <>
       {result.preview && <DraftBanner />}
       <PageHero
-        src="/images/06-events/events-hero-banner.jpg"
+        src="/images/events-hero-banner.webp"
         credit={{
           label: 'Photo by LuAnn Hunt on Unsplash',
           href: 'https://unsplash.com/@luann_hunt',

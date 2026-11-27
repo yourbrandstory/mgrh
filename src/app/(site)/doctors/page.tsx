@@ -28,7 +28,7 @@ function toItem(
   };
 }
 
-const ARUNA_IMAGE_URL = 'https://lh3.googleusercontent.com/d/1914sgMI0JeHsLvGtUu01v533m8I2Iesn';
+const ARUNA_IMAGE_URL = '/images/doctor-aruna.webp';
 
 function withProfileOverride(doctor: DoctorItem): DoctorItem {
   if (doctor.name === 'Dr. Aruna Prashant Rasal') {

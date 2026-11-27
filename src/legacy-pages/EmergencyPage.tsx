@@ -23,7 +23,7 @@ export default function EmergencyPage() {
 
   return (
     <>
-      <PageHero src="/images/09-emergency/emergency-hero.png" />
+      <PageHero src="/images/emergency-hero.webp" />
       <section className="bg-[#FDF1F0]">
         <Container className="pt-[46px] pb-[60px]">
           <div className="mb-6 text-[15px] font-medium text-muted">

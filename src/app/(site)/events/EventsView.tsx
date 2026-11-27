@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { tagStyle, type EventItem } from './data';
 import styles from './events.module.css';
@@ -97,11 +98,14 @@ export default function EventsView({ items, filters }: { items: EventItem[]; fil
           }}
         />
         <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
-          <img
-            src="/images/events-hero-banner.jpg"
+          <Image
+            src="/images/events-hero-banner.webp"
+            width={1600}
+            height={1067}
             alt=""
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-          />
+          
+            priority/>
         </div>
         <div
           style={{
@@ -301,6 +305,10 @@ export default function EventsView({ items, filters }: { items: EventItem[]; fil
                     <img
                       src={cover}
                       alt=""
+                      width={1200}
+                      height={900}
+                      loading="lazy"
+                      decoding="async"
                       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                     />
                   ) : (
@@ -478,6 +486,10 @@ export default function EventsView({ items, filters }: { items: EventItem[]; fil
                         <img
                           src={s.url}
                           alt=""
+                          width={1200}
+                          height={900}
+                          loading="lazy"
+                          decoding="async"
                           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                         />
                       ) : (

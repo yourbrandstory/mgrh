@@ -52,11 +52,11 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-screen grid-cols-1 lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-[#0B4F45] px-[60px] py-14 text-white lg:flex lg:flex-col lg:justify-between">
-        <img src="/images/admin-login.png" alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" />
+        <img src="/images/admin-login.webp" alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" />
         <div className="absolute inset-0 bg-gradient-to-br from-[#08463E]/40 to-[#063A34]/95" />
         <div className="relative flex items-center gap-[14px]">
           <div className="rounded-xl bg-white px-3 py-2">
-            <img src="/images/00-shared/logo.png" alt="MGRH" className="block h-[54px] w-auto" />
+            <img src="/images/logo.webp" alt="MGRH" className="block h-[54px] w-auto" />
           </div>
         </div>
         <div className="relative max-w-[520px]">

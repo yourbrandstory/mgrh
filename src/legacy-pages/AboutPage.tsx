@@ -30,7 +30,7 @@ export default function AboutPage() {
 <div style={{ position: 'absolute', inset: '0px', zIndex: '0', background: 'rgb(39, 160, 142)' }}>
 </div>
 <div style={{ position: 'absolute', inset: '0px 0px 0px 46%', zIndex: '1', overflow: 'hidden', maskImage: 'linear-gradient(90deg, transparent 0%, rgb(0, 0, 0) 30%)' }}>
-<img src={'/images/about-hero-aerial.png'} alt={''} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%', display: 'block', animation: '28s ease-in-out 0s infinite normal none running mgPan', willChange: 'transform' }} />
+<img src={'/images/about-hero-aerial.webp'} alt={''} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%', display: 'block', animation: '28s ease-in-out 0s infinite normal none running mgPan', willChange: 'transform' }} />
 </div>
 <div style={{ position: 'absolute', inset: '0px', zIndex: '2', background: 'linear-gradient(90deg, rgba(38, 160, 142, 0.82) 0%, rgba(42, 166, 149, 0.74) 34%, rgba(46, 172, 156, 0.6) 50%, rgba(50, 178, 162, 0.42) 62%, rgba(36, 164, 150, 0.18) 72%, rgba(36, 164, 150, 0) 82%, rgba(36, 164, 150, 0) 100%)' }}>
 </div>
@@ -66,7 +66,7 @@ export default function AboutPage() {
 </div>
 <div>
 <div style={{ maxWidth: '695px', overflow: 'hidden', background: 'rgb(238, 243, 241)', borderTop: '4px solid rgb(225, 51, 42)' }}>
-<img src={'/images/about-hospital-front.png'} alt={'The renovated hospital building, Mahabaleshwar'} style={{ width: '100%', maxWidth: '695px', display: 'block' }} />
+<img src={'/images/about-hospital-front.webp'} alt={'The renovated hospital building, Mahabaleshwar'} style={{ width: '100%', maxWidth: '695px', display: 'block' }} />
 </div>
 <div style={{ margin: '11px 2px 0px', fontSize: '18px', color: 'rgb(90, 106, 102)' }}>Renovated Hospital Building in 2019</div>
 </div>
@@ -170,7 +170,7 @@ export default function AboutPage() {
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(330px, 1fr))', gap: '44px', alignItems: 'start' }}>
 <div>
 <div style={{ borderTop: '4px solid rgb(225, 51, 42)', overflow: 'hidden', background: 'rgb(238, 243, 241)', aspectRatio: '16 / 10' }}>
-<img src={'/images/about-hospital-zoom.png'} alt={'Close aerial view of the hospital building'} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 55%', display: 'block', animation: '28s ease-in-out 0s infinite normal none running mgPan' }} />
+<img src={'/images/about-hospital-zoom.webp'} alt={'Close aerial view of the hospital building'} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 55%', display: 'block', animation: '28s ease-in-out 0s infinite normal none running mgPan' }} />
 </div>
 <div style={{ margin: '11px 2px 0px', fontSize: '17px', color: 'rgb(90, 106, 102)' }}>The hospital building, seen from above</div>
 </div>
@@ -224,7 +224,7 @@ export default function AboutPage() {
 </div>
 </div>
 <div>
-<img src={'/images/about-map-full.png'} alt={'Map of Maharashtra showing Mumbai, Pune, Mahabaleshwar and Satara'} style={{ width: '100%', maxWidth: '360px', display: 'block' }} />
+<img src={'/images/about-map-full.webp'} alt={'Map of Maharashtra showing Mumbai, Pune, Mahabaleshwar and Satara'} style={{ width: '100%', maxWidth: '360px', display: 'block' }} />
 <div style={{ margin: '11px 2px 0px', fontSize: '17px', color: 'rgb(90, 106, 102)' }}>Mahabaleshwar sits in Satara District, south of Pune</div>
 </div>
 </div>

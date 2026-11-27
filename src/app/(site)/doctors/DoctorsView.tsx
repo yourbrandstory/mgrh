@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import type { DoctorItem, SupportRow } from './data';
 import styles from './doctors.module.css';
@@ -30,11 +31,14 @@ export default function DoctorsView({
           }}
         />
         <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
-          <img
-            src="/images/doctors-hero.png"
+          <Image
+            src="/images/doctors-hero.webp"
+            width={235}
+            height={177}
             alt=""
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 40%', display: 'block' }}
-          />
+          
+            priority/>
         </div>
         <div
           className="siteBannerOverlay"
@@ -127,11 +131,14 @@ export default function DoctorsView({
               </p>
             </div>
             <div className={styles.heroTeamWrap}>
-              <img
-                src="https://lh3.googleusercontent.com/d/1HaJ7WP0PmPjFhl4WM0e65ibhyxBJsYpg"
+              <Image
+                src="/images/doctors-team.webp"
+                width={1600}
+                height={1140}
                 alt="The Morarji Gokuldas Rural Hospital medical team"
                 className={styles.heroTeamImage}
-              />
+              
+            priority/>
             </div>
           </div>
         </div>
@@ -236,6 +243,10 @@ export default function DoctorsView({
                   <img
                     src={d.imageUrl}
                     alt={d.imageAlt || d.name}
+                width={146}
+                height={146}
+                loading="lazy"
+                    decoding="async"
                     style={{
                       width: 146,
                       height: 146,

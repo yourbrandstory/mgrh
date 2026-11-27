@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { contactDetails, contactHours, type ContactDetailIcon } from './data';
 import styles from './contact.module.css';
@@ -66,7 +67,10 @@ export default function ContactPage() {
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(100deg, #10A08A 0%, #14A695 34%, #1BAAA8 66%, #2BB2C4 100%)' }} />
         <div style={{ position: 'absolute', inset: 0, background: '#48A8A2' }} />
         <div className={styles.heroArt} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: '52%', overflow: 'hidden' }}>
-          <img src="/images/contact-hero.png" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 52%', display: 'block' }} />
+          <Image src="/images/contact-hero.webp"
+            width={1199}
+            height={1102} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 52%', display: 'block' }}
+            priority/>
         </div>
         <div className="siteBannerOverlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(3,96,84,0.72) 0%, rgba(4,110,100,0.62) 36%, rgba(10,140,140,0.28) 68%, rgba(69,184,204,0) 100%)' }} />
         <div className={styles.heroGrid} style={{ position: 'relative', zIndex: 2, maxWidth: 1800, margin: '0 auto', padding: '52px var(--page-pad) 76px', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(320px, 400px)', gap: 60, alignItems: 'center' }}>
@@ -112,7 +116,10 @@ export default function ContactPage() {
 
           <div>
             <div style={{ borderTop: '4px solid #E1332A', overflow: 'hidden', background: '#EEF3F1', aspectRatio: '693/484' }}>
-              <img src="https://lh3.googleusercontent.com/d/18bVQDDXMpI2c53AHnWUuekjI0HU6w9oS" alt="The hospital building at Mahabaleshwar" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <Image src="/images/contact-hospital.webp"
+                width={1600}
+                height={900} alt="The hospital building at Mahabaleshwar" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            loading="lazy"/>
             </div>
             <div style={{ margin: '11px 2px 0', fontSize: 17, color: '#5A6A66' }}>The hospital on Medha Road, Mahabaleshwar</div>
 
@@ -165,7 +172,10 @@ export default function ContactPage() {
           onClick={() => setAerialOpen(false)}
           style={{ position: 'fixed', inset: 0, zIndex: 150, background: '#04302A', overflow: 'hidden', animation: 'mgFade 0.3s ease', cursor: 'zoom-out' }}
         >
-          <img src="https://lh3.googleusercontent.com/d/1dfEfLV-pjwTAKovYxWtpNRRoHEPTiqS5" alt="The hospital campus at Mahabaleshwar, seen from above" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', animation: 'mgAerial 40s ease-in-out infinite' }} />
+          <Image src="/images/contact-aerial-view.webp"
+            width={1600}
+            height={901} alt="The hospital campus at Mahabaleshwar, seen from above" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', animation: 'mgAerial 40s ease-in-out infinite' }}
+            priority/>
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(4,52,45,0.62) 0%, rgba(4,52,45,0.05) 34%, rgba(4,52,45,0.72) 100%)', pointerEvents: 'none' }} />
           <div className={styles.aerialTop} style={{ position: 'absolute', left: 0, right: 0, top: 0, padding: '34px 40px', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 24 }}>
             <div>

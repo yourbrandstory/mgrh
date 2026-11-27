@@ -58,7 +58,7 @@ const sourceGroups: {
       {
         slot: 'p-icu',
         views: [
-          { label: 'Patient under care', src: '/images/photo-icu-bed.png' },
+          { label: 'Patient under care', src: '/images/photo-icu-bed.webp' },
           { label: 'Monitoring equipment' },
           { label: 'ICU bay' },
         ],
@@ -91,7 +91,7 @@ const sourceGroups: {
     items: [
       {
         slot: 'p-path',
-        src: '/images/photo-pathology.png',
+        src: '/images/photo-pathology.webp',
         name: 'Pathology Lab',
         desc: 'The latest diagnostic methods are available and results are generated quickly and accurately with state-of-the-art instruments and equipment.',
       },
@@ -109,7 +109,7 @@ const sourceGroups: {
     items: [
       {
         slot: 'p-ot',
-        src: '/images/photo-ot-banner.png',
+        src: '/images/photo-ot-banner.webp',
         name: 'Operation Theatre (OT)',
         desc: 'Modern Operation Theatre is equipped with advanced technology equipments.',
       },
@@ -159,7 +159,7 @@ const sourceGroups: {
       },
       {
         slot: 'p-additional',
-        src: '/images/photo-corridor.png',
+        src: '/images/photo-corridor.webp',
         name: 'Additional Facilities',
         desc: 'The hospital campus has doctors and other staff quarters to ensure that medical personnel are available during medical emergencies.\n\nMeals provided for staff and patients typically include breakfast, lunch, and dinner, as well as snacks and beverages throughout the day.\n\nAmbulance services are available round the clock, every day of the week for emergency medical situations.\n\nAutoclave Room dedicated to sterilizing medical equipment, instruments, and supplies. A special device that uses high pressure steam to eliminate bacteria, viruses, fungi, and spores, ensuring that all items are sterile and safe for patient use.',
       },

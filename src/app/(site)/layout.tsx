@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -292,7 +293,10 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
     <header style={{ position: 'sticky', top: 0, zIndex: 60, background: '#FFFFFF', borderBottom: `1px solid ${variantA ? '#E0EDE9' : BORDER_LINE}` }}>
       <div className={styles.headerRow} style={{ maxWidth: 1800, margin: '0 auto', padding: '8px var(--page-pad)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
         <Link href="/" className={styles.logoLink} style={{ display: 'block', flex: '0 0 auto' }} aria-label={`${hospitalName} — home`}>
-          <img src="/images/mgrh-logo.png" alt={hospitalName} className={styles.logo} style={{ height: 84, width: 'auto', display: 'block' }} />
+          <Image src="/images/mgrh-logo.webp"
+            width={250}
+            height={220} alt={hospitalName} className={styles.logo} style={{ height: 84, width: 'auto', display: 'block' }}
+            priority/>
         </Link>
         <nav style={{ flex: '1 1 0%', minWidth: 0, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 0 }}>
           <div className={`site-nav-scroll ${styles.navLinks}`} style={{ flex: '1 1 auto', minWidth: 0, display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: 0, overflowX: 'auto', scrollbarWidth: 'none' }}>

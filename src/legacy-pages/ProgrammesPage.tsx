@@ -14,7 +14,7 @@ export default function ProgrammesPage() {
 
   return (
     <>
-      <PageHero src="/images/05-programmes/programmes-hero-clinic.png" />
+      <PageHero src="/images/programmes-hero-clinic.webp" />
       <section className="bg-white">
         <Container className="pt-[46px] pb-[60px]">
           <div className="mb-6 text-[15px] font-medium text-muted">
@@ -48,7 +48,7 @@ export default function ProgrammesPage() {
             <div>
               <div className="aspect-[4/5] overflow-hidden border-t-4 border-emergency bg-surface">
                 <img
-                  src="/images/05-programmes/programmes-community-band-town.png"
+                  src="/images/05-programmes/programmes-community-band-town.webp"
                   alt="Mahabaleshwar town from above, with the hospital's forested campus alongside"
                   className="block h-full w-full object-cover object-[50%_45%]"
                 />

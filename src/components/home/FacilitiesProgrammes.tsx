@@ -40,7 +40,7 @@ export function Facilities({ homeFacilities }: { homeFacilities?: HomeFacility[]
               href="/facilities"
               className="block w-[400px] max-w-[82vw] flex-none snap-start overflow-hidden rounded-2xl border border-line-2 bg-white text-ink transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[#BEE3DB] hover:text-ink hover:shadow-[0_22px_44px_-30px_rgba(6,80,68,0.55)]"
             >
-              <div role="img" aria-label={f.name} className="aspect-[16/10] bg-surface bg-cover bg-center" style={{ backgroundImage: `url("${f.imageUrl || '/images/hospital-building.jpg'}")` }} />
+              <div role="img" aria-label={f.name} className="aspect-[16/10] bg-surface bg-cover bg-center" style={{ backgroundImage: `url("${f.imageUrl || '/images/hospital-building.webp'}")` }} />
               <div className="flex items-baseline justify-between gap-[14px] px-6 pb-6 pt-[22px]">
                 <span className="text-[19px] font-semibold leading-[1.26] text-primary-deep md:text-[21px]">{f.name}</span>
                 <span className="flex-none text-[14px] font-semibold text-muted md:text-[15.5px]">{f.unitCountLabel}</span>

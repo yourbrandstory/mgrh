@@ -21,7 +21,7 @@ function FacilityCard({ facility }: { facility: PublicFacility }) {
     <article id={anchor(facility.name)} className="scroll-mt-[150px] overflow-hidden rounded-2xl border border-line bg-white">
       <div className="aspect-[16/10] bg-surface">
         <img
-          src={facility.coverImageUrl || '/images/hospital-building.jpg'}
+          src={facility.coverImageUrl || '/images/hospital-building.webp'}
           alt={facility.images[0]?.alt || facility.name}
           className="h-full w-full object-cover"
         />
@@ -69,7 +69,7 @@ export default async function FacilitiesPage({
   return (
     <>
       {result.preview && <DraftBanner />}
-      <PageHero src="/images/03-facilities/facilities-hero.png" />
+      <PageHero src="/images/facilities-hero.webp" />
       <section className="bg-white">
         <Container className="pt-[46px] pb-[60px]">
           <div className="mb-6 text-[15px] font-medium text-muted">

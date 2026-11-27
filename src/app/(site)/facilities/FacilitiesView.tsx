@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { openEmergencyPopup } from '../emergencyEvent';
 import { fallbackGroups, type FacilityGroup, type FacilityShot } from './data';
@@ -89,7 +90,7 @@ function ShotCarousel({ shots, slot }: { shots: FacilityShot[]; slot: string }) 
       aria-label={shot.label}
     >
       {shot.src ? (
-        <img key={shot.id} src={shot.src} alt={shot.label} className={styles.shotImage} />
+        <img key={shot.id} src={shot.src} alt={shot.label} className={styles.shotImage} width={1200} height={900} loading="lazy" decoding="async" />
       ) : (
         <div key={shot.id} className={styles.shotPlaceholder}>
           <PlaceholderTile label={shot.label} />
@@ -426,8 +427,10 @@ export default function FacilitiesView({
           }}
         />
         <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
-          <img
-            src="/images/facilities-hero.png"
+          <Image
+            src="/images/facilities-hero.webp"
+            width={1199}
+            height={856}
             alt=""
             style={{
               width: '100%',
@@ -436,7 +439,8 @@ export default function FacilitiesView({
               objectPosition: 'center 55%',
               display: 'block',
             }}
-          />
+          
+            priority/>
         </div>
         <div
           className="siteBannerOverlay"

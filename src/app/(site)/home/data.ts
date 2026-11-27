@@ -62,12 +62,12 @@ export const glance: Glance[] = [
 export const centres: Centre[] = [
   {
     name: 'Casualty & Critical Care',
-    img: 'https://lh3.googleusercontent.com/d/1AO9n17j_vtrqFWmitB0NcaCDuhm0OAXz',
+    img: '/images/home-casualty-critical-care.webp',
   },
-  { name: 'Operation Theatres', img: '/images/photo-ot-banner.png' },
-  { name: 'Maternity & Newborn', img: '/images/photo-icu-bed.png' },
-  { name: 'Dialysis', count: 'Coming Soon', img: '/images/03-facilities/facility-additional-facilities-corridor.png' },
-  { name: 'Ophthalmology', count: 'Coming Soon', img: '/images/03-facilities/facility-pathology-lab.png' },
+  { name: 'Operation Theatres', img: '/images/photo-ot-banner.webp' },
+  { name: 'Maternity & Newborn', img: '/images/photo-icu-bed.webp' },
+  { name: 'Dialysis', count: 'Coming Soon', img: '/images/03-facilities/facility-additional-facilities-corridor.webp' },
+  { name: 'Ophthalmology', count: 'Coming Soon', img: '/images/03-facilities/facility-pathology-lab.webp' },
 ];
 
 export const programmes: Programme[] = [
