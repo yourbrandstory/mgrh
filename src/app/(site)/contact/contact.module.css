@@ -3,12 +3,14 @@
   color: #0a8e7b !important;
 }
 
-.redPill:hover {
-  background: #c42a21 !important;
+.directionsBtn:hover {
+  background: #05856f !important;
 }
 
-.aerialClose:hover {
-  background: rgba(0, 0, 0, 0.42) !important;
+.mapFrame {
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .modalClose:hover {
@@ -50,10 +52,7 @@
   .detailValue {
     font-size: 18px !important;
   }
-  .page .aerialTitle {
-    font-size: 34px !important;
-  }
-  .mapFrame {
+  .mapWrap {
     height: 420px !important;
   }
 }
@@ -82,30 +81,14 @@
   .detailValue {
     font-size: 16.5px !important;
   }
-  .mapFrame {
-    height: 320px !important;
-  }
-  .mapPill {
-    font-size: 16px !important;
-    padding: 14px 18px !important;
+  .mapWrap {
+    height: 300px !important;
   }
   .emergencyBand {
     padding: 28px 22px !important;
   }
   .ctaRow {
     gap: 12px !important;
-  }
-  .page .aerialTitle {
-    font-size: 26px !important;
-  }
-  .aerialTop {
-    padding: 20px 16px !important;
-  }
-  .aerialBottom {
-    left: 16px !important;
-    right: 16px !important;
-    bottom: 24px !important;
-    gap: 14px !important;
   }
   .modalOverlay {
     padding: 20px var(--page-pad) !important;

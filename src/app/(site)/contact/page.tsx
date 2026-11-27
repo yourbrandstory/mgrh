@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-import { useEffect, useState } from 'react';
 import { contactDetails, contactHours, type ContactDetailIcon } from './data';
 import styles from './contact.module.css';
 
@@ -50,16 +49,6 @@ function DetailIcon({ kind }: { kind: ContactDetailIcon }) {
 }
 
 export default function ContactPage() {
-  const [aerialOpen, setAerialOpen] = useState(false);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setAerialOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, []);
-
   return (
     <div className={styles.page}>
       {/* ===== HERO ===== */}
@@ -142,67 +131,32 @@ export default function ContactPage() {
           <h2 style={{ fontWeight: 600, fontSize: 31, margin: 0, color: '#1F3A34' }}>Finding us</h2>
         </div>
         <p style={{ margin: '0 0 26px', fontSize: 21, lineHeight: 1.6, color: '#45605A', maxWidth: 900 }}>The hospital sits on Medha Road, a short drive from the Mahabaleshwar bus stand, with the campus set back among the trees.</p>
-        <div style={{ position: 'relative', borderRadius: 16, overflow: 'hidden', border: '1px solid #DDEEEA', background: '#EEF3F1' }}>
+        <div className={styles.mapWrap} style={{ position: 'relative', borderRadius: 16, overflow: 'hidden', border: '1px solid #DDEEEA', background: '#EEF3F1', height: 620 }}>
           <iframe
-            src="https://www.openstreetmap.org/export/embed.html?bbox=73.63%2C17.895%2C73.72%2C17.955&layer=mapnik&marker=17.9247%2C73.6577"
-            title="Map of Morarji Gokuldas Rural Hospital, Mahabaleshwar"
+            src="https://maps.google.com/maps?q=Morarji+Gokuldas+Rural+Hospital,+Mahabaleshwar&t=m&z=15&output=embed"
+            width="100%"
+            height="100%"
+            style={{ border: 0, display: 'block' }}
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Morarji Gokuldas Rural Hospital location"
             className={styles.mapFrame}
-            style={{ width: '100%', height: 620, border: 0, display: 'block' }}
           />
-          <button
-            type="button"
-            onClick={() => setAerialOpen(true)}
-            aria-label="See the aerial view"
-            className={`${styles.redPill} ${styles.mapPill}`}
-            style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', display: 'inline-flex', alignItems: 'center', gap: 11, background: '#E1332A', color: '#FFFFFF', fontFamily: 'inherit', fontWeight: 700, fontSize: 19, padding: '15px 26px', border: 'none', borderRadius: 999, cursor: 'pointer', boxShadow: '0 18px 40px -14px rgba(120,20,14,0.6)', animation: 'mgRing 2.6s ease-out infinite' }}
+        </div>
+        <div style={{ marginTop: 18 }}>
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=Morarji+Gokuldas+Rural+Hospital,+Mahabaleshwar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.directionsBtn}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: '#06A88C', color: '#FFFFFF', fontWeight: 700, fontSize: 18, padding: '14px 26px', borderRadius: 999, textDecoration: 'none' }}
           >
-            <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
-              <circle cx={12} cy={10} r={2.6} />
-            </svg>
-            See the aerial view
-          </button>
+            Get Directions
+          </a>
         </div>
         <div style={{ margin: '12px 2px 0', fontSize: 17, color: '#5A6A66' }}>Mahabaleshwar - Medha Road, District - Satara – 412 806, Maharashtra</div>
       </section>
-
-            {/* ===== AERIAL LIGHTBOX ===== */}
-      {aerialOpen && (
-        <div
-          onClick={() => setAerialOpen(false)}
-          style={{ position: 'fixed', inset: 0, zIndex: 150, background: '#04302A', overflow: 'hidden', animation: 'mgFade 0.3s ease', cursor: 'zoom-out' }}
-        >
-          <Image src="/images/contact-aerial-view.webp"
-            width={1600}
-            height={901} alt="The hospital campus at Mahabaleshwar, seen from above" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block', animation: 'mgAerial 40s ease-in-out infinite' }}
-            priority/>
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(4,52,45,0.62) 0%, rgba(4,52,45,0.05) 34%, rgba(4,52,45,0.72) 100%)', pointerEvents: 'none' }} />
-          <div className={styles.aerialTop} style={{ position: 'absolute', left: 0, right: 0, top: 0, padding: '34px 40px', display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 24 }}>
-            <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 11, fontSize: 16, fontWeight: 600, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#9FDFD6', marginBottom: 14 }}>
-                <span style={{ width: 42, height: 3, borderRadius: 2, background: '#E1332A' }} />
-                Mahabaleshwar · Satara District
-              </div>
-              <h3 className={styles.aerialTitle} style={{ fontWeight: 500, fontSize: 46, lineHeight: 1.06, margin: 0, color: '#FFFFFF', letterSpacing: '-0.03em' }}>The campus, <span style={{ fontWeight: 700 }}>from above.</span></h3>
-            </div>
-            <button
-              type="button"
-              onClick={() => setAerialOpen(false)}
-              aria-label="Close"
-              className={styles.aerialClose}
-              style={{ flex: 'none', width: 50, height: 50, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.44)', background: 'rgba(0,0,0,0.24)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-            >
-              <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.4} strokeLinecap="round" aria-hidden="true">
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            </button>
-          </div>
-          <div className={styles.aerialBottom} style={{ position: 'absolute', left: 40, right: 40, bottom: 36, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 30, flexWrap: 'wrap' }}>
-            <p style={{ margin: 0, fontSize: 21, lineHeight: 1.55, color: 'rgba(255,255,255,0.92)', maxWidth: 700 }}>Green roofs among the evergreen canopy on Medha Road — the hospital wards, theatres and OPD block sit at the centre of the frame.</p>
-            <span style={{ fontSize: '16.5px', color: 'rgba(255,255,255,0.72)' }}>Click anywhere to close</span>
-          </div>
-        </div>
-      )}
 
     </div>
   );
