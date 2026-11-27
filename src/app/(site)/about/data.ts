@@ -24,11 +24,11 @@ export interface WhyCard {
 }
 
 export const aboutSections: AboutSection[] = [
-  { label: 'Who we are', href: '#who' },
-  { label: 'Vision & Mission', href: '#vision' },
-  { label: 'Why choose us', href: '#why' },
-  { label: 'Where we are', href: '#location' },
+  { label: 'Who We Are', href: '#who' },
   { label: 'Our History', href: '#history' },
+  { label: 'Our Vision and Mission', href: '#vision' },
+  { label: 'Why Choose Us', href: '#why' },
+  { label: 'Where We Are', href: '#location' },
 ];
 
 export const locationFacts: LocationFact[] = [
@@ -86,7 +86,7 @@ export const whyCards: WhyCard[] = [
   },
   {
     number: '03',
-    title: 'Specialist Services',
+    title: 'Specialist Facilities',
     text: 'Physician, Gynaecology, Paediatrics, Orthopaedics, General Surgery, Anaesthesia and Ophthalmic services.',
   },
   {

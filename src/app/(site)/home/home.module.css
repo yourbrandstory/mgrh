@@ -28,11 +28,6 @@
   color: #ffffff !important;
 }
 
-.whatsapp:hover {
-  border-color: #0a8e7b !important;
-  color: #0a8e7b !important;
-}
-
 .facilityCard:hover {
   transform: translateY(-5px) !important;
   box-shadow: 0 30px 56px -42px rgba(6, 80, 68, 0.5) !important;
@@ -73,9 +68,155 @@
 }
 
 .supportCard:hover {
-  box-shadow: 0 30px 58px -40px rgba(6, 80, 68, 0.5) !important;
-  transform: translateY(-4px) !important;
+  box-shadow: 0 24px 46px -24px rgba(6, 80, 68, 0.34) !important;
+  transform: translateY(-6px) !important;
   color: #16413a !important;
+}
+
+.reachPhone {
+  color: #0a5f52;
+  font-size: 21px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.reachPhone:hover {
+  color: #0a8e7b !important;
+}
+
+.facilityEyebrow {
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.statCard,
+.freeStat {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.statCard:hover,
+.freeStat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 46px -30px rgba(3, 42, 36, 0.8);
+}
+
+.facilityMarqueeViewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.facilityMarqueeTrack {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  animation: mgFacilityMarquee 46s linear infinite;
+}
+
+.facilityMarqueeTrack:hover {
+  animation-play-state: paused;
+}
+
+.facilityMarqueeSet {
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+  flex: none;
+  min-width: 100vw;
+  padding-right: 22px;
+}
+
+.facilityMarqueeClone {
+  pointer-events: none;
+}
+
+@keyframes mgFacilityMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.supportSection {
+  margin-top: 82px;
+  background: #ffffff;
+  border-top: 1px solid #e6ecea;
+  padding: 72px 0 78px;
+}
+
+.supportHeading {
+  border-bottom: 1px solid #d6e7e2;
+  padding-bottom: 16px;
+  margin-bottom: 26px;
+}
+
+.supportEyebrow {
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0b7f73;
+}
+
+.supportIntro {
+  font-size: 21px;
+}
+
+.supportGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 22px;
+}
+
+.supportCardWrap {
+  opacity: 1;
+  transform: none;
+}
+
+.supportVisible .supportEyebrow {
+  animation: mgSupportFadeUp 0.6s ease forwards;
+}
+
+.supportVisible .supportHeading h2 {
+  animation: mgSupportFadeUp 0.62s ease 0.08s forwards;
+}
+
+.supportVisible .supportIntro {
+  animation: mgSupportFadeUp 0.62s ease 0.14s forwards;
+}
+
+.supportVisible .supportCardWrap {
+  animation: mgSupportCardIn 0.68s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
+}
+
+.supportVisible .supportCardWrap:nth-child(1) { animation-delay: 0.24s; }
+.supportVisible .supportCardWrap:nth-child(2) { animation-delay: 0.39s; }
+.supportVisible .supportCardWrap:nth-child(3) { animation-delay: 0.54s; }
+
+@keyframes mgSupportFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes mgSupportCardIn {
+  from { opacity: 0; transform: translateY(22px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facilityMarqueeTrack {
+    animation: none;
+  }
+  .supportVisible .supportEyebrow,
+  .supportVisible .supportHeading h2,
+  .supportVisible .supportIntro,
+  .supportVisible .supportCardWrap {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 .closeGallery:hover {
@@ -147,8 +288,10 @@
 
 @media (max-width: 767px) {
   .page h1 {
-    font-size: 34px !important;
-    line-height: 1.08 !important;
+    font-size: 32px !important;
+    line-height: 1.06 !important;
+    letter-spacing: -0.03em !important;
+    margin-bottom: 18px !important;
   }
 
   .page h2 {
@@ -168,19 +311,23 @@
   }
 
   .heroInner {
-    padding-top: 36px !important;
-    padding-bottom: 88px !important;
+    padding-top: 30px !important;
+    padding-bottom: 78px !important;
+  }
+
+  .heroPhoto {
+    object-position: 64% 32% !important;
+    transform: scale(1.06);
+    transform-origin: 60% 40%;
+  }
+
+  .heroActions {
+    gap: 10px !important;
   }
 
   .heroCurve {
-    height: 120px !important;
-    border-top-left-radius: 100% 120px !important;
-  }
-
-  .page .heroPrimary,
-  .page .heroSecondary {
-    font-size: 18px !important;
-    padding: 14px 24px !important;
+    height: 104px !important;
+    border-top-left-radius: 100% 104px !important;
   }
 
   .page .glanceGrid {

@@ -188,3 +188,135 @@
     height: 56px !important;
   }
 }
+
+.logoLink {
+  display: flex !important;
+  align-items: center;
+}
+.logo {
+  align-self: center;
+  object-fit: contain;
+}
+
+/* Slim, single-line TopBand: identical content duplicated for a seamless marquee. */
+.bandInner {
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  flex-wrap: nowrap !important;
+  overflow: hidden !important;
+}
+.bandInner .bandLeft,
+.bandInner .bandRight,
+.bandInner .bandLine {
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+}
+.bandMarquee {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: mgBandMarquee 34s linear infinite;
+}
+.bandMarqueeItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 28px;
+  flex: none;
+  min-width: 100vw;
+  padding-right: 48px;
+  white-space: nowrap;
+}
+.bandMarqueeClone {
+  pointer-events: none;
+}
+@keyframes mgBandMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.mobileFab {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .fab {
+    display: none !important;
+  }
+  .mobileFab {
+    display: flex;
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 110;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .mobileFabBtn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid #d2e8e3;
+    background: rgba(255, 255, 255, 0.97);
+    color: #0b5f55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 14px 30px -14px rgba(6, 80, 68, 0.45);
+  }
+  .mobileFabPanel {
+    width: min(320px, calc(100vw - 32px));
+    max-height: min(70vh, 540px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #dcebe7;
+    border-radius: 16px;
+    box-shadow: 0 24px 50px -22px rgba(6, 80, 68, 0.5);
+  }
+  .mobileFabGroupTitle {
+    padding: 8px 10px 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7a8c87;
+  }
+  .mobileFabLink,
+  .mobileFabEmergency {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #23423b;
+    text-decoration: none;
+  }
+  .mobileFabLink:hover {
+    background: #f1f8f6;
+  }
+  .mobileFabEmergency {
+    gap: 9px;
+    width: 100%;
+    border: 1px solid #f6d8d5;
+    background: #fdf1f0;
+    color: #9e2018;
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bandMarquee {
+    animation: none !important;
+  }
+}

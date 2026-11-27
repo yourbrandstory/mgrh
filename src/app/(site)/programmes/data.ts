@@ -8,7 +8,7 @@ export const programmeItems: ProgrammeItem[] = [
   { name: 'Maternity', desc: 'Supervised deliveries with round-the-clock nursing cover. Postnatal care for mother and newborn before discharge.' },
   { name: 'ANC Clinic', desc: 'Antenatal visits through every trimester, with blood tests, sonography and iron supplementation. High-risk pregnancies are flagged early and followed closely.' },
   { name: 'Immunization', desc: 'The full national schedule for infants and children, given on fixed clinic days. Records are maintained so no dose is missed.' },
-  { name: 'National Family Planning Control', desc: 'Counselling for couples on spacing and contraceptive options. Services and supplies are provided free of charge.' },
+  { name: 'National Family Planning Control', desc: 'Counselling for couples on spacing and contraceptive options. Facilities and supplies are provided free of charge.' },
   { name: 'National Tuberculosis (TB) Control', desc: 'Sputum testing, diagnosis and supervised treatment under the national programme. Household contacts are traced and screened.' },
   { name: 'National Leprosy (Hansen’s disease) Control', desc: 'Early detection through skin examination and community case-finding. Multidrug therapy and disability care are followed up locally.' },
   { name: 'Non-communicable Diseases Control', desc: 'Screening and continuing treatment for diabetes, hypertension and heart disease. Medication and follow-up visits at no cost.' },

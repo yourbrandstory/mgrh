@@ -5,12 +5,12 @@ export default function SupportPage() {
   return (
     <div className={styles.page}>
       {/* ===== HERO ===== */}
-      <section style={{ position: 'relative', overflow: 'hidden' }}>
+      <section data-sec="s0" style={{ position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, zIndex: 0, background: 'linear-gradient(100deg, #10A08A 0%, #14A695 34%, #1BAAA8 66%, #2BB2C4 100%)' }} />
         <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
           <img src="/images/support-hero.png" alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 68%', display: 'block' }} />
         </div>
-        <div style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(90deg, rgba(3,96,84,0.93) 0%, rgba(4,110,100,0.82) 38%, rgba(10,140,140,0.38) 68%, rgba(69,184,204,0.08) 100%)' }} />
+        <div className="siteBannerOverlay" style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(90deg, rgba(3,96,84,0.93) 0%, rgba(4,110,100,0.82) 38%, rgba(10,140,140,0.38) 68%, rgba(69,184,204,0.08) 100%)' }} />
         <div style={{ position: 'absolute', zIndex: 2, right: -120, top: -160, width: 520, height: 520, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 68%)', animation: 'mgBloom 18s ease-in-out infinite' }} />
 
         <div className={styles.heroInner} style={{ position: 'relative', zIndex: 4, maxWidth: 1800, margin: '0 auto', padding: '52px var(--page-pad) 84px' }}>
@@ -24,20 +24,30 @@ export default function SupportPage() {
                 <span style={{ cursor: 'pointer' }}>Home</span><span style={{ opacity: 0.5 }}>/</span>
                 <span style={{ color: 'rgba(255,255,255,0.6)' }}>Support Us</span>
               </div>
-              <h1 style={{ fontWeight: 500, fontSize: 62, lineHeight: 1.02, margin: 0, color: '#FFFFFF', letterSpacing: '-0.025em' }}>Support <span style={{ fontWeight: 700 }}>Us Mission</span></h1>
+              <h1 className="siteBannerTitle" style={{ fontWeight: 500, fontSize: 62, lineHeight: 1.02, margin: 0, color: '#FFFFFF', letterSpacing: '-0.025em' }}>Support <span style={{ fontWeight: 700 }}>Us</span></h1>
             </div>
           </div>
-          <p style={{ fontSize: 22, lineHeight: 1.5, color: 'rgba(255,255,255,0.92)', margin: '22px 0 0' }}>Every consultation, test and medicine here is free of charge. That is possible because of donors, volunteers and partners.</p>
+          <p style={{ fontSize: 22, lineHeight: 1.5, color: 'rgba(255,255,255,0.92)', margin: '22px 0 0' }}>
+            Every consultation, test and medicine here is free of charge.
+            <br />
+            That is possible because of donors, volunteers and partners.
+          </p>
         </div>
       </section>
 
       {/* ===== INTRODUCTION ===== */}
-      <section style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 6px' }}>
+      <section data-sec="s1" style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 6px' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, borderBottom: '1px solid #E6ECEA', paddingBottom: 14, marginBottom: 26 }}>
           <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
-          <h2 style={{ fontWeight: 600, fontSize: 31, margin: 0, color: '#1F3A34' }}>Why we need you</h2>
+          <h2 style={{ fontWeight: 600, fontSize: 31, margin: 0, color: '#1F3A34' }}>Why We Need You</h2>
         </div>
         <div className={styles.introGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))', gap: 56, alignItems: 'start' }}>
+          <div>
+            <div style={{ borderTop: '4px solid #E1332A', overflow: 'hidden', background: '#EEF3F1', aspectRatio: '16/9', maxWidth: 640 }}>
+              <img src="https://lh3.googleusercontent.com/d/1MEkfPPsG9jXEdCctJd7dlRtqva3N0H9f" alt="The hospital campus at Mahabaleshwar, seen from above" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+            </div>
+            <div style={{ margin: '11px 2px 0', fontSize: 17, color: '#5A6A66', maxWidth: 640 }}>The campus at Mahabaleshwar, Medha Road</div>
+          </div>
           <div>
             <p className={styles.introStatement} style={{ fontWeight: 500, fontSize: 30, lineHeight: 1.2, letterSpacing: '-0.015em', color: '#12564C', margin: '0 0 30px' }}>Free for every patient <span style={{ fontWeight: 700 }}>since 1914</span></p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 900 }}>
@@ -45,17 +55,11 @@ export default function SupportPage() {
               <p style={{ margin: 0, fontSize: 20, lineHeight: 1.62, color: '#4E5F5A' }}>Together, we can strengthen rural healthcare and make a lasting difference in our community.</p>
             </div>
           </div>
-          <div>
-            <div style={{ borderTop: '4px solid #E1332A', overflow: 'hidden', background: '#EEF3F1', aspectRatio: '16/9', maxWidth: 640 }}>
-              <img src="/images/contact-aerial.png" alt="The hospital campus at Mahabaleshwar, seen from above" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-            </div>
-            <div style={{ margin: '11px 2px 0', fontSize: 17, color: '#5A6A66', maxWidth: 640 }}>The campus at Mahabaleshwar, Medha Road</div>
-          </div>
         </div>
       </section>
 
       {/* ===== DONATE ===== */}
-      <section id="donate" style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 10px', scrollMarginTop: 62 }}>
+      <section data-sec="s2" id="donate" style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 10px', scrollMarginTop: 62 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, borderBottom: '1px solid #E6ECEA', paddingBottom: 16, marginBottom: 30 }}>
           <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
           <h2 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34' }}>Make a <span style={{ fontWeight: 700 }}>Donation</span></h2>
@@ -73,23 +77,23 @@ export default function SupportPage() {
                 </div>
               ))}
             </div>
-            <a href="tel:+912168260247" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: '#06A88C', color: '#FFFFFF', fontWeight: 700, fontSize: 17, padding: '14px 26px', borderRadius: 999, textDecoration: 'none' }}>Call the hospital office</a>
+            <a href="tel:+919822737195" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: '#06A88C', color: '#FFFFFF', fontWeight: 700, fontSize: 17, padding: '14px 26px', borderRadius: 999, textDecoration: 'none' }}>+91 98227 37195</a>
           </div>
           <div className={styles.donateCard} style={{ background: '#FFFFFF', border: '1px solid #DCEBE7', borderRadius: 16, padding: '32px 34px' }}>
             <h3 style={{ fontWeight: 600, fontSize: 25, margin: '0 0 10px', color: '#1F3A34' }}>Not sure how you can help?</h3>
             <p style={{ margin: '0 0 26px', fontSize: '18.5px', lineHeight: 1.6, color: '#5A6A66' }}>Call the hospital office and ask what is needed this month. It may be a donation, a few hours at a camp, or equipment the wards are waiting on.</p>
-            <a href="tel:+912168260247" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: '#06A88C', color: '#FFFFFF', fontWeight: 700, fontSize: 17, padding: '15px 28px', borderRadius: 999, whiteSpace: 'nowrap', textDecoration: 'none' }}>Call the hospital</a>
+            <a href="tel:+919822737195" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: '#06A88C', color: '#FFFFFF', fontWeight: 700, fontSize: 17, padding: '15px 28px', borderRadius: 999, whiteSpace: 'nowrap', textDecoration: 'none' }}>+91 98227 37195</a>
             <p style={{ margin: '26px 0 0', fontSize: 17, lineHeight: 1.6, color: '#6A7A76' }}>Donations to the hospital are eligible for tax exemption under Section 80G of the Income Tax Act. A receipt and exemption certificate are issued for every contribution.</p>
           </div>
         </div>
       </section>
 
       {/* ===== VOLUNTEER ===== */}
-      <section id="volunteer" style={{ background: '#F7FBFA', borderTop: '1px solid #E6EFEC', marginTop: 50, scrollMarginTop: 62 }}>
+      <section data-sec="s3" id="volunteer" style={{ background: '#F7FBFA', borderTop: '1px solid #E6EFEC', marginTop: 50, scrollMarginTop: 62 }}>
         <div style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 52px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, borderBottom: '1px solid #DCEBE7', paddingBottom: 16, marginBottom: 30 }}>
             <span style={{ width: 30, height: 4, borderRadius: 2, background: '#45B8CC', flex: 'none' }} />
-            <h2 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34' }}>WHERE YOUR <span style={{ fontWeight: 700 }}>SUPPORT HELPS</span></h2>
+            <h2 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34' }}>Where Your <span style={{ fontWeight: 700 }}>Support Helps</span></h2>
           </div>
           <p style={{ margin: '0 0 32px', fontSize: 20, lineHeight: 1.62, color: '#4E5F5A', maxWidth: 900 }}>Every contribution goes directly into care. These are the four areas where support makes the biggest difference.</p>
 

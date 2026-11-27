@@ -4,6 +4,11 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSiteContent } from '@/hooks/useSiteContent';
+import { aboutSections } from './about/data';
+import EmergencyPopup from './EmergencyPopup';
+import { openEmergencyPopup } from './emergencyEvent';
+import { fallbackGroups } from './facilities/data';
+import { programmeGroups } from './programmes/data';
 import styles from './layout.module.css';
 
 const FONT = `var(--font-dm-sans), 'DM Sans', sans-serif`;
@@ -17,6 +22,14 @@ const EMERGENCY = '#E1332A';
 const FOOTER_GRADIENT =
   'linear-gradient(122deg, rgb(5, 145, 125) 0%, rgb(9, 144, 153) 55%, rgb(47, 169, 191) 100%)';
 const FOOTER_COLOR = '#DCEDEA';
+const EMERGENCY_HELPLINE = '+91 21682 60247';
+const EMERGENCY_HELPLINE_HREF = 'tel:+912168260247';
+
+const programmeSlug = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 
 const locationIcon = (
   <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#CFEDEF" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -52,6 +65,13 @@ const alertIcon = (
   </svg>
 );
 
+const emergencyMenuIcon = (
+  <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="#9e2018" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true">
+    <circle cx={12} cy={12} r={9.5} />
+    <path d="M12 7.5v6M12 16.6v.4" />
+  </svg>
+);
+
 const phoneFilledIcon = (
   <svg width={17} height={17} viewBox="0 0 24 24" fill="#CFEDEF" aria-hidden="true">
     <path d="M6.6 2.2c.5-.1 1 .2 1.1.7l1.1 4.6c.1.4-.1.9-.5 1.1L6.4 9.8a13.5 13.5 0 0 0 7.8 7.8l1.2-1.9c.2-.4.7-.6 1.1-.5l4.6 1.1c.5.1.8.6.7 1.1-.5 2.6-2.8 4.4-5.4 4.3C9.1 21.3 2.7 14.9 2.3 7.6 2.2 5 4 2.7 6.6 2.2Z" />
@@ -78,103 +98,147 @@ const NAV_LINKS = [
   { label: 'Facilities', href: '/facilities' },
   { label: 'Doctors', href: '/doctors' },
   { label: 'Programmes', href: '/programmes' },
-  { label: 'Events', href: '/events' },
   { label: 'Support Us', href: '/support' },
   { label: 'Contact', href: '/contact' },
 ];
 
-function TopBand({ pathname }: { pathname: string }) {
-  if (pathname === '/emergency') {
-    return (
-      <div style={{ background: '#E1332A', color: '#FFFFFF' }}>
-        <div className={styles.bandInner} style={{ maxWidth: 1800, margin: '0 auto', padding: '11px var(--page-pad)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap', fontSize: '16.5px', fontWeight: 600 }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 11 }}>
-            <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#FFFFFF', animation: 'mgBlink 1.4s ease-in-out infinite' }} />
-            Casualty ward open 24 hours · no appointment, no queue, no payment
-          </span>
-          <a href={PHONE_HREF} className={styles.bandPhone} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: '#FFFFFF', fontWeight: 700, textDecoration: 'none' }}>
-            {alertBandPhoneIcon}
-            {PHONE_TEXT}
-          </a>
-        </div>
-      </div>
-    );
-  }
+const SECTION_LINKS = [
+  { label: 'Home · top', href: '/#top' },
+  ...aboutSections.map((s) => ({ label: `About · ${s.label}`, href: `/about${s.href}` })),
+  ...fallbackGroups.map((g) => ({ label: `Facilities · ${g.title}`, href: `/facilities#${g.id}` })),
+  { label: 'Doctors · our team', href: '/doctors#team' },
+  { label: 'Programmes · all', href: '/programmes#programmes' },
+  ...programmeGroups.map((g) => ({
+    label: `Programmes · ${g.title}`,
+    href: `/programmes#${programmeSlug(g.title)}`,
+  })),
+  { label: 'Support · donate', href: '/support#donate' },
+  { label: 'Support · volunteer', href: '/support#volunteer' },
+];
 
-  if (pathname === '/') {
-    return (
-      <div style={{ background: '#0B6558', color: '#FFFFFF' }}>
-        <div className={styles.bandInner} style={{ maxWidth: 1800, margin: '0 auto', padding: '11px var(--page-pad)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap', fontSize: '16.5px', fontWeight: 500 }}>
-          <span>Consultation, tests, medicines and hospital stay — free of charge, for everyone.</span>
-          <span className={styles.bandRight} style={{ display: 'inline-flex', alignItems: 'center', gap: 22, flexWrap: 'wrap' }}>
-            <span className={styles.bandSecondary} style={{ display: 'inline-flex', alignItems: 'center', gap: 22 }}>
-              <Link href="/contact" style={{ color: '#C7EDE6', textDecoration: 'none' }}>Contact</Link>
-              <Link href="/support" style={{ color: '#C7EDE6', textDecoration: 'none' }}>Support us</Link>
-            </span>
-            <a href={PHONE_HREF} className={styles.bandPhone} style={{ color: '#FFFFFF', fontWeight: 700, textDecoration: 'none' }}>{PHONE_TEXT}</a>
-          </span>
-        </div>
-      </div>
-    );
-  }
+const FOOTER_CURVE_COLORS: Record<string, string> = {
+  '/': '#FFFFFF',
+  '/about': '#FFFFFF',
+  '/facilities': '#F7FBFA',
+  '/doctors': '#F7FBFA',
+  '/programmes': '#FFFFFF',
+  '/support': '#F7FBFA',
+  '/contact': '#FFFFFF',
+  '/events': '#FFFFFF',
+  '/emergency': '#FFFFFF',
+};
 
-  if (pathname === '/contact') {
-    return (
-      <div style={{ background: BAND_BG, color: BAND_COLOR }}>
-        <div className={styles.bandInner} style={{ maxWidth: 1800, margin: '0 auto', padding: '10px var(--page-pad)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap', fontSize: '15.5px' }}>
-          <span className={styles.bandLine} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-            {locationIcon}
-            {ADDRESS_LINE}
-          </span>
-          <div className={styles.bandRight} style={{ display: 'flex', alignItems: 'center', gap: 26, flexWrap: 'wrap' }}>
-            <span className={styles.bandLine} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-              {clockIcon}
-              {OPD_CONTACT}
-            </span>
-            <a className={styles.bandSecondary} href="https://www.mgrh-mahabaleshwar.org" style={{ color: '#F0FAFB', textDecoration: 'none' }}>www.mgrh-mahabaleshwar.org</a>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  const compact = pathname === '/support' || pathname === '/programmes' || pathname === '/facilities';
-  const isFacilities = pathname === '/facilities';
-  const opd = pathname === '/about' ? OPD_ABOUT : OPD_SHORT;
-
+function BandShell({
+  background,
+  color,
+  innerStyle,
+  children,
+}: {
+  background: string;
+  color: string;
+  innerStyle: React.CSSProperties;
+  children: React.ReactNode;
+}) {
   return (
-    <div style={{ background: BAND_BG, color: BAND_COLOR }}>
-      <div className={styles.bandInner} style={{ maxWidth: 1800, margin: '0 auto', padding: '10px var(--page-pad)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap', fontSize: compact ? '15.5px' : '17.5px' }}>
-        <div className={styles.bandLeft} style={{ display: 'flex', alignItems: 'center', gap: 28, flexWrap: 'wrap' }}>
-          <span className={styles.bandLine} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-            {locationIcon}
-            {ADDRESS_LINE}
-          </span>
-          <span className={styles.bandLine} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-            {clockIcon}
-            {opd}
-          </span>
-        </div>
-        <div className={styles.bandRight} style={{ display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, color: '#FFFFFF', fontWeight: 600 }}>
-            {isFacilities ? phoneFilledIcon : phoneIcon}
-            <a href={PHONE_HREF} className={styles.bandPhone} style={{ color: '#FFFFFF', textDecoration: 'none' }}>{PHONE_TEXT}</a>
-          </span>
-          <span className={styles.bandSecondary} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
-            {mailIcon}
-            <a href={`mailto:${EMAIL_TEXT}`} style={{ color: '#F0FAFB', textDecoration: 'none' }}>{EMAIL_TEXT}</a>
-          </span>
+    <div style={{ background, color }}>
+      <div className={styles.bandInner} style={innerStyle}>
+        <div className={styles.bandMarquee}>
+          <div className={styles.bandMarqueeItem}>{children}</div>
+          <div className={`${styles.bandMarqueeItem} ${styles.bandMarqueeClone}`} aria-hidden="true">
+            {children}
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
+function TopBand({ pathname }: { pathname: string }) {
+  const baseInner = {
+    maxWidth: 1800,
+    margin: '0 auto',
+    padding: '0 var(--page-pad)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    gap: 24,
+    flexWrap: 'nowrap',
+  } as React.CSSProperties;
+
+  if (pathname === '/emergency') {
+    return (
+      <BandShell
+        background="#E1332A"
+        color="#FFFFFF"
+        innerStyle={{ ...baseInner, padding: '11px var(--page-pad)', gap: 20, fontSize: '16.5px', fontWeight: 600 }}
+      >
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 11 }}>
+          <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#FFFFFF', animation: 'mgBlink 1.4s ease-in-out infinite' }} />
+          Casualty ward open 24 hours · no appointment, no queue, no payment
+        </span>
+        <a href={EMERGENCY_HELPLINE_HREF} className={styles.bandPhone} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: '#FFFFFF', fontWeight: 700, textDecoration: 'none' }}>
+          {alertBandPhoneIcon}
+          {EMERGENCY_HELPLINE}
+        </a>
+      </BandShell>
+    );
+  }
+
+  if (pathname === '/contact') {
+    return (
+      <BandShell background={BAND_BG} color={BAND_COLOR} innerStyle={{ ...baseInner, gap: 24, fontSize: '15.5px' }}>
+        <span className={styles.bandLine} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
+          {locationIcon}
+          {ADDRESS_LINE}
+        </span>
+        <div className={styles.bandRight} style={{ display: 'flex', alignItems: 'center', gap: 26, flexWrap: 'wrap' }}>
+          <span className={styles.bandLine} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
+            {clockIcon}
+            {OPD_CONTACT}
+          </span>
+          <a className={styles.bandSecondary} href="https://www.mgrh-mahabaleshwar.org" style={{ color: '#F0FAFB', textDecoration: 'none' }}>www.mgrh-mahabaleshwar.org</a>
+        </div>
+      </BandShell>
+    );
+  }
+
+  const compact = pathname === '/' || pathname === '/support' || pathname === '/programmes' || pathname === '/facilities';
+  const isFacilities = pathname === '/' || pathname === '/facilities';
+  const opd = pathname === '/about' ? OPD_ABOUT : OPD_SHORT;
+
+  return (
+    <BandShell
+      background={BAND_BG}
+      color={BAND_COLOR}
+      innerStyle={{ ...baseInner, fontSize: compact ? '15.5px' : '17.5px' }}
+    >
+      <div className={styles.bandLeft} style={{ display: 'flex', alignItems: 'center', gap: 28, flexWrap: 'wrap' }}>
+        <span className={styles.bandLine} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
+          {locationIcon}
+          {ADDRESS_LINE}
+        </span>
+        <span className={styles.bandLine} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
+          {clockIcon}
+          {opd}
+        </span>
+      </div>
+      <div className={styles.bandRight} style={{ display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, color: '#FFFFFF', fontWeight: 600 }}>
+          {isFacilities ? phoneFilledIcon : phoneIcon}
+          <a href={PHONE_HREF} className={styles.bandPhone} style={{ color: '#FFFFFF', textDecoration: 'none' }}>{PHONE_TEXT}</a>
+        </span>
+        <span className={styles.bandSecondary} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
+          {mailIcon}
+          <a href={`mailto:${EMAIL_TEXT}`} style={{ color: '#F0FAFB', textDecoration: 'none' }}>{EMAIL_TEXT}</a>
+        </span>
+      </div>
+    </BandShell>
+  );
+}
+
 function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const variantA = pathname === '/emergency' || pathname === '/contact' || pathname === '/';
-  const showServices = pathname === '/events' || pathname === '/programmes' || pathname === '/doctors' || pathname === '/about';
-  const isContact = pathname === '/contact';
   const activeColor = variantA ? '#0A8E7B' : '#06A88C';
 
   useEffect(() => {
@@ -197,7 +261,6 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
     };
   }, [menuOpen]);
 
-  const navLabel = (label: string) => (showServices && label === 'Facilities' ? 'Services' : label);
   const navHref = (href: string) =>
     pathname === '/facilities' && href === '/facilities'
       ? '#emergency'
@@ -223,19 +286,12 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
     cursor: 'pointer',
     fontFamily: FONT,
   };
-  const emergencyIcon = variantA ? (
-    <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true">
-      <circle cx={12} cy={12} r={9.5} />
-      <path d="M12 7.5v6M12 16.6v.4" />
-    </svg>
-  ) : (
-    alertIcon
-  );
+  const emergencyIcon = alertBandPhoneIcon;
 
   return (
     <header style={{ position: 'sticky', top: 0, zIndex: 60, background: '#FFFFFF', borderBottom: `1px solid ${variantA ? '#E0EDE9' : BORDER_LINE}` }}>
       <div className={styles.headerRow} style={{ maxWidth: 1800, margin: '0 auto', padding: '8px var(--page-pad)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
-        <Link href="/" style={{ display: 'block', flex: '0 0 auto' }} aria-label={`${hospitalName} — home`}>
+        <Link href="/" className={styles.logoLink} style={{ display: 'block', flex: '0 0 auto' }} aria-label={`${hospitalName} — home`}>
           <img src="/images/mgrh-logo.png" alt={hospitalName} className={styles.logo} style={{ height: 84, width: 'auto', display: 'block' }} />
         </Link>
         <nav style={{ flex: '1 1 0%', minWidth: 0, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 0 }}>
@@ -258,29 +314,19 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
                     textDecoration: 'none',
                   }}
                 >
-                  {navLabel(item.label)}
+                  {item.label}
                 </Link>
               );
             })}
           </div>
-          {isContact ? (
-            <button
-              type="button"
-              className={`site-emergency-hover ${styles.emergencyBtn}`}
-              onClick={() => window.dispatchEvent(new Event('mgrh:open-emergency'))}
-              style={emergencyStyle}
-            >
-              {emergencyIcon} Emergency
-            </button>
-          ) : (
-            <Link
-              href={pathname === '/' ? '/emergency' : pathname === '/facilities' ? '#emergency' : PHONE_HREF}
-              className={`site-emergency-hover ${styles.emergencyBtn}`}
-              style={emergencyStyle}
-            >
-              {emergencyIcon} Emergency
-            </Link>
-          )}
+          <button
+            type="button"
+            className={`site-emergency-hover ${styles.emergencyBtn}`}
+            onClick={openEmergencyPopup}
+            style={emergencyStyle}
+          >
+            {emergencyIcon} Emergency
+          </button>
           <button
             type="button"
             className={styles.menuBtn}
@@ -312,7 +358,7 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
                 className={`${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ''}`}
                 onClick={() => setMenuOpen(false)}
               >
-                {navLabel(item.label)}
+                {item.label}
               </Link>
             );
           })}
@@ -329,6 +375,47 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   const { settings, navItems } = useSiteContent();
   const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const footerCurveColor = FOOTER_CURVE_COLORS[pathname] || '#FFFFFF';
+  const visibleNavItems = navItems.filter((item) => item.href !== '/events');
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const root = document.documentElement;
+    root.classList.add('mg-scroll-ready');
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>('main section')).filter(
+      (el, index) => index > 0 && !el.hasAttribute('data-sec') && !el.hasAttribute('data-mg-reveal'),
+    );
+    nodes.forEach((el, index) => {
+      el.setAttribute('data-mg-reveal', '');
+      el.style.setProperty('--mg-reveal-delay', `${Math.min(index, 5) * 45}ms`);
+    });
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('mg-revealed');
+          io.unobserve(entry.target);
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    );
+    nodes.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [pathname]);
 
   return (
     <div style={{ fontFamily: FONT, color: INK, background: '#FFFFFF', minHeight: '100vh' }}>
@@ -346,68 +433,13 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             left: 0,
             width: '100%',
             height: 110,
-            background: '#FFFFFF',
+            background: footerCurveColor,
             clipPath: 'ellipse(130% 100% at 50% 0%)',
             zIndex: 1,
           }}
           aria-hidden="true"
         />
         <div className={styles.footerInner} style={{ position: 'relative', zIndex: 2, maxWidth: 1800, margin: '0 auto', padding: '118px var(--page-pad) 0' }}>
-          <div className={styles.footerBanner} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap', background: 'rgba(255, 255, 255, 0.12)', border: `1px solid rgba(255, 255, 255, 0.26)`, borderRadius: 16, padding: '22px 28px', marginBottom: 52 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <span
-                style={{
-                  width: 12,
-                  height: 12,
-                  borderRadius: '50%',
-                  background: '#FFFFFF',
-                  boxShadow: `rgba(225, 51, 42, 0.5) 0px 0px 0px 5px`,
-                  flex: '0 0 auto',
-                }}
-              />
-              <div>
-                <div style={{ fontWeight: 700, fontSize: 23, color: '#FFFFFF' }}>In an emergency, come straight in.</div>
-                <div style={{ fontSize: 18, color: FOOTER_COLOR, marginTop: 3 }}>Casualty is open 24 hours, every day. No appointment needed.</div>
-              </div>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              <a
-                href={settings.phone_href}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 10,
-                  background: EMERGENCY,
-                  color: '#FFFFFF',
-                  fontWeight: 700,
-                  fontSize: 19,
-                  padding: '13px 24px',
-                  borderRadius: '999px',
-                  textDecoration: 'none',
-                }}
-              >
-                {phoneIcon} {settings.emergency_phone}
-              </a>
-              <Link
-                href="/emergency"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 10,
-                  background: '#FFFFFF',
-                  color: '#0E7D6B',
-                  fontWeight: 700,
-                  fontSize: 19,
-                  padding: '13px 24px',
-                  borderRadius: '999px',
-                  textDecoration: 'none',
-                }}
-              >
-                Emergency information
-              </Link>
-            </div>
-          </div>
-
           <div className={styles.footerGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 44, paddingBottom: 44 }}>
             <div>
               <div style={{ fontWeight: 700, fontSize: 26, lineHeight: 1.25, color: '#FFFFFF', marginBottom: 12 }}>{settings.hospital_name}</div>
@@ -429,7 +461,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <div>
               <div style={{ fontWeight: 600, fontSize: 16, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#C7EDE6', marginBottom: 16 }}>Explore</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                {navItems.slice(1).map((item) => (
+                {visibleNavItems.slice(1).map((item) => (
                   <Link key={item.href} href={item.href} className={styles.footerLink} style={{ fontSize: '18.5px', color: '#EAF7F4', textDecoration: 'none' }}>{item.label}</Link>
                 ))}
               </div>
@@ -474,6 +506,61 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           </button>
         </div>
       ) : null}
+
+      <div className={styles.mobileFab}>
+        {mobileMenuOpen ? (
+          <div className={styles.mobileFabPanel} id="site-floating-menu">
+            <div className={styles.mobileFabGroupTitle}>Pages</div>
+            {NAV_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href === pathname ? `${item.href}#top` : item.href}
+                className={styles.mobileFabLink}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <button type="button" className={styles.mobileFabEmergency} onClick={() => {
+              setMobileMenuOpen(false);
+              openEmergencyPopup();
+            }}>
+              {emergencyMenuIcon} Emergency
+            </button>
+            <div className={styles.mobileFabGroupTitle}>Sections</div>
+            {SECTION_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={styles.mobileFabLink}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        ) : null}
+        <button
+          type="button"
+          className={styles.mobileFabBtn}
+          aria-label={mobileMenuOpen ? 'Close site menu' : 'Open site menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="site-floating-menu"
+          onClick={() => setMobileMenuOpen((v) => !v)}
+        >
+          {mobileMenuOpen ? (
+            <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          ) : (
+            <svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          )}
+        </button>
+      </div>
+
+      <EmergencyPopup />
     </div>
   );
 }

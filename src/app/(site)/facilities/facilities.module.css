@@ -100,6 +100,178 @@
   }
 }
 
+.page .anchorSection[id] {
+  scroll-margin-top: var(--facilities-anchor-offset, 150px) !important;
+}
+
+.shotFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #eef3f1;
+  flex: none;
+}
+
+.shotImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: mgShotIn 0.45s ease;
+}
+
+.shotPlaceholder {
+  position: absolute;
+  inset: 0;
+  animation: mgShotIn 0.45s ease;
+}
+
+@keyframes mgShotIn {
+  from { opacity: 0.55; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.comingBadge {
+  display: inline-flex;
+  align-items: center;
+  background: #fdf1f0;
+  border: 1px solid #f6d8d5;
+  color: #9e2018;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.launchOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(9, 45, 40, 0.62);
+  backdrop-filter: blur(4px);
+  animation: mgLaunchVeil 0.22s ease;
+}
+
+.launchCard {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 42px 40px 38px;
+  box-shadow: 0 46px 96px -34px rgba(6, 50, 44, 0.7);
+  animation: mgLaunchCard 0.38s cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+.launchClose {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e0ede9;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #5a6a66;
+  cursor: pointer;
+}
+
+.launchClose:hover {
+  background: #fdf1f0;
+  border-color: #f6bdb8;
+  color: #9e2018;
+}
+
+.launchBadge {
+  display: inline-flex;
+  align-items: center;
+  background: #e8f6f3;
+  border: 1px solid #bee3db;
+  color: #0b6558;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.launchTitle {
+  margin: 0 0 14px;
+  font-size: 32px;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #0b4f45;
+}
+
+.launchBody {
+  margin: 0 0 28px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #4e5f5a;
+}
+
+.launchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 999px;
+  background: #0a8e7b;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.launchButton:hover {
+  background: #0b7f73;
+}
+
+@keyframes mgLaunchVeil {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes mgLaunchCard {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 767px) {
+  .launchCard {
+    padding: 38px 24px 30px;
+  }
+  .launchTitle {
+    font-size: 26px;
+  }
+  .launchBody {
+    font-size: 16.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shotImage,
+  .shotPlaceholder,
+  .launchOverlay,
+  .launchCard {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 479px) {
   .callBtn {
     width: 100% !important;

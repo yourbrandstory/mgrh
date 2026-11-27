@@ -144,7 +144,7 @@ const sourceGroups: {
   },
   {
     id: 'wards',
-    title: 'Wards & Support Services',
+    title: 'Wards & Support Facilities',
     blurb: 'Inpatient beds, medicines and everyday patient amenities.',
     items: [
       {

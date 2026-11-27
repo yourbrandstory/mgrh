@@ -28,6 +28,15 @@ function toItem(
   };
 }
 
+const ARUNA_IMAGE_URL = 'https://lh3.googleusercontent.com/d/1914sgMI0JeHsLvGtUu01v533m8I2Iesn';
+
+function withProfileOverride(doctor: DoctorItem): DoctorItem {
+  if (doctor.name === 'Dr. Aruna Prashant Rasal') {
+    return { ...doctor, imageUrl: ARUNA_IMAGE_URL, imageAlt: doctor.name };
+  }
+  return doctor;
+}
+
 function buildFilters(doctors: DoctorItem[], names: string[]) {
   const filters = ['All doctors'];
   for (const name of [...names, ...doctors.map((doctor) => doctor.speciality)]) {
@@ -45,7 +54,7 @@ export default async function DoctorsPage() {
   ]);
 
   const names = categories.map((category) => category.name);
-  const doctors = rows.length ? rows.map((row) => toItem(row, names)) : fallbackDoctors;
+  const doctors = (rows.length ? rows.map((row) => toItem(row, names)) : fallbackDoctors).map(withProfileOverride);
   const support: SupportRow[] = supportDb
     ? supportDb
         .filter((row) => row.title.trim())

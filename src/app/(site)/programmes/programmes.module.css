@@ -9,6 +9,44 @@
   content: attr(data-label);
 }
 
+.programGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  gap: 40px;
+  align-items: stretch;
+}
+
+.programBody {
+  min-width: 0;
+}
+
+.programImageWrap {
+  position: relative;
+  align-self: stretch;
+  min-height: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #eef3f1;
+}
+
+.programImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.campBand {
+  width: 100%;
+}
+
+.campBtn:hover {
+  background: #ffffff !important;
+  color: #0b8574 !important;
+}
+
 /* ---------- Responsive (desktop >=1280px untouched) ---------- */
 @media (max-width: 1023px) {
   .page h1 {
@@ -22,13 +60,18 @@
     font-size: 18px !important;
   }
   .introGrid,
-  .communityGrid {
+  .communityGrid,
+  .programGrid {
     grid-template-columns: 1fr !important;
     gap: 32px !important;
   }
   .communityImage {
     max-width: 520px;
     width: 100%;
+  }
+  .programImageWrap {
+    min-height: 300px;
+    order: -1;
   }
 }
 
@@ -53,12 +96,8 @@
     padding-top: 36px !important;
     padding-bottom: 48px !important;
   }
-  .groupBody {
-    padding: 26px 20px 28px !important;
-  }
-  .groupImage {
-    order: -1;
-    min-height: 220px !important;
+  .programImageWrap {
+    min-height: 220px;
   }
   .accText {
     padding: 0 16px 16px 18px !important;
@@ -71,6 +110,10 @@
 
 @media (max-width: 479px) {
   .helpBtn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  .campBtn {
     width: 100% !important;
     justify-content: center !important;
   }

@@ -8,6 +8,8 @@
   }
   :root {
   --font-dm-sans: 'DM Sans';
+  /* Height of the sticky site header. Used for hash-link offsets site-wide. */
+  --header-height: 101px;
 }
 
 /* Responsive page gutter: 26px desktop, 20px tablet, 16px phone. */
@@ -17,11 +19,50 @@
 @media (max-width: 1023px) {
   :root {
     --page-pad: 20px;
+    --header-height: 101px;
   }
 }
 @media (max-width: 767px) {
   :root {
     --page-pad: 16px;
+    --header-height: 77px;
+  }
+}
+@media (max-width: 479px) {
+  :root {
+    --header-height: 69px;
+  }
+}
+
+/* Anchor links land below the fixed header, with the heading fully visible. */
+html {
+  scroll-padding-top: var(--header-height);
+}
+[id] {
+  scroll-margin-top: var(--header-height) !important;
+}
+
+/* Site-wide, subtle scroll-based reveals for sections and cards. */
+html.mg-scroll-ready [data-mg-reveal]:not(.mg-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+[data-mg-reveal] {
+  transition:
+    opacity 0.72s ease,
+    transform 0.8s cubic-bezier(0.2, 0.8, 0.3, 1);
+  transition-delay: var(--mg-reveal-delay, 0ms);
+}
+[data-mg-reveal].mg-revealed {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.mg-scroll-ready [data-mg-reveal]:not(.mg-revealed),
+  [data-mg-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
@@ -275,3 +316,44 @@ body {
 .site-nav-hover-green:hover { color: #0a8e7b !important; }
 .site-nav-hover-teal:hover { color: #06a88c !important; }
 .site-emergency-hover:hover { background: #c42a21 !important; color: #ffffff !important; }
+
+/* ---------- Consistent page-banner title and overlay ----------
+   The Home banner is the reference: weight 500, fluid size, tight leading
+   and tracking, and the same overlay opacity stops on every banner. */
+html body h1.siteBannerTitle,
+html body h1.siteBannerTitle span {
+  font-weight: 500 !important;
+  font-size: clamp(44px, 4.6vw, 74px) !important;
+  line-height: 0.98 !important;
+  letter-spacing: -0.035em !important;
+  text-wrap: balance;
+}
+@media (max-width: 1023px) {
+  html body h1.siteBannerTitle {
+    font-size: 44px !important;
+    line-height: 1.04 !important;
+  }
+}
+@media (max-width: 767px) {
+  html body h1.siteBannerTitle {
+    font-size: 32px !important;
+    line-height: 1.08 !important;
+    letter-spacing: -0.03em !important;
+  }
+}
+.siteBannerOverlay {
+  background: linear-gradient(
+      96deg,
+      rgba(3, 96, 84, 0.94) 0%,
+      rgba(4, 110, 100, 0.88) 40%,
+      rgba(10, 140, 140, 0.5) 52%,
+      rgba(43, 178, 196, 0) 64%
+    ) !important;
+}
+
+/* Jump-to menus are desktop-only; mobile uses the floating menu button. */
+@media (max-width: 767px) {
+  [data-jump-menu] {
+    display: none !important;
+  }
+}

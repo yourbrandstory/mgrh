@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { aboutSections, historyItems, historyPills, locationFacts, whyCards } from './data';
+import { aboutSections, historyItems, historyPills, whyCards } from './data';
 import styles from './about.module.css';
 
 const MAX_W = 1800;
@@ -30,12 +30,6 @@ const whyIcons = [
   </svg>,
 ];
 
-const phoneIcon = (
-  <svg width={18} height={18} viewBox="0 0 24 24" fill="#0A8E7B" style={{ flex: 'none' }}>
-    <path d="M6.6 2.2c.5-.1 1 .2 1.1.7l1.1 4.6c.1.4-.1.9-.5 1.1L6.4 9.8a13.5 13.5 0 0 0 7.8 7.8l1.2-1.9c.2-.4.7-.6 1.1-.5l4.6 1.1c.5.1.8.6.7 1.1-.5 2.6-2.8 4.4-5.4 4.3C9.1 21.3 2.7 14.9 2.3 7.6 2.2 5 4 2.7 6.6 2.2Z" />
-  </svg>
-);
-
 function SectionHead({ title }: { title: string }) {
   return (
     <div
@@ -58,6 +52,7 @@ export default function AboutView() {
   const [headerH, setHeaderH] = useState(101);
   const [barH, setBarH] = useState(96);
   const [activeId, setActiveId] = useState('');
+  const [whoExpanded, setWhoExpanded] = useState(false);
   const [seen, setSeen] = useState({ vision: false, mission: false });
   const [tl, setTl] = useState({ p: 0, shift: 0, vh: 900, viewH: 520 });
 
@@ -95,7 +90,7 @@ export default function AboutView() {
       });
       const line = headerH + barH + 40;
       let active = '';
-      ['who', 'vision', 'why', 'location', 'history'].forEach((id) => {
+      ['who', 'history', 'vision', 'why', 'location'].forEach((id) => {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) active = id;
       });
@@ -176,6 +171,8 @@ export default function AboutView() {
   }, []);
 
   const jumpBarTop = `${headerH}px`;
+  const sectionTop = `${headerH + barH + 58}px`;
+  const anchorStyle = { '--about-section-offset': sectionTop } as React.CSSProperties;
   const jumpBarTransform = showJump
     ? 'translateY(0)'
     : `translateY(-${headerH + barH + 260}px)`;
@@ -197,6 +194,7 @@ export default function AboutView() {
       {/* ===== STICKY SECTION JUMP ===== */}
       <div
         ref={jumpBarRef}
+        data-jump-menu=""
         style={{
           position: 'fixed',
           top: jumpBarTop,
@@ -254,19 +252,14 @@ export default function AboutView() {
       </div>
 
       {/* ===== HERO ===== */}
-      <section style={{ position: 'relative', overflow: 'hidden', borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}>
+      <section data-sec="s0" style={{ position: 'relative', overflow: 'hidden', borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}>
         <div style={{ position: 'absolute', inset: 0, zIndex: 0, background: '#27A08E' }} />
         <div
           style={{
             position: 'absolute',
-            top: 0,
-            bottom: 0,
-            left: '46%',
-            right: 0,
+            inset: 0,
             zIndex: 1,
             overflow: 'hidden',
-            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, #000 30%)',
-            maskImage: 'linear-gradient(90deg, transparent 0%, #000 30%)',
           }}
         >
           <img
@@ -284,12 +277,13 @@ export default function AboutView() {
           />
         </div>
         <div
+          className="siteBannerOverlay"
           style={{
             position: 'absolute',
             inset: 0,
             zIndex: 2,
             background:
-              'linear-gradient(90deg, rgba(38,160,142,0.82) 0%, rgba(42,166,149,0.74) 34%, rgba(46,172,156,0.6) 50%, rgba(50,178,162,0.42) 62%, rgba(36,164,150,0.18) 72%, rgba(36,164,150,0) 82%, rgba(36,164,150,0) 100%)',
+              'linear-gradient(90deg, rgba(3,96,84,0.72) 0%, rgba(4,110,100,0.62) 36%, rgba(10,140,140,0.28) 68%, rgba(69,184,204,0) 100%)',
           }}
         />
         <div className={styles.heroInner} style={{ position: 'relative', zIndex: 4, maxWidth: MAX_W, margin: '0 auto', padding: '52px var(--page-pad) 84px' }}>
@@ -333,6 +327,7 @@ export default function AboutView() {
               Serving Mahabaleshwar since 1914
             </div>
             <h1
+              className="siteBannerTitle"
               style={{
                 fontWeight: 500,
                 fontSize: 66,
@@ -352,23 +347,10 @@ export default function AboutView() {
       </section>
 
       {/* ===== WHO WE ARE ===== */}
-      <section id="who" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '48px var(--page-pad) 10px', scrollMarginTop: 62 }}>
+      <section data-sec="s1" id="who" className={styles.anchorSection} style={{ maxWidth: MAX_W, margin: '0 auto', padding: '48px var(--page-pad) 10px', ...anchorStyle }}>
         <div style={{ marginBottom: 34 }}>
-          <SectionHead title="Who we are" />
+          <SectionHead title="Who We Are" />
         </div>
-        <p
-          className={styles.introStatement}
-          style={{
-            fontWeight: 500,
-            fontSize: 32,
-            lineHeight: 1.2,
-            letterSpacing: '-0.015em',
-            color: '#12564C',
-            margin: '0 0 30px',
-          }}
-        >
-          Serving Mahabaleshwar <span style={{ fontWeight: 700 }}>since 1914</span>
-        </p>
         <div
           className={styles.whoGrid}
           style={{
@@ -380,23 +362,42 @@ export default function AboutView() {
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 900 }}>
             <p style={{ margin: 0, fontSize: 24, lineHeight: 1.6, color: '#4E5F5A' }}>
-              Morarji Gokuldas Rural Hospital is situated amidst the lush green landscape of Mahabaleshwar in Satara
-              District, Maharashtra. The hospital building was generously donated by Shri Morarji Gokuldas in 1914 and
-              has been serving the people of Mahabaleshwar and the surrounding villages ever since. Over the years, the
-              hospital has been administered by the Central Government, Zilla Parishad, Municipal Council, and, since
-              1988, the Government of Maharashtra.
+              Morarji Gokuldas Rural Hospital is situated amidst the lush green landscape of Mahabaleshwar in Satara District, Maharashtra. The hospital building was generously donated by Shri Morarji Gokuldas in 1914 and has been serving the people of Mahabaleshwar and the surrounding villages ever since.
             </p>
-            <p style={{ margin: 0, fontSize: 24, lineHeight: 1.6, color: '#4E5F5A' }}>
-              Following a PPP-mode agreement signed in February 2019 between the Health Ministry of the Government of
-              Maharashtra and the Indian Red Cross Society’s Bel-Air Hospital, Panchgani. The Rural Hospital has been
-              renovated and re-equipped by IRCS, Bel-Air Hospital, Panchgani.
-            </p>
-            <p style={{ margin: 0, fontSize: 24, lineHeight: 1.6, color: '#4E5F5A' }}>
-              Consultations, diagnostic tests, medicines, and inpatient care are provided free of charge under one roof
-              to the local and rural population, as well as to visitors to the region. The hospital is managed by a team
-              of qualified professionals, and the Mahabaleshwar Rural Hospital Managing Committee is headed by Mr.
-              Jayasinh Mariwala, Chairman.
-            </p>
+            {whoExpanded ? (
+              <>
+                <p style={{ margin: 0, fontSize: 24, lineHeight: 1.6, color: '#4E5F5A' }}>
+                  Over the years, the hospital has been administered by the Central Government, Zilla Parishad, Municipal Council, and, since 1988, the Government of Maharashtra.
+                </p>
+                <p style={{ margin: 0, fontSize: 24, lineHeight: 1.6, color: '#4E5F5A' }}>
+                  Following a PPP-mode agreement signed in February 2019 between the Health Ministry of the Government of Maharashtra and the Indian Red Cross Society's Bel-Air Hospital, Panchgani, the Rural Hospital has undergone significant renovation and modernisation.
+                </p>
+                <p style={{ margin: 0, fontSize: 24, lineHeight: 1.6, color: '#4E5F5A' }}>
+                  The hospital is managed by a team of qualified professionals under the leadership of Mr. Jayasingh Mariwala, Chairman of the Rural Hospital Managing Committee. Under his guidance, the hospital has been renovated and re-equipped to enhance the quality of healthcare services. It provides consultations, diagnostic tests, medicines and inpatient care, all free of charge under one roof, catering to the healthcare needs of the local and rural population as well as visitors to the region.
+                </p>
+              </>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => setWhoExpanded((v) => !v)}
+              className={styles.readMoreBtn}
+              aria-expanded={whoExpanded ? 'true' : 'false'}
+            >
+              {whoExpanded ? 'Read Less' : 'Read More'}
+              <svg
+                width={17}
+                height={17}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth={2.2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{ transform: whoExpanded ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}
+              >
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
           </div>
           <div>
             <div style={{ maxWidth: 695, overflow: 'hidden', background: '#EEF3F1', borderTop: '4px solid #E1332A' }}>
@@ -411,268 +412,16 @@ export default function AboutView() {
         </div>
       </section>
 
-      {/* ===== VISION & MISSION ===== */}
-      <section id="vision" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '48px var(--page-pad) 10px', scrollMarginTop: 62 }}>
-        <div style={{ marginBottom: 32 }}>
-          <SectionHead title="Vision & Mission" />
-        </div>
-        <div className={styles.vmGrid} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, alignItems: 'stretch' }}>
-          <div
-            ref={visionRef}
-            className={`${styles.visionCard} ${styles.vmCard}`}
-            style={{
-              position: 'relative',
-              overflow: 'hidden',
-              background: '#E8F6F3',
-              borderRadius: '20px 20px 130px 20px',
-              padding: '36px 38px 40px',
-              opacity: seen.vision ? 1 : 0,
-              transform: seen.vision ? 'none' : 'translateX(-26px)',
-              transition:
-                'opacity 0.7s ease, transform 0.75s cubic-bezier(0.22,0.85,0.28,1), box-shadow 0.35s ease',
-            }}
-          >
-            <div
-              style={{
-                position: 'absolute',
-                right: -40,
-                bottom: -60,
-                width: 220,
-                height: 220,
-                borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(6,168,140,0.14) 0%, rgba(6,168,140,0) 70%)',
-              }}
-            />
-            <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
-              <span
-                style={{
-                  height: 6,
-                  borderRadius: 3,
-                  background: '#06A88C',
-                  width: seen.vision ? '44px' : '0px',
-                  transition: 'width 0.8s cubic-bezier(0.22,0.85,0.28,1) 0.15s',
-                }}
-              />
-              <h3 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34', whiteSpace: 'nowrap' }}>
-                Our <span style={{ fontWeight: 700 }}>VISION</span>
-              </h3>
-            </div>
-            <p style={{ position: 'relative', margin: 0, fontSize: 24, lineHeight: 1.62, color: '#23423B', maxWidth: 430 }}>
-              To be the preferred Primary Care Hospital in the region providing state-of-the-art medical facilities with
-              care and compassion
-            </p>
-          </div>
-          <div
-            ref={missionRef}
-            className={`${styles.missionCard} ${styles.vmCard}`}
-            style={{
-              position: 'relative',
-              overflow: 'hidden',
-              background: '#E4F4F6',
-              borderRadius: '20px 20px 130px 20px',
-              padding: '36px 38px 40px',
-              opacity: seen.mission ? 1 : 0,
-              transform: seen.mission ? 'none' : 'translateX(26px)',
-              transition:
-                'opacity 0.7s ease 0.12s, transform 0.75s cubic-bezier(0.22,0.85,0.28,1) 0.12s, box-shadow 0.35s ease',
-            }}
-          >
-            <div
-              style={{
-                position: 'absolute',
-                right: -40,
-                bottom: -60,
-                width: 220,
-                height: 220,
-                borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(69,184,204,0.16) 0%, rgba(69,184,204,0) 70%)',
-              }}
-            />
-            <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
-              <span
-                style={{
-                  height: 6,
-                  borderRadius: 3,
-                  background: '#45B8CC',
-                  width: seen.mission ? '44px' : '0px',
-                  transition: 'width 0.8s cubic-bezier(0.22,0.85,0.28,1) 0.27s',
-                }}
-              />
-              <h3 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34', whiteSpace: 'nowrap' }}>
-                Our <span style={{ fontWeight: 700 }}>MISSION</span>
-              </h3>
-            </div>
-            <p style={{ position: 'relative', margin: 0, fontSize: 24, lineHeight: 1.62, color: '#23423B', maxWidth: 450 }}>
-              To deliver Quality Healthcare to both the local &amp; rural population and tourists in the region, offering
-              comprehensive services including consultations, diagnostic tests, medication and hospital stay all
-              provided free of charge under one roof
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== WHY CHOOSE US ===== */}
-      <section id="why" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '56px var(--page-pad) 10px', scrollMarginTop: 62 }}>
-        <div style={{ marginBottom: 14 }}>
-          <SectionHead title="Why Choose Us?" />
-        </div>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: 24,
-            marginTop: 32,
-          }}
-        >
-          {whyCards.map((card, i) => (
-            <div
-              key={card.number}
-              className={styles.whyCard}
-              style={{
-                position: 'relative',
-                overflow: 'hidden',
-                background: '#ffffff',
-                border: '1px solid #DCEBE7',
-                borderRadius: '20px 20px 90px 20px',
-                padding: '34px 32px 40px',
-                transition: 'transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease',
-              }}
-            >
-              <div
-                style={{
-                  position: 'absolute',
-                  right: 22,
-                  top: 12,
-                  fontWeight: 700,
-                  fontSize: 84,
-                  lineHeight: 1,
-                  color: '#E8F6F3',
-                  letterSpacing: '-0.04em',
-                }}
-              >
-                {card.number}
-              </div>
-              <div
-                style={{
-                  position: 'relative',
-                  width: 60,
-                  height: 60,
-                  borderRadius: 16,
-                  background: '#E1F3EF',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginBottom: 22,
-                }}
-              >
-                {whyIcons[i]}
-              </div>
-              <h3
-                style={{
-                  position: 'relative',
-                  fontWeight: 700,
-                  fontSize: 26,
-                  lineHeight: 1.22,
-                  margin: '0 0 12px',
-                  color: '#0B4F45',
-                }}
-              >
-                {card.title}
-              </h3>
-              <p style={{ position: 'relative', margin: 0, fontSize: 21, lineHeight: 1.55, color: '#4E5F5A' }}>
-                {card.text}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ===== LOCATION ===== */}
-      <section id="location" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '50px var(--page-pad) 10px', scrollMarginTop: 62 }}>
-        <div style={{ marginBottom: 28 }}>
-          <SectionHead title="Where we are" />
-        </div>
-        <div
-          className={styles.locationGrid}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(330px, 100%), 1fr))',
-            gap: 44,
-            alignItems: 'start',
-          }}
-        >
-          <div>
-            <div style={{ borderTop: '4px solid #E1332A', overflow: 'hidden', background: '#EEF3F1', aspectRatio: '16 / 10' }}>
-              <img
-                src="/images/about-hospital-zoom.png"
-                alt="Close aerial view of the hospital building"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  objectPosition: '50% 55%',
-                  display: 'block',
-                  animation: 'mgPan 28s ease-in-out infinite',
-                }}
-              />
-            </div>
-            <div style={{ margin: '11px 2px 0', fontSize: 17, color: '#5A6A66' }}>The hospital building, seen from above</div>
-          </div>
-          <div>
-            <h3 style={{ fontWeight: 600, fontSize: 28, margin: '0 0 14px', color: '#1F3A34', lineHeight: 1.26 }}>
-              Aerial view of MORARJI GOKULDAS RURAL HOSPITAL, in Mahabaleshwar
-            </h3>
-            <p style={{ margin: '0 0 24px', fontSize: 22, lineHeight: 1.62, color: '#4E5F5A' }}>
-              Situated in the lush green landscape of Mahabaleshwar, District Satara, Maharashtra, India
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16, background: '#F1F8F6', borderRadius: 16, padding: '24px 26px' }}>
-              {locationFacts.map((fact) => (
-                <div
-                  key={fact.label}
-                  className={styles.factRow}
-                  style={{ display: 'grid', gridTemplateColumns: '130px 1fr', gap: 14, alignItems: 'baseline' }}
-                >
-                  <span
-                    style={{
-                      fontSize: 15,
-                      fontWeight: 600,
-                      letterSpacing: '0.1em',
-                      textTransform: 'uppercase',
-                      color: '#7A8C87',
-                    }}
-                  >
-                    {fact.label}
-                  </span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, fontSize: 20, lineHeight: 1.5, color: '#23423B' }}>
-                    {fact.phone ? phoneIcon : null}
-                    <span>{fact.value}</span>
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <img
-              src="/images/about-map-full.png"
-              alt="Map of Maharashtra showing Mumbai, Pune, Mahabaleshwar and Satara"
-              style={{ width: '100%', maxWidth: 360, display: 'block' }}
-            />
-            <div style={{ margin: '11px 2px 0', fontSize: 17, color: '#5A6A66' }}>
-              Mahabaleshwar sits in Satara District, south of Pune
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ===== INTRODUCTION / HISTORY ===== */}
-      <section
+      <section data-sec="s2"
         id="history"
+        className={styles.anchorSection}
         style={{
           position: 'relative',
           marginTop: 54,
           padding: '52px 0 20px',
           background: 'linear-gradient(180deg, #F4FAF8 0%, #ffffff 100%)',
-          scrollMarginTop: 62,
+          ...anchorStyle,
         }}
       >
         <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
@@ -850,8 +599,236 @@ export default function AboutView() {
         </div>
       </section>
 
+      {/* ===== VISION & MISSION ===== */}
+      <section data-sec="s3" id="vision" className={styles.anchorSection} style={{ maxWidth: MAX_W, margin: '0 auto', padding: '48px var(--page-pad) 10px', ...anchorStyle }}>
+        <div style={{ marginBottom: 32 }}>
+          <SectionHead title="Our Vision and Mission" />
+        </div>
+        <div className={styles.vmGrid} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, alignItems: 'stretch' }}>
+          <div
+            ref={visionRef}
+            className={`${styles.visionCard} ${styles.vmCard}`}
+            style={{
+              position: 'relative',
+              overflow: 'hidden',
+              background: '#E8F6F3',
+              borderRadius: '20px 20px 130px 20px',
+              padding: '36px 38px 40px',
+              opacity: seen.vision ? 1 : 0,
+              transform: seen.vision ? 'none' : 'translateX(-26px)',
+              transition:
+                'opacity 0.7s ease, transform 0.75s cubic-bezier(0.22,0.85,0.28,1), box-shadow 0.35s ease',
+            }}
+          >
+            <div
+              style={{
+                position: 'absolute',
+                right: -40,
+                bottom: -60,
+                width: 220,
+                height: 220,
+                borderRadius: '50%',
+                background: 'radial-gradient(circle, rgba(6,168,140,0.14) 0%, rgba(6,168,140,0) 70%)',
+              }}
+            />
+            <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
+              <span
+                style={{
+                  height: 6,
+                  borderRadius: 3,
+                  background: '#06A88C',
+                  width: seen.vision ? '44px' : '0px',
+                  transition: 'width 0.8s cubic-bezier(0.22,0.85,0.28,1) 0.15s',
+                }}
+              />
+              <h3 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34', whiteSpace: 'nowrap' }}>
+                Our <span style={{ fontWeight: 700 }}>Vision</span>
+              </h3>
+            </div>
+            <p style={{ position: 'relative', margin: 0, fontSize: 24, lineHeight: 1.62, color: '#23423B', maxWidth: 430 }}>
+              To be the preferred Primary Care Hospital in the region providing state-of-the-art medical facilities with
+              care and compassion
+            </p>
+          </div>
+          <div
+            ref={missionRef}
+            className={`${styles.missionCard} ${styles.vmCard}`}
+            style={{
+              position: 'relative',
+              overflow: 'hidden',
+              background: '#E4F4F6',
+              borderRadius: '20px 20px 130px 20px',
+              padding: '36px 38px 40px',
+              opacity: seen.mission ? 1 : 0,
+              transform: seen.mission ? 'none' : 'translateX(26px)',
+              transition:
+                'opacity 0.7s ease 0.12s, transform 0.75s cubic-bezier(0.22,0.85,0.28,1) 0.12s, box-shadow 0.35s ease',
+            }}
+          >
+            <div
+              style={{
+                position: 'absolute',
+                right: -40,
+                bottom: -60,
+                width: 220,
+                height: 220,
+                borderRadius: '50%',
+                background: 'radial-gradient(circle, rgba(69,184,204,0.16) 0%, rgba(69,184,204,0) 70%)',
+              }}
+            />
+            <div style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
+              <span
+                style={{
+                  height: 6,
+                  borderRadius: 3,
+                  background: '#45B8CC',
+                  width: seen.mission ? '44px' : '0px',
+                  transition: 'width 0.8s cubic-bezier(0.22,0.85,0.28,1) 0.27s',
+                }}
+              />
+              <h3 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34', whiteSpace: 'nowrap' }}>
+                <span style={{ fontWeight: 700 }}>Mission</span>
+              </h3>
+            </div>
+            <p style={{ position: 'relative', margin: 0, fontSize: 24, lineHeight: 1.62, color: '#23423B', maxWidth: 450 }}>
+              To deliver Quality Healthcare to both the local &amp; rural population and tourists in the region, offering
+              comprehensive services including consultations, diagnostic tests, medication and hospital stay all
+              provided free of charge under one roof
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== WHY CHOOSE US ===== */}
+      <section data-sec="s4" id="why" className={styles.anchorSection} style={{ maxWidth: MAX_W, margin: '0 auto', padding: '56px var(--page-pad) 10px', ...anchorStyle }}>
+        <div style={{ marginBottom: 14 }}>
+          <SectionHead title="Why Choose Us" />
+        </div>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: 24,
+            marginTop: 32,
+          }}
+        >
+          {whyCards.map((card, i) => (
+            <div
+              key={card.number}
+              className={styles.whyCard}
+              style={{
+                position: 'relative',
+                overflow: 'hidden',
+                background: '#ffffff',
+                border: '1px solid #DCEBE7',
+                borderRadius: '20px 20px 90px 20px',
+                padding: '34px 32px 40px',
+                transition: 'transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease',
+              }}
+            >
+              <div
+                style={{
+                  position: 'absolute',
+                  right: 22,
+                  top: 12,
+                  fontWeight: 700,
+                  fontSize: 84,
+                  lineHeight: 1,
+                  color: '#E8F6F3',
+                  letterSpacing: '-0.04em',
+                }}
+              >
+                {card.number}
+              </div>
+              <div
+                style={{
+                  position: 'relative',
+                  width: 60,
+                  height: 60,
+                  borderRadius: 16,
+                  background: '#E1F3EF',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginBottom: 22,
+                }}
+              >
+                {whyIcons[i]}
+              </div>
+              <h3
+                style={{
+                  position: 'relative',
+                  fontWeight: 700,
+                  fontSize: 26,
+                  lineHeight: 1.22,
+                  margin: '0 0 12px',
+                  color: '#0B4F45',
+                }}
+              >
+                {card.title}
+              </h3>
+              <p style={{ position: 'relative', margin: 0, fontSize: 21, lineHeight: 1.55, color: '#4E5F5A' }}>
+                {card.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ===== LOCATION ===== */}
+      <section data-sec="s5" id="location" className={styles.anchorSection} style={{ maxWidth: MAX_W, margin: '0 auto', padding: '50px var(--page-pad) 10px', ...anchorStyle }}>
+        <div style={{ marginBottom: 28 }}>
+          <SectionHead title="Where We Are" />
+        </div>
+        <div
+          className={styles.locationGrid}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(330px, 100%), 1fr))',
+            gap: 44,
+            alignItems: 'start',
+          }}
+        >
+          <div>
+            <div style={{ borderTop: '4px solid #E1332A', overflow: 'hidden', background: '#EEF3F1', aspectRatio: '16 / 10' }}>
+              <img
+                src="https://lh3.googleusercontent.com/d/1MEkfPPsG9jXEdCctJd7dlRtqva3N0H9f"
+                alt="Close aerial view of the hospital building"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: '50% 55%',
+                  display: 'block',
+                  animation: 'mgPan 28s ease-in-out infinite',
+                }}
+              />
+            </div>
+            <div style={{ margin: '11px 2px 0', fontSize: 17, color: '#5A6A66' }}>The hospital building, seen from above</div>
+          </div>
+          <div>
+            <h3 style={{ fontWeight: 600, fontSize: 28, margin: '0 0 14px', color: '#1F3A34', lineHeight: 1.26 }}>
+              Aerial view of MORARJI GOKULDAS RURAL HOSPITAL, in Mahabaleshwar
+            </h3>
+            <p style={{ margin: '0 0 24px', fontSize: 22, lineHeight: 1.62, color: '#4E5F5A' }}>
+              Situated in the lush green landscape of Mahabaleshwar, District Satara, Maharashtra, India
+            </p>
+          </div>
+          <div>
+            <img
+              src="/images/about-map-full.png"
+              alt="Map of Maharashtra showing Mumbai, Pune, Mahabaleshwar and Satara"
+              style={{ width: '100%', maxWidth: 360, display: 'block' }}
+            />
+            <div style={{ margin: '11px 2px 0', fontSize: 17, color: '#5A6A66' }}>
+              Mahabaleshwar sits in Satara District, south of Pune
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ===== HELP BAND ===== */}
-      <section style={{ maxWidth: MAX_W, margin: '0 auto', padding: '34px var(--page-pad) 70px' }}>
+      <section data-sec="s6" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '34px var(--page-pad) 70px' }}>
         <div
           className={styles.helpBand}
           style={{
@@ -874,7 +851,7 @@ export default function AboutView() {
             </p>
           </div>
           <a
-            href="tel:+912168260247"
+            href="tel:+919822737195"
             className={styles.helpBtn}
             style={{
               display: 'inline-flex',
@@ -889,7 +866,7 @@ export default function AboutView() {
               whiteSpace: 'nowrap',
             }}
           >
-            Call the hospital
+            +91 98227 37195
           </a>
         </div>
       </section>

@@ -10,7 +10,7 @@ export interface Glance {
 
 export interface Centre {
   name: string;
-  count: string;
+  count?: string;
   img: string;
 }
 
@@ -56,13 +56,18 @@ export const glance: Glance[] = [
   { value: '1914', label: 'The year the hospital was donated' },
   { value: '14', label: 'Departments on a single campus' },
   { value: '24 hrs', label: 'Casualty, every day of the year' },
-  { value: '₹0', label: 'Charged — consultation to discharge' },
+  { value: 'FREE', label: 'Consultation to Discharge' },
 ];
 
 export const centres: Centre[] = [
-  { name: 'Casualty & Critical Care', count: '3 units', img: '/images/contact-building.png' },
-  { name: 'Operation Theatres', count: '2 theatres', img: '/images/photo-ot-banner.png' },
-  { name: 'Maternity & Newborn', count: '4 units', img: '/images/photo-icu-bed.png' },
+  {
+    name: 'Casualty & Critical Care',
+    img: 'https://lh3.googleusercontent.com/d/1AO9n17j_vtrqFWmitB0NcaCDuhm0OAXz',
+  },
+  { name: 'Operation Theatres', img: '/images/photo-ot-banner.png' },
+  { name: 'Maternity & Newborn', img: '/images/photo-icu-bed.png' },
+  { name: 'Dialysis', count: 'Coming Soon', img: '/images/03-facilities/facility-additional-facilities-corridor.png' },
+  { name: 'Ophthalmology', count: 'Coming Soon', img: '/images/03-facilities/facility-pathology-lab.png' },
 ];
 
 export const programmes: Programme[] = [

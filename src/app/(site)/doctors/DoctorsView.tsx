@@ -20,7 +20,7 @@ export default function DoctorsView({
   return (
     <div className={styles.page}>
       {/* ===== HERO ===== */}
-      <section style={{ position: 'relative', overflow: 'hidden' }}>
+      <section data-sec="s0" style={{ position: 'relative', overflow: 'hidden' }}>
         <div
           style={{
             position: 'absolute',
@@ -37,6 +37,7 @@ export default function DoctorsView({
           />
         </div>
         <div
+          className="siteBannerOverlay"
           style={{
             position: 'absolute',
             inset: 0,
@@ -108,6 +109,7 @@ export default function DoctorsView({
                 Run by professionals
               </div>
               <h1
+                className="siteBannerTitle"
                 style={{
                   fontWeight: 500,
                   fontSize: 66,
@@ -124,19 +126,26 @@ export default function DoctorsView({
                 departments.
               </p>
             </div>
+            <div className={styles.heroTeamWrap}>
+              <img
+                src="https://lh3.googleusercontent.com/d/1HaJ7WP0PmPjFhl4WM0e65ibhyxBJsYpg"
+                alt="The Morarji Gokuldas Rural Hospital medical team"
+                className={styles.heroTeamImage}
+              />
+            </div>
           </div>
         </div>
       </section>
 
       {/* ===== INTRODUCTION ===== */}
-      <section style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 6px' }}>
+      <section data-sec="s1" style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 6px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 900 }}>
-          <p style={{ margin: 0, fontSize: 24, lineHeight: 1.62, color: '#23423B' }}>
+          <p style={{ margin: 0, fontSize: 21, lineHeight: 1.62, color: '#45605A' }}>
             The hospital is staffed by Resident Medical Officers (RMOs) and specialists, including MD Medicine, Gynaecology.
             Visiting specialists also conduct clinics on designated days of the week. Nursing and paramedical staff provide
             round-the-clock care and support in the wards, casualty, and operating theatres.
           </p>
-          <p style={{ margin: 0, fontSize: 22, lineHeight: 1.62, color: '#4E5F5A' }}>
+          <p style={{ margin: 0, fontSize: 21, lineHeight: 1.62, color: '#45605A' }}>
             You do not need to request a specific doctor. Simply register at the OPD counter, and our staff will guide you to the
             doctor on duty based on your medical needs. If required, you will be referred to the appropriate specialist clinic.
             Consultation with all doctors listed here is provided free of charge. Diagnostic tests, medicines, and hospitalisation,
@@ -146,7 +155,7 @@ export default function DoctorsView({
       </section>
 
       {/* ===== SECTION HEAD ===== */}
-      <section style={{ maxWidth: 1800, margin: '0 auto', padding: '40px var(--page-pad) 0' }}>
+      <section data-sec="s2" style={{ maxWidth: 1800, margin: '0 auto', padding: '40px var(--page-pad) 0' }}>
         <div
           style={{
             display: 'flex',
@@ -170,7 +179,7 @@ export default function DoctorsView({
       </section>
 
       {/* ===== FILTERS ===== */}
-      <section style={{ maxWidth: 1800, margin: '0 auto', padding: '22px var(--page-pad) 0' }}>
+      <section data-sec="s3" style={{ maxWidth: 1800, margin: '0 auto', padding: '22px var(--page-pad) 0' }}>
         <div className={styles.filterRow} style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
           {filters.map((label) => {
             const on = label === filter;
@@ -201,7 +210,7 @@ export default function DoctorsView({
       </section>
 
       {/* ===== DOCTOR CARDS ===== */}
-      <section id="team" style={{ maxWidth: 1800, margin: '0 auto', padding: '28px var(--page-pad) 20px', scrollMarginTop: 52 }}>
+      <section data-sec="s4" id="team" style={{ maxWidth: 1800, margin: '0 auto', padding: '28px var(--page-pad) 20px', scrollMarginTop: 52 }}>
         <div
           style={{
             display: 'grid',
@@ -228,8 +237,8 @@ export default function DoctorsView({
                     src={d.imageUrl}
                     alt={d.imageAlt || d.name}
                     style={{
-                      width: 112,
-                      height: 112,
+                      width: 146,
+                      height: 146,
                       borderRadius: '50%',
                       objectFit: 'cover',
                       display: 'block',
@@ -276,7 +285,7 @@ export default function DoctorsView({
       </section>
 
       {/* ===== SUPPORT TEAM ===== */}
-      <section style={{ background: '#F7FBFA', borderTop: '1px solid #E6EFEC', marginTop: 44 }}>
+      <section data-sec="s5" style={{ background: '#F7FBFA', borderTop: '1px solid #E6EFEC', marginTop: 44 }}>
         <div style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 50px' }}>
           <div
             style={{
@@ -313,50 +322,6 @@ export default function DoctorsView({
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ===== HELP BAND ===== */}
-      <section style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 70px' }}>
-        <div
-          className={styles.helpBand}
-          style={{
-            background: '#F1F8F6',
-            border: '1px solid #E1F3EF',
-            borderRadius: 20,
-            padding: '38px 42px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 28,
-            flexWrap: 'wrap',
-          }}
-        >
-          <div style={{ maxWidth: 700 }}>
-            <h3 style={{ fontWeight: 600, fontSize: 27, margin: '0 0 8px', color: '#1F3A34' }}>Which doctor should you see?</h3>
-            <p style={{ margin: 0, fontSize: 20.5, lineHeight: 1.6, color: '#5A6A66' }}>
-              Register at the OPD counter and staff will direct you to the doctor on duty, or tell you which day the specialist
-              clinic you need is held.
-            </p>
-          </div>
-          <a
-            href="tel:+912168260247"
-            className={styles.helpBtn}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 10,
-              background: '#06A88C',
-              color: '#fff',
-              fontWeight: 700,
-              fontSize: 19,
-              padding: '15px 28px',
-              borderRadius: 999,
-              whiteSpace: 'nowrap',
-            }}
-          >
-            Call the hospital
-          </a>
         </div>
       </section>
     </div>

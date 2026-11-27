@@ -3,6 +3,24 @@
   box-shadow: 0 20px 44px -34px rgba(6, 120, 100, 0.5) !important;
 }
 
+.heroTeamWrap {
+  width: min(42vw, 520px);
+  aspect-ratio: 4 / 3;
+  justify-self: end;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 36px 70px -40px rgba(2, 48, 42, 0.75);
+}
+
+.heroTeamImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 .filter:hover {
   border-color: #06a88c !important;
 }
@@ -18,6 +36,10 @@
   }
   .page p {
     font-size: 18px !important;
+  }
+  .heroTeamWrap {
+    width: min(100%, 460px);
+    justify-self: start;
   }
 }
 
@@ -41,6 +63,13 @@
   .heroInner {
     padding-top: 36px !important;
     padding-bottom: 48px !important;
+  }
+  .heroTeamWrap {
+    width: 100%;
+    max-width: none;
+    justify-self: stretch;
+    aspect-ratio: 16 / 10;
+    margin-top: 24px;
   }
   .filterRow {
     flex-wrap: nowrap !important;

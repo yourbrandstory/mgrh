@@ -37,6 +37,13 @@ export const contactDetails: ContactDetail[] = [
     hasExtra: false,
     icon: 'website',
   },
+  {
+    label: 'Contact Person',
+    value: 'Mr. Bajirao J. Ambrale',
+    extra: 'Assistant Superintendent (Administrator) · M: +91 98227 37195',
+    hasExtra: true,
+    icon: 'phone',
+  },
 ];
 
 export const contactHours = [
