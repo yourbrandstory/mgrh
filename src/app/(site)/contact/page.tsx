@@ -85,7 +85,7 @@ export default function ContactPage() {
           <div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, borderBottom: '1px solid #E6ECEA', paddingBottom: 14, marginBottom: 30 }}>
               <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
-              <h2 style={{ fontWeight: 600, fontSize: 31, margin: 0, color: '#1F3A34' }}>Reach the Hospital</h2>
+              <h2 className={styles.exactHeading} style={{ fontWeight: 600, fontSize: 31, margin: 0, color: '#1F3A34' }}>Reach the Hospital</h2>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               {contactDetails.map((d) => (
@@ -96,11 +96,30 @@ export default function ContactPage() {
                   <div>
                     <div style={{ fontSize: '14.5px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#0B7F73', marginBottom: 7 }}>{d.label}</div>
                     {d.label === 'Telephone' ? (
-                      <a href="tel:+919822737195" className={styles.detailValue} style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}>{d.value}</a>
+                      <a
+                        href="tel:+919822737195"
+                        className={`mgButton ${styles.callButton}`}
+                        style={{ background: '#0A8E7B', color: '#ffffff' }}
+                      >
+                        {d.value}
+                      </a>
                     ) : (
                       <div className={styles.detailValue} style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}>{d.value}</div>
                     )}
-                    {d.hasExtra && <div className={styles.detailValue} style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}>{d.extra}</div>}
+                    {d.mobile ? (
+                      <>
+                        <div className={`${styles.detailValue} ${styles.contactRole}`} style={{ lineHeight: 1.55, color: '#23423B' }}>{d.extra}</div>
+                        <a
+                          href={`tel:${d.mobile.replace(/\s/g, '')}`}
+                          className={`${styles.detailValue} ${styles.contactMobile}`}
+                          style={{ lineHeight: 1.55, color: '#23423B' }}
+                        >
+                          M : {d.mobile}
+                        </a>
+                      </>
+                    ) : (
+                      d.hasExtra ? <div className={styles.detailValue} style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}>{d.extra}</div> : null
+                    )}
                   </div>
                 </div>
               ))}

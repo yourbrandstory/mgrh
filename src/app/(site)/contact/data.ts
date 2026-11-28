@@ -6,6 +6,7 @@ export type ContactDetail = {
   extra: string;
   hasExtra: boolean;
   icon: ContactDetailIcon;
+  mobile?: string;
 };
 
 export const contactDetails: ContactDetail[] = [
@@ -40,9 +41,10 @@ export const contactDetails: ContactDetail[] = [
   {
     label: 'Contact Person',
     value: 'Mr. Bajirao J. Ambrale',
-    extra: 'Assistant Superintendent (Administrator) · M: +91 98227 37195',
+    extra: 'Assistant Superintendent (Administrator)',
     hasExtra: true,
     icon: 'phone',
+    mobile: '+91 98227 37195',
   },
 ];
 

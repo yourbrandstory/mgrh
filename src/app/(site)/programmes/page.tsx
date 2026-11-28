@@ -240,7 +240,7 @@ export default function ProgrammesPage() {
           }}
         >
           <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
-          <h2 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34' }}>
+          <h2 className={styles.exactHeading} style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34' }}>
             Programmes and <span style={{ fontWeight: 700 }}>Community Service</span>
           </h2>
         </div>
@@ -307,7 +307,7 @@ export default function ProgrammesPage() {
           style={{
             maxWidth: MAX_W,
             margin: '0 auto',
-            padding: '54px var(--page-pad)',
+            padding: '38px var(--page-pad)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -316,7 +316,7 @@ export default function ProgrammesPage() {
           }}
         >
           <div style={{ maxWidth: 760 }}>
-            <h3 style={{ fontWeight: 600, fontSize: 28, margin: '0 0 12px', color: '#ffffff' }}>Want to join a camp or clinic?</h3>
+            <h3 className={styles.exactHeading} style={{ fontWeight: 600, fontSize: 28, margin: '0 0 12px', color: '#ffffff' }}>Want to join a camp or clinic?</h3>
             <p className="mgOnDarkBody" style={{ margin: 0 }}>
               Call the hospital for clinic days, camp dates and referral guidance. Consultations, tests and medication are provided
               free of charge.
@@ -325,13 +325,9 @@ export default function ProgrammesPage() {
           <a
             href="tel:+919822737195"
             className={`mgButton ${styles.campBtn}`}
-            style={{
-              background: 'transparent',
-              border: '2px solid #ffffff',
-              color: '#ffffff',
-            }}
+            style={{ background: '#ffffff', color: '#0B8574' }}
           >
-            <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#0B8574" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1Z" />
             </svg>
             Call the hospital

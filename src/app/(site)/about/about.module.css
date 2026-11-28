@@ -209,14 +209,6 @@
     padding: 26px 22px 30px !important;
     border-radius: 18px 18px 70px 18px !important;
   }
-
-  .helpBand {
-    padding: 26px 22px !important;
-  }
-
-  .helpBtn {
-    font-size: 18px !important;
-  }
 }
 
 @media (max-width: 479px) {
@@ -227,10 +219,5 @@
 
   .page .factRow > span:last-child {
     font-size: 18px !important;
-  }
-
-  .helpBtn {
-    width: 100% !important;
-    justify-content: center !important;
   }
 }

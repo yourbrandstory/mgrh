@@ -92,34 +92,43 @@ export default function DoctorsView({
                 departments.
               </p>
             </div>
-            <div className={styles.heroTeamWrap}>
-              <Image
-                src="/images/doctors-team.webp"
-                width={1600}
-                height={1140}
-                alt="The Morarji Gokuldas Rural Hospital medical team"
-                className={styles.heroTeamImage}
-              
-            priority/>
-            </div>
           </div>
         </div>
       </section>
 
       {/* ===== INTRODUCTION ===== */}
       <section data-sec="s1" style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 6px' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 900 }}>
-          <p style={{ margin: 0, fontSize: 21, lineHeight: 1.62, color: '#45605A' }}>
-            The hospital is staffed by Resident Medical Officers (RMOs) and specialists, including MD Medicine, Gynaecology.
-            Visiting specialists also conduct clinics on designated days of the week. Nursing and paramedical staff provide
-            round-the-clock care and support in the wards, casualty, and operating theatres.
-          </p>
-          <p style={{ margin: 0, fontSize: 21, lineHeight: 1.62, color: '#45605A' }}>
-            You do not need to request a specific doctor. Simply register at the OPD counter, and our staff will guide you to the
-            doctor on duty based on your medical needs. If required, you will be referred to the appropriate specialist clinic.
-            Consultation with all doctors listed here is provided free of charge. Diagnostic tests, medicines, and hospitalisation,
-            when required, are also provided free of charge.
-          </p>
+        <div
+          className={styles.introGrid}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'minmax(0, 1.35fr) minmax(280px, 0.65fr)',
+            gap: 56,
+            alignItems: 'start',
+          }}
+        >
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 900 }}>
+            <p className="mgBodyText" style={{ margin: 0 }}>
+              The hospital is staffed by Resident Medical Officers (RMOs) and specialists, including MD Medicine, Gynaecology.
+              Visiting specialists also conduct clinics on designated days of the week. Nursing and paramedical staff provide
+              round-the-clock care and support in the wards, casualty, and operating theatres.
+            </p>
+            <p className="mgBodyText" style={{ margin: 0 }}>
+              You do not need to request a specific doctor. Simply register at the OPD counter, and our staff will guide you to the
+              doctor on duty based on your medical needs. If required, you will be referred to the appropriate specialist clinic.
+              Consultation with all doctors listed here is provided free of charge. Diagnostic tests, medicines, and hospitalisation,
+              when required, are also provided free of charge.
+            </p>
+          </div>
+          <Image
+            src="/images/doctors-team.webp"
+            width={1600}
+            height={1140}
+            alt="The Morarji Gokuldas Rural Hospital medical team"
+            className={styles.introTeamImage}
+            sizes="(max-width: 1023px) calc(100vw - 32px), 420px"
+            loading="lazy"
+          />
         </div>
       </section>
 

@@ -1,3 +1,7 @@
+.exactHeading {
+  text-transform: none !important;
+}
+
 .placeholderLabel {
   max-width: 90%;
   font-weight: 500;
@@ -23,7 +27,6 @@
 .programImageWrap {
   position: relative;
   align-self: stretch;
-  min-height: 100%;
   overflow: hidden;
   border-radius: 20px;
   background: #eef3f1;

@@ -305,7 +305,7 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
           <Image src="/images/mgrh-logo.webp"
             width={250}
             height={220} alt={hospitalName} className={styles.logo} style={{ height: 84, width: 'auto', display: 'block' }}
-            priority/>
+            loading="eager"/>
         </Link>
         <nav style={{ flex: '1 1 0%', minWidth: 0, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 0 }}>
           <div className={`site-nav-scroll ${styles.navLinks}`} style={{ flex: '1 1 auto', minWidth: 0, display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: 0, overflowX: 'auto', scrollbarWidth: 'none' }}>

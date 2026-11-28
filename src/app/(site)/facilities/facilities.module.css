@@ -1,3 +1,7 @@
+.jumpBar {
+  width: 100%;
+}
+
 .placeholderLabel {
   max-width: 90%;
   font-weight: 500;
@@ -37,8 +41,7 @@
     gap: 32px !important;
   }
   .jumpLink,
-  .toTop,
-  .jumpPhone {
+  .toTop {
     display: inline-flex !important;
     align-items: center !important;
     min-height: 44px !important;
@@ -69,12 +72,6 @@
   .shotsRow > div {
     max-width: 100%;
   }
-  .jumpEmergencyText {
-    display: none !important;
-  }
-  .jumpEmergency {
-    font-size: 13.5px !important;
-  }
   .helpBox {
     padding: 26px 22px !important;
     gap: 20px !important;
@@ -87,15 +84,52 @@
   .toTop {
     min-height: 44px;
   }
-  .jumpPhone {
-    display: inline-flex !important;
-    align-items: center;
-    min-height: 44px;
-  }
 }
 
 .page .anchorSection[id] {
   scroll-margin-top: var(--facilities-anchor-offset, 150px) !important;
+}
+
+.shotSetWrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.shotGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.shotGrid .shotFrame {
+  width: 100% !important;
+}
+
+.hasMany .shotGrid {
+  display: none;
+}
+
+.shotMarquee {
+  display: none;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hasMany .shotMarquee {
+  display: block;
+}
+
+.shotTrack {
+  display: flex;
+  width: max-content;
+  animation: mgFacilityStrip 32s linear infinite;
+}
+
+.shotSet {
+  display: flex;
+  gap: 16px;
+  padding-right: 16px;
 }
 
 .shotFrame {
@@ -104,25 +138,44 @@
   border-radius: 10px;
   background: #eef3f1;
   flex: none;
+  height: 300px;
+}
+
+.shotMarquee .shotFrame {
+  width: var(--shot-width, 450px);
+  max-width: 82vw;
 }
 
 .shotImage {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  display: block;
-  animation: mgShotIn 0.45s ease;
 }
 
 .shotPlaceholder {
   position: absolute;
   inset: 0;
-  animation: mgShotIn 0.45s ease;
 }
 
-@keyframes mgShotIn {
-  from { opacity: 0.55; transform: scale(1.02); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes mgFacilityStrip {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 767px) {
+  .shotGrid {
+    display: none;
+  }
+  .shotMarquee {
+    display: block;
+  }
+  .shotFrame {
+    height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shotTrack {
+    animation: none;
+  }
 }
 
 .comingBadge {
@@ -139,36 +192,32 @@
   border-radius: 999px;
 }
 
-.launchOverlay {
+.launchNotice {
   position: fixed;
-  inset: 0;
-  z-index: 180;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(9, 45, 40, 0.62);
-  backdrop-filter: blur(4px);
-  animation: mgLaunchVeil 0.22s ease;
+  top: calc(var(--header-height) + 58px);
+  right: var(--page-pad);
+  z-index: 150;
+  width: min(350px, calc(100vw - 32px));
+  pointer-events: none;
+  animation: mgLaunchNotice 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .launchCard {
   position: relative;
-  width: 100%;
-  max-width: 520px;
+  pointer-events: auto;
   background: #ffffff;
-  border-radius: 22px;
-  padding: 42px 40px 38px;
-  box-shadow: 0 46px 96px -34px rgba(6, 50, 44, 0.7);
-  animation: mgLaunchCard 0.38s cubic-bezier(0.2, 0.85, 0.3, 1);
+  border: 1px solid #cfe8e2;
+  border-radius: 16px;
+  padding: 20px 22px 18px;
+  box-shadow: 0 24px 54px -26px rgba(6, 50, 44, 0.55);
 }
 
 .launchClose {
   position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 38px;
-  height: 38px;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -191,27 +240,28 @@
   background: #e8f6f3;
   border: 1px solid #bee3db;
   color: #0b6558;
-  font-size: 13px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding: 7px 14px;
+  padding: 5px 10px;
   border-radius: 999px;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
 
 .launchTitle {
-  margin: 0 0 14px;
-  font-size: 32px;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
+  margin: 0 0 8px;
+  padding-right: 24px;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: #0b4f45;
 }
 
 .launchBody {
-  margin: 0 0 28px;
-  font-size: 18px;
-  line-height: 1.6;
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  line-height: 1.45;
   color: #4e5f5a;
 }
 
@@ -219,14 +269,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 28px;
+  min-height: 38px;
+  padding: 0 18px;
   border: none;
   border-radius: 999px;
   background: #0a8e7b;
   color: #ffffff;
   font-family: inherit;
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -235,33 +285,49 @@
   background: #0b7f73;
 }
 
-@keyframes mgLaunchVeil {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes mgLaunchCard {
-  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+@keyframes mgLaunchNotice {
+  from { opacity: 0; transform: translateX(40px); }
   to { opacity: 1; transform: none; }
 }
 
 @media (max-width: 767px) {
+  .launchNotice {
+    width: min(300px, calc(100vw - 32px));
+  }
   .launchCard {
-    padding: 38px 24px 30px;
+    padding: 14px 16px 14px;
+  }
+  .launchClose {
+    top: 7px;
+    right: 7px;
+    width: 24px;
+    height: 24px;
+  }
+  .launchBadge {
+    font-size: 9px;
+    padding: 4px 8px;
+    margin-bottom: 6px;
   }
   .launchTitle {
-    font-size: 26px;
+    font-size: 17px;
+    line-height: 1.12;
+    margin-bottom: 6px;
+    padding-right: 20px;
   }
   .launchBody {
-    font-size: 16.5px;
+    font-size: 12.5px;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+  .launchButton {
+    min-height: 32px;
+    padding: 0 14px;
+    font-size: 12px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shotImage,
-  .shotPlaceholder,
-  .launchOverlay,
-  .launchCard {
+  .launchNotice {
     animation: none !important;
   }
 }

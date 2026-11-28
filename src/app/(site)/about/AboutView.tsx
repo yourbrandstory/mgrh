@@ -110,16 +110,23 @@ export default function AboutView() {
   useEffect(() => {
     const id = location.hash.slice(1);
     if (!['who', 'history', 'vision', 'why', 'location'].includes(id)) return;
-    const frame = requestAnimationFrame(() => {
+    const deadline = Date.now() + 1200;
+    const correct = () => {
+      if (Date.now() > deadline) return;
       const el = document.getElementById(id);
       if (!el) return;
       const offset = headerH + barH + 58;
       const current = el.getBoundingClientRect().top;
-      if (anchorCorrected.current || Math.abs(current - offset) <= 4) return;
+      if (Math.abs(current - offset) <= 4) return;
       window.scrollTo({ top: current + window.scrollY - offset, behavior: 'instant' });
       anchorCorrected.current = true;
-    });
-    return () => cancelAnimationFrame(frame);
+    };
+    const frame = requestAnimationFrame(correct);
+    const timers = [window.setTimeout(correct, 250), window.setTimeout(correct, 800)];
+    return () => {
+      cancelAnimationFrame(frame);
+      timers.forEach(window.clearTimeout);
+    };
   }, [headerH, barH]);
 
   useEffect(() => {
@@ -285,7 +292,8 @@ export default function AboutView() {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: 'center 40%',
+              objectPosition: '72% 40%',
+              transformOrigin: '72% 40%',
               display: 'block',
               animation: 'mgPan 28s ease-in-out infinite',
               willChange: 'transform',
@@ -326,9 +334,24 @@ export default function AboutView() {
 
       {/* ===== WHO WE ARE ===== */}
       <section data-sec="s1" id="who" className={styles.anchorSection} style={{ maxWidth: MAX_W, margin: '0 auto', padding: '48px var(--page-pad) 10px', ...anchorStyle }}>
-        <div style={{ marginBottom: 34 }}>
+        <div style={{ marginBottom: 20 }}>
           <SectionHead title="Who We Are" />
         </div>
+        <p
+          className="mgKeepParagraph"
+          style={{
+            fontWeight: 500,
+            fontSize: 42,
+            lineHeight: 1.08,
+            letterSpacing: '-0.028em',
+            color: '#0B4F45',
+            margin: '0 0 22px',
+            maxWidth: 720,
+            textWrap: 'balance',
+          }}
+        >
+          Serving Maharashtra <span style={{ fontWeight: 700 }}>since 1914</span>
+        </p>
         <div
           data-equal-row
           className={styles.whoGrid}
@@ -340,18 +363,18 @@ export default function AboutView() {
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 900 }}>
-            <p style={{ margin: 0, fontSize: 24, lineHeight: 1.6, color: '#4E5F5A' }}>
+            <p className="mgBodyText" style={{ margin: 0 }}>
               Morarji Gokuldas Rural Hospital is situated amidst the lush green landscape of Mahabaleshwar in Satara District, Maharashtra. The hospital building was generously donated by Shri Morarji Gokuldas in 1914 and has been serving the people of Mahabaleshwar and the surrounding villages ever since.
             </p>
             {whoExpanded ? (
               <>
-                <p style={{ margin: 0, fontSize: 24, lineHeight: 1.6, color: '#4E5F5A' }}>
+                <p className="mgBodyText" style={{ margin: 0 }}>
                   Over the years, the hospital has been administered by the Central Government, Zilla Parishad, Municipal Council, and, since 1988, the Government of Maharashtra.
                 </p>
-                <p style={{ margin: 0, fontSize: 24, lineHeight: 1.6, color: '#4E5F5A' }}>
+                <p className="mgBodyText" style={{ margin: 0 }}>
                   Following a PPP-mode agreement signed in February 2019 between the Health Ministry of the Government of Maharashtra and the Indian Red Cross Society's Bel-Air Hospital, Panchgani, the Rural Hospital has undergone significant renovation and modernisation.
                 </p>
-                <p style={{ margin: 0, fontSize: 24, lineHeight: 1.6, color: '#4E5F5A' }}>
+                <p className="mgBodyText" style={{ margin: 0 }}>
                   The hospital is managed by a team of qualified professionals under the leadership of Mr. Jayasingh Mariwala, Chairman of the Rural Hospital Managing Committee. Under his guidance, the hospital has been renovated and re-equipped to enhance the quality of healthcare services. It provides consultations, diagnostic tests, medicines and inpatient care, all free of charge under one roof, catering to the healthcare needs of the local and rural population as well as visitors to the region.
                 </p>
               </>
@@ -669,7 +692,7 @@ export default function AboutView() {
                 }}
               />
               <h3 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34', whiteSpace: 'nowrap' }}>
-                <span style={{ fontWeight: 700 }}>Mission</span>
+                Our <span style={{ fontWeight: 700 }}>Mission</span>
               </h3>
             </div>
             <p style={{ position: 'relative', margin: 0, fontSize: 24, lineHeight: 1.62, color: '#23423B', maxWidth: 450 }}>
@@ -813,40 +836,6 @@ export default function AboutView() {
               Mahabaleshwar sits in Satara District, south of Pune
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ===== HELP BAND ===== */}
-      <section data-sec="s6" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '34px var(--page-pad) 70px' }}>
-        <div
-          data-equal-row
-          className={styles.helpBand}
-          style={{
-            background: '#F1F8F6',
-            border: '1px solid #E1F3EF',
-            borderRadius: 20,
-            padding: '38px 42px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 28,
-            flexWrap: 'wrap',
-          }}
-        >
-          <div style={{ maxWidth: 640 }}>
-            <h3 style={{ fontWeight: 600, fontSize: 27, margin: '0 0 8px', color: '#1F3A34' }}>Planning a visit?</h3>
-            <p style={{ margin: 0, fontSize: 20.5, lineHeight: 1.6, color: '#5A6A66' }}>
-              Consultations, diagnostic tests, medication and hospital stay are provided free of charge under one roof
-              for the local and rural population and for visitors to the region.
-            </p>
-          </div>
-          <a
-            href="tel:+919822737195"
-            className={`mgButton ${styles.helpBtn}`}
-            style={{ background: '#06A88C', color: '#fff' }}
-          >
-            +91 98227 37195
-          </a>
         </div>
       </section>
     </div>

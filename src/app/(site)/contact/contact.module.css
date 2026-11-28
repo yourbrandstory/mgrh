@@ -1,3 +1,7 @@
+.exactHeading {
+  text-transform: none !important;
+}
+
 .emailButton:hover {
   border-color: #0a8e7b !important;
   color: #0a8e7b !important;
@@ -5,6 +9,24 @@
 
 .directionsBtn:hover {
   background: #05856f !important;
+}
+
+.callButton:hover {
+  background: #0b7f73 !important;
+}
+
+.contactRole,
+.contactMobile {
+  font-size: 21px;
+  white-space: nowrap;
+}
+
+.contactMobile {
+  text-decoration: none;
+}
+
+.contactMobile:hover {
+  color: #0a8e7b !important;
 }
 
 .mapFrame {
@@ -99,6 +121,21 @@
   }
   .modalPhone {
     font-size: 24px !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  .contactRole {
+    font-size: 17px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .contactRole {
+    font-size: 14px !important;
+  }
+  .contactMobile {
+    font-size: 16.5px !important;
   }
 }
 

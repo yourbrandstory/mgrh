@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { openEmergencyPopup } from '../emergencyEvent';
 import { fallbackGroups, type FacilityGroup, type FacilityShot } from './data';
 import styles from './facilities.module.css';
 
@@ -64,39 +63,81 @@ function SlotRing() {
   );
 }
 
-function ShotCarousel({ shots, slot }: { shots: FacilityShot[]; slot: string }) {
-  const visibleShots = slot === 'p-additional' ? shots.filter((shot) => shot.src) : shots;
-  const [index, setIndex] = useState(0);
+function ShotImage({ shot, clone, marquee }: { shot: FacilityShot; clone: boolean; marquee: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [load, setLoad] = useState(false);
 
   useEffect(() => {
-    setIndex(0);
-  }, [shots]);
-
-  useEffect(() => {
-    if (visibleShots.length <= 1) return;
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % visibleShots.length);
-    }, 3000);
-    return () => window.clearInterval(timer);
-  }, [visibleShots.length]);
-
-  if (!visibleShots.length) return null;
-  const shot = visibleShots[index % visibleShots.length];
+    if (load) return;
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setLoad(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '300px 0px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [load]);
 
   return (
+    <div ref={ref} style={{ position: 'absolute', inset: 0 }}>
+      {load ? (
+        <Image
+          src={shot.src}
+          alt={clone ? '' : shot.label}
+          fill
+          sizes={clone || marquee ? '(max-width: 767px) 82vw, 450px' : '(max-width: 1023px) calc(100vw - 32px), 320px'}
+          className={styles.shotImage}
+          loading="lazy"
+          decoding="async"
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function ShotCarousel({ shots, slot }: { shots: FacilityShot[]; slot: string }) {
+  const visibleShots = slot === 'p-additional' ? shots.filter((shot) => shot.src) : shots;
+  if (!visibleShots.length) return null;
+
+  const hasMany = visibleShots.length > 3;
+  const stripShots = visibleShots.slice(0, 4);
+  const frame = (shot: FacilityShot, clone: boolean) => (
     <div
+      key={`${shot.id}-${clone ? 'clone' : 'main'}`}
       className={styles.shotFrame}
-      style={{ width: shot.width, maxWidth: '100%', height: 300 }}
-      aria-label={shot.label}
+      style={{ '--shot-width': shot.width } as CSSProperties}
+      aria-hidden={clone ? true : undefined}
     >
       {shot.src ? (
-        <img key={shot.id} src={shot.src} alt={shot.label} className={styles.shotImage} width={1200} height={900} loading="lazy" decoding="async" />
+        <ShotImage shot={shot} clone={clone} marquee={hasMany} />
       ) : (
-        <div key={shot.id} className={styles.shotPlaceholder}>
+        <div className={styles.shotPlaceholder}>
           <PlaceholderTile label={shot.label} />
-          <SlotRing />
+          {clone ? null : <SlotRing />}
         </div>
       )}
+    </div>
+  );
+
+  return (
+    <div className={`${styles.shotSetWrap} ${hasMany ? styles.hasMany : ''}`}>
+      <div className={styles.shotGrid}>{visibleShots.slice(0, 3).map((shot) => frame(shot, false))}</div>
+      <div className={styles.shotMarquee}>
+        <div className={styles.shotTrack}>
+          <div className={styles.shotSet}>{stripShots.map((shot) => frame(shot, false))}</div>
+          <div className={styles.shotSet} aria-hidden="true">{stripShots.map((shot) => frame(shot, true))}</div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -220,11 +261,10 @@ export default function FacilitiesView({
   groupsTop: FacilityGroup[];
   groupsBottom: FacilityGroup[];
 }) {
-  const [showJump, setShowJump] = useState(false);
   const [headerH, setHeaderH] = useState(101);
   const [barH, setBarH] = useState(96);
   const [activeId, setActiveId] = useState('');
-  const [launchOpen, setLaunchOpen] = useState(true);
+  const [launchOpen, setLaunchOpen] = useState(false);
   const jumpBarRef = useRef<HTMLDivElement>(null);
   const anchorCorrected = useRef(false);
 
@@ -256,11 +296,9 @@ export default function FacilitiesView({
       if (bar) ro.observe(bar);
     }
     const onScroll = () => {
-      const show = window.scrollY > 420;
-      setShowJump((prev) => (show !== prev ? show : prev));
       const hh = Math.round(header?.getBoundingClientRect().height || headerH);
       const bh = Math.ceil(bar?.getBoundingClientRect().height || barH);
-      const line = hh + bh + 32;
+      const line = hh + bh + 14;
       let active = sectionIds[0] || '';
       sectionIds.forEach((id) => {
         const el = document.getElementById(id);
@@ -293,6 +331,20 @@ export default function FacilitiesView({
   }, [headerH, barH]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
+    let timer = 0;
+    const schedule = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setLaunchOpen(true), 1500);
+    };
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('load', schedule);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!launchOpen) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setLaunchOpen(false);
@@ -302,68 +354,83 @@ export default function FacilitiesView({
   }, [launchOpen]);
 
   const jumpBarTop = `${headerH}px`;
-  const jumpBarTransform = showJump ? 'translateY(0)' : `translateY(-${headerH + barH + 12}px)`;
-  const jumpBarEvents = showJump ? 'auto' : 'none';
   const pageStyle = {
     '--facilities-anchor-offset': `${headerH + barH + 14}px`,
   } as CSSProperties;
 
   return (
     <div className={styles.page} style={pageStyle}>
-      {/* ===== STICKY JUMP + EMERGENCY BAR ===== */}
+      {/* ===== HERO ===== */}
+      <section data-sec="hero" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden' }}>
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 0,
+            background: 'linear-gradient(122deg, #04A08A 0%, #0A9EA2 52%, #45B8CC 100%)',
+          }}
+        />
+        <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
+          <Image
+            src="/images/facilities-hero.webp"
+            width={1199}
+            height={856}
+            alt=""
+            sizes="100vw"
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              objectPosition: 'center 55%',
+              display: 'block',
+            }}
+            preload/>
+        </div>
+        <div
+          className="siteBannerOverlay"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            zIndex: 2,
+            pointerEvents: 'none',
+            background:
+              'linear-gradient(90deg, rgba(3,96,84,0.92) 0%, rgba(4,104,94,0.82) 36%, rgba(10,140,140,0.45) 62%, rgba(43,178,196,0.12) 100%)',
+          }}
+        />
+        <div data-banner-inner className={styles.heroInner} style={{ position: 'relative', zIndex: 3, maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
+          <div className="siteBannerKicker" style={{ display: 'flex', alignItems: 'center', gap: 9, letterSpacing: '0.12em', fontWeight: 500, textTransform: 'uppercase', color: 'rgba(255,255,255,0.74)', marginBottom: 12, flexWrap: 'wrap' }}>
+            <span style={{ cursor: 'pointer' }}>Home</span>
+            <span style={{ opacity: 0.5 }}>/</span>
+            <span style={{ color: 'rgba(255,255,255,0.6)' }}>Our Facilities</span>
+          </div>
+          <div className="siteBannerKicker" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', color: '#EAF7F4', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '7px 15px', borderRadius: '999px' }}>
+            <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#C7EDE6' }} />
+            Complete Healthcare Under One Roof
+          </div>
+          <div style={{ maxWidth: 760 }}>
+            <h1 className="siteBannerTitle" style={{ margin: '0 0 12px', color: '#ffffff' }}>
+              Our Facilities
+            </h1>
+            <p className="siteBannerTagline">
+              Departments covering emergency care, surgery, diagnostics, maternity and inpatient wards all under one roof,
+              and all provided free of charge.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== STICKY JUMP MENU (directly after the banner) ===== */}
       <div
         ref={jumpBarRef}
         className={styles.jumpBar}
         style={{
-          position: 'fixed',
+          position: 'sticky',
           top: jumpBarTop,
-          left: 0,
-          right: 0,
           zIndex: 55,
           boxShadow: '0 12px 30px -22px rgba(12,70,62,0.5)',
-          transform: jumpBarTransform,
-          transition: 'transform 0.28s ease',
-          pointerEvents: jumpBarEvents as 'auto' | 'none',
         }}
       >
-        <div className={styles.jumpEmergency} style={{ background: '#FDF1F0', borderBottom: '1px solid #F6D8D5' }}>
-          <div
-            style={{
-              maxWidth: MAX_W,
-              margin: '0 auto',
-              padding: '8px var(--page-pad)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 12,
-              fontSize: 15,
-              color: '#8A3A33',
-            }}
-          >
-            <svg
-              width={17}
-              height={17}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#E1332A"
-              strokeWidth={2.2}
-              strokeLinecap="round"
-            >
-              <circle cx={12} cy={12} r={9.5} />
-              <path d="M12 7.5v6M12 16.6v.4" />
-            </svg>
-            <span style={{ fontWeight: 700, color: '#9E2018' }}>In an emergency</span>
-            <span className={styles.jumpEmergencyText}>Go directly to the Casualty Ward — no appointment or queue.</span>
-            <button
-              type="button"
-              onClick={openEmergencyPopup}
-              className={`mgButton ${styles.jumpPhone}`}
-              style={{ marginLeft: 'auto', background: 'transparent', border: 'none', color: '#C42A21' }}
-            >
-              Emergency numbers
-            </button>
-          </div>
-        </div>
-        <div style={{ background: 'rgba(255,255,255,0.97)', borderBottom: '1px solid #E6ECEA' }}>
+        <div style={{ background: 'rgba(255,255,255,0.98)', borderBottom: '1px solid #E6ECEA' }}>
           <div
             style={{
               maxWidth: MAX_W,
@@ -405,9 +472,10 @@ export default function FacilitiesView({
                     className={`mgButton ${styles.jumpLink}`}
                     style={{
                       flex: 'none',
-                      border: `1px solid ${on ? '#2FAFAF' : j.soon ? '#F2C9C5' : '#D2E8E3'}`,
-                      background: on ? '#2FAFAF' : j.soon ? '#FFF7F6' : 'transparent',
+                      border: `1px solid ${on ? '#0A8E7B' : j.soon ? '#F2C9C5' : '#D2E8E3'}`,
+                      background: on ? '#0A8E7B' : j.soon ? '#FFF7F6' : 'transparent',
                       color: on ? '#ffffff' : j.soon ? '#9E2018' : '#1F3A34',
+                      fontWeight: on ? 700 : undefined,
                       transition: 'background 0.25s ease, border-color 0.25s ease, color 0.25s ease',
                     }}
                   >
@@ -419,65 +487,6 @@ export default function FacilitiesView({
           </div>
         </div>
       </div>
-
-      {/* ===== HERO ===== */}
-      <section data-sec="hero" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden' }}>
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            zIndex: 0,
-            background: 'linear-gradient(122deg, #04A08A 0%, #0A9EA2 52%, #45B8CC 100%)',
-          }}
-        />
-        <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
-          <Image
-            src="/images/facilities-hero.webp"
-            width={1199}
-            height={856}
-            alt=""
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              objectPosition: 'center 55%',
-              display: 'block',
-            }}
-          
-            priority/>
-        </div>
-        <div
-          className="siteBannerOverlay"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            zIndex: 2,
-            pointerEvents: 'none',
-            background:
-              'linear-gradient(90deg, rgba(3,96,84,0.92) 0%, rgba(4,104,94,0.82) 36%, rgba(10,140,140,0.45) 62%, rgba(43,178,196,0.12) 100%)',
-          }}
-        />
-        <div data-banner-inner className={styles.heroInner} style={{ position: 'relative', zIndex: 3, maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
-          <div className="siteBannerKicker" style={{ display: 'flex', alignItems: 'center', gap: 9, letterSpacing: '0.12em', fontWeight: 500, textTransform: 'uppercase', color: 'rgba(255,255,255,0.74)', marginBottom: 12, flexWrap: 'wrap' }}>
-            <span style={{ cursor: 'pointer' }}>Home</span>
-            <span style={{ opacity: 0.5 }}>/</span>
-            <span style={{ color: 'rgba(255,255,255,0.6)' }}>Our Facilities</span>
-          </div>
-          <div className="siteBannerKicker" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', color: '#EAF7F4', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '7px 15px', borderRadius: '999px' }}>
-            <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#C7EDE6' }} />
-            Complete Healthcare Under One Roof
-          </div>
-          <div style={{ maxWidth: 760 }}>
-            <h1 className="siteBannerTitle" style={{ margin: '0 0 12px', color: '#ffffff' }}>
-              Our Facilities
-            </h1>
-            <p className="siteBannerTagline">
-              Departments covering emergency care, surgery, diagnostics, maternity and inpatient wards all under one roof,
-              and all provided free of charge.
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* ===== DEPARTMENT SECTIONS (first half) ===== */}
       {groupsTop.map((g) => (
@@ -546,25 +555,15 @@ export default function FacilitiesView({
 
       {/* ===== OPENING SOON ANNOUNCEMENT ===== */}
       {launchOpen ? (
-        <div
-          className={styles.launchOverlay}
-          onClick={() => setLaunchOpen(false)}
-          role="presentation"
-        >
-          <div
-            className={styles.launchCard}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="facilities-launch-title"
-            onClick={(event) => event.stopPropagation()}
-          >
+        <div className={styles.launchNotice}>
+          <div className={styles.launchCard} role="status" aria-labelledby="facilities-launch-title">
             <button
               type="button"
               onClick={() => setLaunchOpen(false)}
               aria-label="Close announcement"
               className={styles.launchClose}
             >
-              <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round">
+              <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round">
                 <path d="M6 6l12 12M18 6 6 18" />
               </svg>
             </button>
@@ -573,7 +572,7 @@ export default function FacilitiesView({
               Two New Departments Opening Soon
             </h2>
             <p className={styles.launchBody}>
-              We are expanding our care for you. Dialysis and Ophthalmology departments are coming soon. Stay tuned!
+              Dialysis and Ophthalmology are coming soon.
             </p>
             <button type="button" onClick={() => setLaunchOpen(false)} className={`mgButton ${styles.launchButton}`}>
               Got it

@@ -1,3 +1,5 @@
+import { FACILITY_IMAGE_MAP } from './facilityImageMap';
+
 export interface FacilityShot {
   id: string;
   label: string;
@@ -246,7 +248,7 @@ export function buildShots(slot: string, labels: string[], images: FacilityImage
     return {
       id: `${slot}-${n + 1}`,
       label,
-      src: image?.url || '',
+      src: image?.url ? FACILITY_IMAGE_MAP[image.url] || image.url : '',
       width: RHY[n % RHY.length],
     };
   });
