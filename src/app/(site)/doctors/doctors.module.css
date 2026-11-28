@@ -34,9 +34,6 @@
   .page h2 {
     font-size: 28px !important;
   }
-  .page p {
-    font-size: 18px !important;
-  }
   .heroTeamWrap {
     width: min(100%, 460px);
     justify-self: start;
@@ -53,9 +50,6 @@
   }
   .page h3 {
     font-size: 20px !important;
-  }
-  .page p {
-    font-size: 16.5px !important;
   }
   .page [style*='text-transform: uppercase'] {
     font-size: 14px !important;

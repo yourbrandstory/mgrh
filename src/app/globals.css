@@ -7,10 +7,15 @@
     scroll-behavior: smooth;
   }
   :root {
-  --font-dm-sans: 'DM Sans';
-  /* Height of the sticky site header. Used for hash-link offsets site-wide. */
-  --header-height: 101px;
-}
+    --font-dm-sans: 'DM Sans';
+    /* Height of the sticky site header. Used for hash-link offsets site-wide. */
+    --header-height: 101px;
+    /* One shared body-text definition, used on every public page. */
+    --mg-body-font: var(--font-dm-sans), 'DM Sans', sans-serif;
+    --mg-body-size: 21px;
+    --mg-body-line-height: 1.6;
+    --mg-body-color: #45605A;
+  }
 
 /* Responsive page gutter: 26px desktop, 20px tablet, 16px phone. */
 :root {
@@ -20,12 +25,14 @@
   :root {
     --page-pad: 20px;
     --header-height: 101px;
+    --mg-body-size: 18px;
   }
 }
 @media (max-width: 767px) {
   :root {
     --page-pad: 16px;
-    --header-height: 77px;
+    --header-height: 69px;
+    --mg-body-size: 16.5px;
   }
 }
 @media (max-width: 479px) {
@@ -34,12 +41,111 @@
   }
 }
 
-/* Anchor links land below the fixed header, with the heading fully visible. */
-html {
-  scroll-padding-top: var(--header-height);
-}
+/* Anchor links land below the fixed header, with the heading fully visible.
+   The target's scroll-margin is the single offset; scroll-padding would add it twice. */
 [id] {
   scroll-margin-top: var(--header-height) !important;
+}
+
+/* ---------- Shared public-site primitives ----------
+   One body-text style, one button size, one banner title/tagline/banner height,
+   one equal-height row rule. Page-level values must not override these. */
+.mgBodyText,
+main p:not(.siteBannerTagline):not(.mgKeepParagraph):not(.mgOnDarkBody) {
+  font-family: var(--mg-body-font) !important;
+  font-size: var(--mg-body-size) !important;
+  line-height: var(--mg-body-line-height) !important;
+  color: var(--mg-body-color) !important;
+}
+
+/* The one contextual variant, used only for body copy on a dark banner/band. */
+.mgOnDarkBody {
+  font-family: var(--mg-body-font) !important;
+  font-size: var(--mg-body-size) !important;
+  line-height: var(--mg-body-line-height) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+html body .mgButton {
+  box-sizing: border-box;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px !important;
+  padding: 11px 22px !important;
+  font-family: var(--mg-body-font) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  border-radius: 999px !important;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+[data-equal-row] {
+  align-items: stretch !important;
+}
+[data-equal-row] > * {
+  min-width: 0;
+  height: 100%;
+}
+
+/* Every banner on every page uses the same compact height. The Home banner is exempt. */
+.sitePageBanner {
+  height: 360px !important;
+  min-height: 360px !important;
+  display: flex;
+  align-items: center;
+}
+.sitePageBanner [data-banner-inner] {
+  width: 100%;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+.siteBannerTagline {
+  font-family: var(--mg-body-font) !important;
+  font-size: 18px !important;
+  line-height: 1.45 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+  margin: 10px 0 0 !important;
+  max-width: 720px;
+}
+.siteBannerKicker {
+  font-size: 14px !important;
+  margin-bottom: 10px !important;
+}
+@media (max-width: 1023px) {
+  .sitePageBanner {
+    height: 310px !important;
+    min-height: 310px !important;
+  }
+}
+@media (max-width: 767px) {
+  .sitePageBanner {
+    height: 250px !important;
+    min-height: 250px !important;
+  }
+  .siteBannerTagline {
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    margin-top: 8px !important;
+  }
+  .siteBannerKicker {
+    font-size: 12px !important;
+    margin-bottom: 8px !important;
+  }
+}
+
+/* Every heading uses title case, consistently across pages. */
+main h1,
+main h2,
+main h3,
+main h4,
+main h5,
+main h6 {
+  text-transform: capitalize !important;
 }
 
 /* Site-wide, subtle scroll-based reveals for sections and cards. */
@@ -323,22 +429,24 @@ body {
 html body h1.siteBannerTitle,
 html body h1.siteBannerTitle span {
   font-weight: 500 !important;
-  font-size: clamp(44px, 4.6vw, 74px) !important;
-  line-height: 0.98 !important;
-  letter-spacing: -0.035em !important;
+  font-size: clamp(38px, 3.6vw, 58px) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.03em !important;
   text-wrap: balance;
 }
 @media (max-width: 1023px) {
-  html body h1.siteBannerTitle {
-    font-size: 44px !important;
-    line-height: 1.04 !important;
+  html body h1.siteBannerTitle,
+  html body h1.siteBannerTitle span {
+    font-size: 42px !important;
+    line-height: 1.05 !important;
   }
 }
 @media (max-width: 767px) {
-  html body h1.siteBannerTitle {
-    font-size: 32px !important;
+  html body h1.siteBannerTitle,
+  html body h1.siteBannerTitle span {
+    font-size: 30px !important;
     line-height: 1.08 !important;
-    letter-spacing: -0.03em !important;
+    letter-spacing: -0.025em !important;
   }
 }
 .siteBannerOverlay {

@@ -21,7 +21,7 @@ export default function DoctorsView({
   return (
     <div className={styles.page}>
       {/* ===== HERO ===== */}
-      <section data-sec="s0" style={{ position: 'relative', overflow: 'hidden' }}>
+      <section data-sec="s0" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden' }}>
         <div
           style={{
             position: 'absolute',
@@ -64,8 +64,9 @@ export default function DoctorsView({
           }}
         />
 
-        <div className={styles.heroInner} style={{ position: 'relative', zIndex: 4, maxWidth: 1800, margin: '0 auto', padding: '52px var(--page-pad) 84px' }}>
+        <div data-banner-inner className={styles.heroInner} style={{ position: 'relative', zIndex: 4, maxWidth: 1800, margin: '0 auto', padding: '0 var(--page-pad)' }}>
           <div
+            data-equal-row
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(min(360px, 100%), 1fr))',
@@ -74,58 +75,19 @@ export default function DoctorsView({
             }}
           >
             <div style={{ maxWidth: 700 }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 9,
-                  fontSize: 17,
-                  letterSpacing: '0.12em',
-                  fontWeight: 500,
-                  textTransform: 'uppercase',
-                  color: 'rgba(255,255,255,0.72)',
-                  marginBottom: 20,
-                  flexWrap: 'wrap',
-                }}
-              >
+              <div className="siteBannerKicker" style={{ display: 'flex', alignItems: 'center', gap: 9, letterSpacing: '0.12em', fontWeight: 500, textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)', marginBottom: 12, flexWrap: 'wrap' }}>
                 <span style={{ cursor: 'pointer' }}>Home</span>
                 <span style={{ opacity: 0.5 }}>/</span>
                 <span style={{ color: 'rgba(255,255,255,0.6)' }}>Doctors</span>
               </div>
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 10,
-                  background: 'rgba(255,255,255,0.16)',
-                  border: '1px solid rgba(255,255,255,0.28)',
-                  color: '#EAF7F4',
-                  fontSize: 17,
-                  fontWeight: 600,
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  padding: '7px 15px',
-                  borderRadius: 999,
-                  marginBottom: 20,
-                }}
-              >
+              <div className="siteBannerKicker" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', color: '#EAF7F4', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '7px 15px', borderRadius: 999 }}>
                 <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#C7EDE6' }} />
-                Run by professionals
+                Run By Professionals
               </div>
-              <h1
-                className="siteBannerTitle"
-                style={{
-                  fontWeight: 500,
-                  fontSize: 66,
-                  lineHeight: 1.02,
-                  margin: '0 0 20px',
-                  color: '#ffffff',
-                  letterSpacing: '-0.025em',
-                }}
-              >
-                Our <span style={{ fontWeight: 700 }}>Medical Team</span>
+              <h1 className="siteBannerTitle" style={{ margin: '0 0 12px', color: '#ffffff' }}>
+                Our <span>Medical Team</span>
               </h1>
-              <p style={{ fontSize: 24, lineHeight: 1.6, color: 'rgba(255,255,255,0.92)', margin: 0, maxWidth: 780 }}>
+              <p className="siteBannerTagline">
                 Meet our resident medical officers and visiting specialists providing clinical care across the hospital's
                 departments.
               </p>
@@ -195,17 +157,12 @@ export default function DoctorsView({
                 key={label}
                 type="button"
                 onClick={() => setFilter(label)}
-                className={styles.filter}
+                className={`mgButton ${styles.filter}`}
                 style={{
                   border: `1px solid ${on ? '#06A88C' : '#D2E8E3'}`,
                   background: on ? '#06A88C' : '#ffffff',
                   color: on ? '#ffffff' : '#1F3A34',
-                  fontFamily: 'inherit',
                   fontWeight: 500,
-                  fontSize: 19,
-                  padding: '10px 17px',
-                  borderRadius: 999,
-                  cursor: 'pointer',
                   transition: 'background 0.25s ease, border-color 0.25s ease, color 0.25s ease',
                 }}
               >
@@ -219,6 +176,7 @@ export default function DoctorsView({
       {/* ===== DOCTOR CARDS ===== */}
       <section data-sec="s4" id="team" style={{ maxWidth: 1800, margin: '0 auto', padding: '28px var(--page-pad) 20px', scrollMarginTop: 52 }}>
         <div
+          data-equal-row
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fill, minmax(min(400px, 100%), 1fr))',
@@ -229,6 +187,7 @@ export default function DoctorsView({
           {shown.map((d) => (
             <div
               key={`${d.name}-${d.role}`}
+              data-mg-card
               className={styles.card}
               style={{
                 background: '#ffffff',

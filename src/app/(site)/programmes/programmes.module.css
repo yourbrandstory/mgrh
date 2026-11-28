@@ -56,9 +56,6 @@
   .page h2 {
     font-size: 28px !important;
   }
-  .page p {
-    font-size: 18px !important;
-  }
   .introGrid,
   .communityGrid,
   .programGrid {
@@ -85,9 +82,6 @@
   }
   .page h3 {
     font-size: 20px !important;
-  }
-  .page p {
-    font-size: 16.5px !important;
   }
   .page [style*='text-transform: uppercase'] {
     font-size: 14px !important;

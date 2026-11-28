@@ -62,18 +62,6 @@ export default function EmergencyPopup() {
           </button>
         </div>
         <div className={styles.body}>
-          <a
-            href="tel:+912168260247"
-            className={styles.helpline}
-          >
-            <div>
-              <div className={styles.helplineLabel}>Hospital helpline</div>
-              <div className={styles.helplinePhone}>+91 21682 60247</div>
-            </div>
-            <svg width={26} height={26} viewBox="0 0 24 24" fill="none" stroke="#E1332A" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1Z" />
-            </svg>
-          </a>
           <p className={styles.intro}>In a serious emergency, come straight to the casualty ward — no appointment, no queue, no payment. Intensive care and both operation theatres are on the same floor.</p>
           <div className={styles.points}>
             {emergencyPoints.map((point) => (
@@ -86,7 +74,7 @@ export default function EmergencyPopup() {
             ))}
           </div>
           <div className={styles.footerRow}>
-            <a href="tel:+912168260247" className={styles.helpButton}>Hospital Helpline</a>
+            <a href="tel:+919822737195" className={`mgButton ${styles.helpButton}`}>+91 98227 37195</a>
             <span className={styles.address}>Mahabaleshwar - Medha Road, Satara – 412 806</span>
           </div>
         </div>

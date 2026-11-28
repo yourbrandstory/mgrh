@@ -48,7 +48,7 @@ function buildGroups(rows: PublicFacility[], categories: PublicCategory[]): Faci
     const fallback = fallbackGroups.find((g) => normalizeName(g.title) === normalizeName(name));
     const category = categories.find((c) => normalizeName(c.name) === normalizeName(name));
     const group: FacilityGroup = {
-      id: fallback?.id || slug(name),
+      id: fallback?.id || (/wards/i.test(name) ? 'wards' : slug(name)),
       title: name,
       blurb: category?.tagline || fallback?.blurb || '',
       bg: i % 2 === 0 ? '#ffffff' : '#F7FBFA',

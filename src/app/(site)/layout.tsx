@@ -66,6 +66,14 @@ const alertIcon = (
   </svg>
 );
 
+const sirenIcon = (
+  <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 16v-4a7 7 0 0 1 14 0v4" />
+    <path d="M3.5 16h17v3.5h-17z" />
+    <path d="M12 2v2M4.2 5.2l1.5 1.5M19.8 5.2l-1.5 1.5" />
+  </svg>
+);
+
 const emergencyMenuIcon = (
   <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="#9e2018" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true">
     <circle cx={12} cy={12} r={9.5} />
@@ -86,12 +94,10 @@ const alertBandPhoneIcon = (
 );
 
 const ADDRESS_LINE = 'Mahabaleshwar - Medha Road, District - Satara – 412 806, Maharashtra';
-const PHONE_TEXT = '+91 21682 60247';
-const PHONE_HREF = 'tel:+912168260247';
+const PHONE_TEXT = '+91 98227 37195';
+const PHONE_HREF = 'tel:+919822737195';
 const EMAIL_TEXT = 'info@mgrh-mahabaleshwar.org';
-const OPD_SHORT = 'OPD 9:00 – 17:00 · Casualty open 24 hours';
-const OPD_CONTACT = 'OPD 09:00 a.m. to 01:00 p.m. and 04:00 p.m. to 06:00 p.m. · Casualty open 24 hours';
-const OPD_ABOUT = 'OPD time 09:00 am - 01:00 pm and 04:00 pm -06:00 pm';
+const OPD_TIMINGS = 'OPD Timings: 9 a.m. to 1 p.m. and 4 p.m. to 6 p.m.';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -111,7 +117,7 @@ const SECTION_LINKS = [
   { label: 'Programmes · all', href: '/programmes#programmes' },
   ...programmeGroups.map((g) => ({
     label: `Programmes · ${g.title}`,
-    href: `/programmes#${programmeSlug(g.title)}`,
+    href: `/programmes#grp-${programmeSlug(g.title)}`,
   })),
   { label: 'Support · donate', href: '/support#donate' },
   { label: 'Support · volunteer', href: '/support#volunteer' },
@@ -195,7 +201,11 @@ function TopBand({ pathname }: { pathname: string }) {
         <div className={styles.bandRight} style={{ display: 'flex', alignItems: 'center', gap: 26, flexWrap: 'wrap' }}>
           <span className={styles.bandLine} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
             {clockIcon}
-            {OPD_CONTACT}
+            {OPD_TIMINGS}
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, color: '#FFFFFF', fontWeight: 600 }}>
+            {phoneFilledIcon}
+            <a href={PHONE_HREF} className={styles.bandPhone} style={{ color: '#FFFFFF', textDecoration: 'none' }}>{PHONE_TEXT}</a>
           </span>
           <a className={styles.bandSecondary} href="https://www.mgrh-mahabaleshwar.org" style={{ color: '#F0FAFB', textDecoration: 'none' }}>www.mgrh-mahabaleshwar.org</a>
         </div>
@@ -205,7 +215,6 @@ function TopBand({ pathname }: { pathname: string }) {
 
   const compact = pathname === '/' || pathname === '/support' || pathname === '/programmes' || pathname === '/facilities';
   const isFacilities = pathname === '/' || pathname === '/facilities';
-  const opd = pathname === '/about' ? OPD_ABOUT : OPD_SHORT;
 
   return (
     <BandShell
@@ -220,7 +229,7 @@ function TopBand({ pathname }: { pathname: string }) {
         </span>
         <span className={styles.bandLine} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
           {clockIcon}
-          {opd}
+          {OPD_TIMINGS}
         </span>
       </div>
       <div className={styles.bandRight} style={{ display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
@@ -287,12 +296,12 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
     cursor: 'pointer',
     fontFamily: FONT,
   };
-  const emergencyIcon = alertBandPhoneIcon;
+  const emergencyIcon = sirenIcon;
 
   return (
     <header style={{ position: 'sticky', top: 0, zIndex: 60, background: '#FFFFFF', borderBottom: `1px solid ${variantA ? '#E0EDE9' : BORDER_LINE}` }}>
       <div className={styles.headerRow} style={{ maxWidth: 1800, margin: '0 auto', padding: '8px var(--page-pad)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
-        <Link href="/" className={styles.logoLink} style={{ display: 'block', flex: '0 0 auto' }} aria-label={`${hospitalName} — home`}>
+        <Link href="/" className={styles.logoLink} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto', padding: 0, lineHeight: 0 }} aria-label={`${hospitalName} — home`}>
           <Image src="/images/mgrh-logo.webp"
             width={250}
             height={220} alt={hospitalName} className={styles.logo} style={{ height: 84, width: 'auto', display: 'block' }}
@@ -325,7 +334,7 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
           </div>
           <button
             type="button"
-            className={`site-emergency-hover ${styles.emergencyBtn}`}
+            className={`site-emergency-hover mgButton ${styles.emergencyBtn}`}
             onClick={openEmergencyPopup}
             style={emergencyStyle}
           >
@@ -366,10 +375,6 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
               </Link>
             );
           })}
-          <a href={PHONE_HREF} className={styles.mobilePhone}>
-            {alertBandPhoneIcon}
-            {PHONE_TEXT}
-          </a>
         </div>
       ) : null}
     </header>
@@ -400,9 +405,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     if (typeof IntersectionObserver === 'undefined') return;
     const root = document.documentElement;
     root.classList.add('mg-scroll-ready');
-    const nodes = Array.from(document.querySelectorAll<HTMLElement>('main section')).filter(
-      (el, index) => index > 0 && !el.hasAttribute('data-sec') && !el.hasAttribute('data-mg-reveal'),
-    );
+    const nodes = Array.from(
+      document.querySelectorAll<HTMLElement>('main section:not(:first-of-type), main [data-mg-card]'),
+    ).filter((el) => !el.hasAttribute('data-mg-reveal'));
     nodes.forEach((el, index) => {
       el.setAttribute('data-mg-reveal', '');
       el.style.setProperty('--mg-reveal-delay', `${Math.min(index, 5) * 45}ms`);
@@ -417,7 +422,14 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     );
-    nodes.forEach((el) => io.observe(el));
+    nodes.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.classList.add('mg-revealed');
+        return;
+      }
+      io.observe(el);
+    });
     return () => io.disconnect();
   }, [pathname]);
 
@@ -453,7 +465,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <div>
               <div style={{ fontWeight: 600, fontSize: 16, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#C7EDE6', marginBottom: 16 }}>Find us</div>
               <div style={{ fontSize: '18.5px', lineHeight: 1.6, color: '#EAF7F4', marginBottom: 14 }}>{settings.address_line1}<br />{settings.address_line2}<br />{settings.address_line3}</div>
-              <Link href="/contact" className={styles.footerLink} style={{ fontSize: 18, fontWeight: 600, color: '#FFFFFF', textDecoration: 'underline', textUnderlineOffset: 4 }}>Get directions</Link>
+              <Link href="/contact#finding-us" className={styles.footerLink} style={{ fontSize: 18, fontWeight: 600, color: '#FFFFFF', textDecoration: 'underline', textUnderlineOffset: 4 }}>Get Directions</Link>
             </div>
             <div>
               <div style={{ fontWeight: 600, fontSize: 16, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#C7EDE6', marginBottom: 16 }}>Opening hours</div>
@@ -478,38 +490,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
       </footer>
-
-      {pathname !== '/' ? (
-        <div className={styles.fab} style={{ position: 'fixed', right: 30, bottom: 30, zIndex: 90, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 14 }}>
-          <button
-            type="button"
-            aria-expanded={false}
-            aria-label="Browse this page"
-            className={styles.fabBtn}
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: '50%',
-              border: 'none',
-              cursor: 'pointer',
-              background: EMERGENCY,
-              color: '#FFFFFF',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              boxShadow: `rgba(225, 51, 42, 0.6) 0px 16px 34px -10px`,
-              fontFamily: FONT,
-            }}
-          >
-            <svg width={28} height={28} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M4 21V9.4a1 1 0 0 1 .55-.9L11.5 5a1 1 0 0 1 .9 0l7.05 3.5a1 1 0 0 1 .55.9V21" />
-              <path d="M2.5 21h19" />
-              <path d="M12 9.6v5.2M9.4 12.2h5.2" strokeWidth={2.1} />
-              <path d="M9.6 21v-3.1h4.8V21" />
-            </svg>
-          </button>
-        </div>
-      ) : null}
 
       <div className={styles.mobileFab}>
         {mobileMenuOpen ? (

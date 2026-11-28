@@ -32,6 +32,7 @@ function ProgramCard({
 
   return (
     <div
+      data-mg-card
       id={`grp-${group.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`}
       style={{
         scrollMarginTop: 72,
@@ -56,7 +57,7 @@ function ProgramCard({
           {rows.length} programmes
         </span>
       </div>
-      <div className={styles.programGrid}>
+      <div data-equal-row className={styles.programGrid}>
         <div className={styles.programBody}>
           <h2
             style={{
@@ -163,7 +164,7 @@ export default function ProgrammesPage() {
   return (
     <div className={styles.page}>
       {/* ===== HERO ===== */}
-      <section data-sec="s0" style={{ position: 'relative', overflow: 'hidden' }}>
+      <section data-sec="s0" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden' }}>
         <div
           style={{
             position: 'absolute',
@@ -206,60 +207,21 @@ export default function ProgrammesPage() {
           }}
         />
 
-        <div className={styles.heroInner} style={{ position: 'relative', zIndex: 4, maxWidth: MAX_W, margin: '0 auto', padding: '52px var(--page-pad) 84px' }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 9,
-              fontSize: 15,
-              letterSpacing: '0.12em',
-              fontWeight: 500,
-              textTransform: 'uppercase',
-              color: 'rgba(255,255,255,0.72)',
-              marginBottom: 40,
-              flexWrap: 'wrap',
-            }}
-          >
+        <div data-banner-inner className={styles.heroInner} style={{ position: 'relative', zIndex: 4, maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
+          <div className="siteBannerKicker" style={{ display: 'flex', alignItems: 'center', gap: 9, letterSpacing: '0.12em', fontWeight: 500, textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)', marginBottom: 12, flexWrap: 'wrap' }}>
             <span style={{ cursor: 'pointer' }}>Home</span>
             <span style={{ opacity: 0.5 }}>/</span>
             <span style={{ color: 'rgba(255,255,255,0.6)' }}>Programmes</span>
           </div>
           <div style={{ maxWidth: 640 }}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 10,
-                background: 'rgba(255,255,255,0.16)',
-                border: '1px solid rgba(255,255,255,0.28)',
-                color: '#EAF7F4',
-                fontSize: 15,
-                fontWeight: 600,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                padding: '7px 15px',
-                borderRadius: 999,
-                marginBottom: 22,
-              }}
-            >
+            <div className="siteBannerKicker" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', color: '#EAF7F4', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '7px 15px', borderRadius: 999 }}>
               <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#C7EDE6' }} />
-              Twelve programmes, free of charge
+              Twelve Programmes, Free Of Charge
             </div>
-            <h1
-              className="siteBannerTitle"
-              style={{
-                fontWeight: 500,
-                fontSize: 62,
-                lineHeight: 1.02,
-                margin: '0 0 20px',
-                color: '#ffffff',
-                letterSpacing: '-0.025em',
-              }}
-            >
-              Our <span style={{ fontWeight: 700 }}>Programmes</span>
+            <h1 className="siteBannerTitle" style={{ margin: '0 0 12px', color: '#ffffff' }}>
+              Our <span>Programmes</span>
             </h1>
-            <p style={{ fontSize: 22, lineHeight: 1.6, color: 'rgba(255,255,255,0.92)', margin: 0, maxWidth: 560 }}>
+            <p className="siteBannerTagline">
               Preventive and continuing care for the rural community around Mahabaleshwar, delivered from one campus.
             </p>
           </div>
@@ -279,7 +241,7 @@ export default function ProgrammesPage() {
         >
           <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
           <h2 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34' }}>
-            Programs and <span style={{ fontWeight: 700 }}>Community Service</span>
+            Programmes and <span style={{ fontWeight: 700 }}>Community Service</span>
           </h2>
         </div>
       </section>
@@ -355,26 +317,18 @@ export default function ProgrammesPage() {
         >
           <div style={{ maxWidth: 760 }}>
             <h3 style={{ fontWeight: 600, fontSize: 28, margin: '0 0 12px', color: '#ffffff' }}>Want to join a camp or clinic?</h3>
-            <p style={{ margin: 0, fontSize: 20, lineHeight: 1.6, color: 'rgba(255,255,255,0.94)' }}>
+            <p className="mgOnDarkBody" style={{ margin: 0 }}>
               Call the hospital for clinic days, camp dates and referral guidance. Consultations, tests and medication are provided
               free of charge.
             </p>
           </div>
           <a
             href="tel:+919822737195"
-            className={styles.campBtn}
+            className={`mgButton ${styles.campBtn}`}
             style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 10,
               background: 'transparent',
               border: '2px solid #ffffff',
               color: '#ffffff',
-              fontWeight: 700,
-              fontSize: 18,
-              padding: '13px 26px',
-              borderRadius: 999,
-              whiteSpace: 'nowrap',
             }}
           >
             <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

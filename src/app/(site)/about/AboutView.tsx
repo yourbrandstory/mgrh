@@ -63,6 +63,7 @@ export default function AboutView() {
   const tlOuterRef = useRef<HTMLDivElement>(null);
   const tlViewRef = useRef<HTMLDivElement>(null);
   const tlTrackRef = useRef<HTMLDivElement>(null);
+  const anchorCorrected = useRef(false);
 
   useEffect(() => {
     const header = document.querySelector('header') as HTMLElement | null;
@@ -102,6 +103,23 @@ export default function AboutView() {
       window.removeEventListener('scroll', onScroll);
       ro?.disconnect();
     };
+  }, [headerH, barH]);
+
+  // A direct hash load scrolls before the measured jump-bar height is known.
+  // Re-seat it once so the heading lands at the same offset as a normal click.
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (!['who', 'history', 'vision', 'why', 'location'].includes(id)) return;
+    const frame = requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const offset = headerH + barH + 58;
+      const current = el.getBoundingClientRect().top;
+      if (anchorCorrected.current || Math.abs(current - offset) <= 4) return;
+      window.scrollTo({ top: current + window.scrollY - offset, behavior: 'instant' });
+      anchorCorrected.current = true;
+    });
+    return () => cancelAnimationFrame(frame);
   }, [headerH, barH]);
 
   useEffect(() => {
@@ -230,17 +248,12 @@ export default function AboutView() {
                 <a
                   key={section.href}
                   href={section.href}
-                  className={styles.jumpLink}
+                  className={`mgButton ${styles.jumpLink}`}
                   style={{
                     flex: 'none',
                     border: `1px solid ${on ? '#2FAFAF' : '#D2E8E3'}`,
                     background: on ? '#2FAFAF' : '#ffffff',
                     color: on ? '#ffffff' : '#1F3A34',
-                    fontWeight: on ? 700 : 500,
-                    fontSize: 18,
-                    padding: '7px 14px',
-                    borderRadius: '999px',
-                    whiteSpace: 'nowrap',
                     transition: 'background 0.25s ease, border-color 0.25s ease, color 0.25s ease',
                   }}
                 >
@@ -253,7 +266,7 @@ export default function AboutView() {
       </div>
 
       {/* ===== HERO ===== */}
-      <section data-sec="s0" style={{ position: 'relative', overflow: 'hidden', borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}>
+      <section data-sec="s0" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden', borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}>
         <div style={{ position: 'absolute', inset: 0, zIndex: 0, background: '#27A08E' }} />
         <div
           style={{
@@ -290,60 +303,21 @@ export default function AboutView() {
               'linear-gradient(90deg, rgba(3,96,84,0.72) 0%, rgba(4,110,100,0.62) 36%, rgba(10,140,140,0.28) 68%, rgba(69,184,204,0) 100%)',
           }}
         />
-        <div className={styles.heroInner} style={{ position: 'relative', zIndex: 4, maxWidth: MAX_W, margin: '0 auto', padding: '52px var(--page-pad) 84px' }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 9,
-              fontSize: 17,
-              letterSpacing: '0.12em',
-              fontWeight: 500,
-              textTransform: 'uppercase',
-              color: 'rgba(255,255,255,0.72)',
-              marginBottom: 40,
-              flexWrap: 'wrap',
-            }}
-          >
+        <div data-banner-inner className={styles.heroInner} style={{ position: 'relative', zIndex: 4, maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
+          <div className="siteBannerKicker" style={{ display: 'flex', alignItems: 'center', gap: 9, letterSpacing: '0.12em', fontWeight: 500, textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)', marginBottom: 12, flexWrap: 'wrap' }}>
             <span style={{ cursor: 'pointer' }}>Home</span>
             <span style={{ opacity: 0.5 }}>/</span>
             <span style={{ color: 'rgba(255,255,255,0.6)' }}>About Us</span>
           </div>
           <div style={{ maxWidth: 640 }}>
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 10,
-                background: 'rgba(255,255,255,0.16)',
-                border: '1px solid rgba(255,255,255,0.28)',
-                color: '#EAF7F4',
-                fontSize: 17,
-                fontWeight: 600,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                padding: '7px 15px',
-                borderRadius: '999px',
-                marginBottom: 22,
-              }}
-            >
+            <div className="siteBannerKicker" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', color: '#EAF7F4', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '7px 15px', borderRadius: '999px' }}>
               <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#C7EDE6' }} />
-              Serving Mahabaleshwar since 1914
+              Serving Mahabaleshwar Since 1914
             </div>
-            <h1
-              className="siteBannerTitle"
-              style={{
-                fontWeight: 500,
-                fontSize: 66,
-                lineHeight: 1.02,
-                margin: '0 0 20px',
-                color: '#ffffff',
-                letterSpacing: '-0.025em',
-              }}
-            >
-              About <span style={{ fontWeight: 700 }}>Us</span>
+            <h1 className="siteBannerTitle" style={{ margin: '0 0 12px', color: '#ffffff' }}>
+              About <span>Us</span>
             </h1>
-            <p style={{ fontSize: 24, lineHeight: 1.6, color: 'rgba(255,255,255,0.92)', margin: 0, maxWidth: 560 }}>
+            <p className="siteBannerTagline">
               Situated in the lush green landscape of Mahabaleshwar, District Satara, Maharashtra, India
             </p>
           </div>
@@ -356,6 +330,7 @@ export default function AboutView() {
           <SectionHead title="Who We Are" />
         </div>
         <div
+          data-equal-row
           className={styles.whoGrid}
           style={{
             display: 'grid',
@@ -384,7 +359,7 @@ export default function AboutView() {
             <button
               type="button"
               onClick={() => setWhoExpanded((v) => !v)}
-              className={styles.readMoreBtn}
+              className={`mgButton ${styles.readMoreBtn}`}
               aria-expanded={whoExpanded ? 'true' : 'false'}
             >
               {whoExpanded ? 'Read Less' : 'Read More'}
@@ -788,6 +763,7 @@ export default function AboutView() {
           <SectionHead title="Where We Are" />
         </div>
         <div
+          data-equal-row
           className={styles.locationGrid}
           style={{
             display: 'grid',
@@ -843,6 +819,7 @@ export default function AboutView() {
       {/* ===== HELP BAND ===== */}
       <section data-sec="s6" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '34px var(--page-pad) 70px' }}>
         <div
+          data-equal-row
           className={styles.helpBand}
           style={{
             background: '#F1F8F6',
@@ -865,19 +842,8 @@ export default function AboutView() {
           </div>
           <a
             href="tel:+919822737195"
-            className={styles.helpBtn}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 10,
-              background: '#06A88C',
-              color: '#fff',
-              fontWeight: 700,
-              fontSize: 20,
-              padding: '14px 26px',
-              borderRadius: 999,
-              whiteSpace: 'nowrap',
-            }}
+            className={`mgButton ${styles.helpBtn}`}
+            style={{ background: '#06A88C', color: '#fff' }}
           >
             +91 98227 37195
           </a>

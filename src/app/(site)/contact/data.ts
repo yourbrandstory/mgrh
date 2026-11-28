@@ -18,7 +18,7 @@ export const contactDetails: ContactDetail[] = [
   },
   {
     label: 'Telephone',
-    value: '+91 21682 60247',
+    value: '+91 98227 37195',
     extra: '',
     hasExtra: false,
     icon: 'phone',

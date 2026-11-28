@@ -52,7 +52,7 @@ export default function ContactPage() {
   return (
     <div className={styles.page}>
       {/* ===== HERO ===== */}
-      <section data-sec="s0" style={{ position: 'relative', overflow: 'hidden' }}>
+      <section data-sec="s0" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(100deg, #10A08A 0%, #14A695 34%, #1BAAA8 66%, #2BB2C4 100%)' }} />
         <div style={{ position: 'absolute', inset: 0, background: '#48A8A2' }} />
         <div className={styles.heroArt} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: '52%', overflow: 'hidden' }}>
@@ -62,18 +62,18 @@ export default function ContactPage() {
             priority/>
         </div>
         <div className="siteBannerOverlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(3,96,84,0.72) 0%, rgba(4,110,100,0.62) 36%, rgba(10,140,140,0.28) 68%, rgba(69,184,204,0) 100%)' }} />
-        <div className={styles.heroGrid} style={{ position: 'relative', zIndex: 2, maxWidth: 1800, margin: '0 auto', padding: '52px var(--page-pad) 76px', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(320px, 400px)', gap: 60, alignItems: 'center' }}>
+        <div data-banner-inner className={styles.heroGrid} style={{ position: 'relative', zIndex: 2, maxWidth: 1800, margin: '0 auto', padding: '0 var(--page-pad)', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(320px, 400px)', gap: 60, alignItems: 'center' }}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 9, fontSize: 17, letterSpacing: '0.12em', fontWeight: 500, textTransform: 'uppercase', color: 'rgba(255,255,255,0.74)', marginBottom: 20, flexWrap: 'wrap' }}>
+            <div className="siteBannerKicker" style={{ display: 'flex', alignItems: 'center', gap: 9, letterSpacing: '0.12em', fontWeight: 500, textTransform: 'uppercase', color: 'rgba(255,255,255,0.74)', marginBottom: 12, flexWrap: 'wrap' }}>
               <span style={{ cursor: 'pointer' }}>Home</span><span style={{ opacity: 0.5 }}>/</span>
               <span style={{ color: 'rgba(255,255,255,0.6)' }}>Contact Us</span>
             </div>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', color: '#EAF7F4', fontSize: 17, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '7px 15px', borderRadius: 999, marginBottom: 22 }}>
+            <div className="siteBannerKicker" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', color: '#EAF7F4', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '7px 15px', borderRadius: 999 }}>
               <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#C7EDE6' }} />
-              Open everyday of the year
+              Open Everyday Of The Year
             </div>
-            <h1 className="siteBannerTitle" style={{ fontWeight: 500, fontSize: 62, lineHeight: 1.02, margin: '0 0 20px', color: '#FFFFFF', letterSpacing: '-0.03em' }}>Contact <span style={{ fontWeight: 700 }}>Us</span></h1>
-            <p style={{ fontSize: 23, lineHeight: 1.5, color: 'rgba(255,255,255,0.92)', margin: 0, maxWidth: 780 }}>Have a question, need information about our services, or need help reaching the hospital?</p>
+            <h1 className="siteBannerTitle" style={{ margin: '0 0 12px', color: '#FFFFFF' }}>Contact <span>Us</span></h1>
+            <p className="siteBannerTagline">Have a question, need information about our services, or need help reaching the hospital?</p>
           </div>
           <div className={styles.heroSpacer} />
         </div>
@@ -81,7 +81,7 @@ export default function ContactPage() {
 
       {/* ===== CONTACT DETAILS + PHOTO ===== */}
       <section data-sec="s1" style={{ maxWidth: 1800, margin: '0 auto', padding: '56px var(--page-pad) 0' }}>
-        <div className={styles.detailsGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))', gap: 56, alignItems: 'start' }}>
+        <div data-equal-row className={styles.detailsGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))', gap: 56, alignItems: 'start' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, borderBottom: '1px solid #E6ECEA', paddingBottom: 14, marginBottom: 30 }}>
               <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
@@ -95,7 +95,11 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <div style={{ fontSize: '14.5px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#0B7F73', marginBottom: 7 }}>{d.label}</div>
-                    <div className={styles.detailValue} style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}>{d.value}</div>
+                    {d.label === 'Telephone' ? (
+                      <a href="tel:+919822737195" className={styles.detailValue} style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}>{d.value}</a>
+                    ) : (
+                      <div className={styles.detailValue} style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}>{d.value}</div>
+                    )}
                     {d.hasExtra && <div className={styles.detailValue} style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}>{d.extra}</div>}
                   </div>
                 </div>
@@ -125,7 +129,7 @@ export default function ContactPage() {
       </section>
 
       {/* ===== MAP ===== */}
-      <section data-sec="s2" style={{ maxWidth: 1800, margin: '0 auto', padding: '60px var(--page-pad) 90px' }}>
+      <section data-sec="s2" id="finding-us" style={{ maxWidth: 1800, margin: '0 auto', padding: '60px var(--page-pad) 90px' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, borderBottom: '1px solid #E6ECEA', paddingBottom: 14, marginBottom: 26 }}>
           <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
           <h2 style={{ fontWeight: 600, fontSize: 31, margin: 0, color: '#1F3A34' }}>Finding us</h2>
@@ -149,8 +153,8 @@ export default function ContactPage() {
             href="https://www.google.com/maps/dir/?api=1&destination=Morarji+Gokuldas+Rural+Hospital,+Mahabaleshwar"
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.directionsBtn}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: '#06A88C', color: '#FFFFFF', fontWeight: 700, fontSize: 18, padding: '14px 26px', borderRadius: 999, textDecoration: 'none' }}
+            className={`mgButton ${styles.directionsBtn}`}
+            style={{ background: '#06A88C', color: '#FFFFFF', textDecoration: 'none' }}
           >
             Get Directions
           </a>

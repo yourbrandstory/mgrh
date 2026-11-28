@@ -91,7 +91,7 @@ export default function HomeView() {
       {centres.map((c) => (
         <a
           key={c.name}
-          href="/facilities"
+          href={`/facilities#${c.anchor}`}
           className={styles.facilityCard}
           style={{
             flex: 'none',
@@ -117,66 +117,11 @@ export default function HomeView() {
               backgroundPosition: 'center',
             }}
           />
-          <div
-            style={{
-              padding: '22px 24px 24px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: c.count ? 'space-between' : 'flex-start',
-              gap: 14,
-            }}
-          >
+          <div style={{ padding: '22px 24px 24px' }}>
             <span style={{ fontWeight: 600, fontSize: 21, lineHeight: 1.26, color: '#0B4F45' }}>{c.name}</span>
-            {c.count ? (
-              <span
-                style={{
-                  flex: 'none',
-                  fontSize: 14,
-                  fontWeight: 800,
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  color: c.count === 'Coming Soon' ? '#E1332A' : '#5A6A66',
-                  background: c.count === 'Coming Soon' ? '#FDF1F0' : 'transparent',
-                  border: c.count === 'Coming Soon' ? '1px solid #F6D8D5' : 'none',
-                  borderRadius: 999,
-                  padding: c.count === 'Coming Soon' ? '6px 12px' : 0,
-                }}
-              >
-                {c.count}
-              </span>
-            ) : null}
           </div>
         </a>
       ))}
-      <a
-        href="/facilities"
-        className={styles.facilityMore}
-        style={{
-          flex: 'none',
-          width: 300,
-          maxWidth: '82vw',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          gap: 14,
-          background: '#ffffff',
-          border: '1px solid rgba(255,255,255,0.38)',
-          borderRadius: 16,
-          padding: '30px 32px',
-          color: '#0B4F45',
-        }}
-      >
-        <span style={{ fontWeight: 600, fontSize: 23, lineHeight: 1.24 }}>More departments</span>
-        <span style={{ fontSize: 17.5, lineHeight: 1.5, color: '#4E5F5A' }}>
-          Theatres, maternity, dental, diagnostics and the wards — all photographed.
-        </span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, fontSize: 19, fontWeight: 700, color: '#0A8E7B' }}>
-          Read more
-          <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="#0B6558" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12h13M12 5.5l6.5 6.5L12 18.5" />
-          </svg>
-        </span>
-      </a>
     </div>
   );
 
@@ -259,18 +204,8 @@ export default function HomeView() {
             <div className={styles.heroActions} style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
               <a
                 href="/facilities"
-                className={styles.heroPrimary}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 11,
-                  background: '#0A8E7B',
-                  color: '#ffffff',
-                  fontWeight: 700,
-                  fontSize: 21,
-                  padding: '17px 32px',
-                  borderRadius: 999,
-                }}
+                className={`mgButton ${styles.heroPrimary}`}
+                style={{ background: '#0A8E7B', color: '#ffffff' }}
               >
                 Our departments
                 <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
@@ -279,19 +214,8 @@ export default function HomeView() {
               </a>
               <a
                 href="/doctors"
-                className={styles.heroSecondary}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 11,
-                  border: '1px solid #9FD0C7',
-                  background: 'rgba(255,255,255,0.7)',
-                  color: '#0B5F55',
-                  fontWeight: 700,
-                  fontSize: 21,
-                  padding: '17px 32px',
-                  borderRadius: 999,
-                }}
+                className={`mgButton ${styles.heroSecondary}`}
+                style={{ border: '1px solid #9FD0C7', background: 'rgba(255,255,255,0.7)', color: '#0B5F55' }}
               >
                 Find a doctor
               </a>
@@ -337,18 +261,8 @@ export default function HomeView() {
             </p>
             <a
               href="/about#who"
-              className={styles.readHistory}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 11,
-                background: '#0A8E7B',
-                color: '#ffffff',
-                fontWeight: 700,
-                fontSize: 20,
-                padding: '16px 30px',
-                borderRadius: 999,
-              }}
+              className={`mgButton ${styles.readHistory}`}
+              style={{ background: '#0A8E7B', color: '#ffffff' }}
             >
               Read More
               <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
@@ -369,7 +283,7 @@ export default function HomeView() {
               <div style={{ fontSize: 15.5, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#0B6558', marginBottom: 12 }}>
                 Our promise
               </div>
-              <p style={{ margin: 0, fontWeight: 500, fontSize: 22, lineHeight: 1.46, color: '#0B4F45' }}>
+              <p className="mgKeepParagraph" style={{ margin: 0, fontWeight: 500, fontSize: 22, lineHeight: 1.46, color: '#0B4F45' }}>
                 Consultation, diagnostic tests, medication and hospital stay — all provided free of charge, under one roof.
               </p>
             </div>
@@ -445,8 +359,8 @@ export default function HomeView() {
               'radial-gradient(900px 260px at 12% 0%, rgba(255,255,255,0.16), transparent 70%), linear-gradient(100deg, rgba(7,102,88,0.96) 0%, rgba(9,124,108,0.9) 46%, rgba(14,148,142,0.78) 78%, rgba(24,168,178,0.66) 100%)',
           }}
         />
-        <div style={{ position: 'relative', zIndex: 2, maxWidth: MAX_W, margin: '0 auto', padding: '66px var(--page-pad) 70px' }}>
-          <div className={styles.glanceGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 22 }}>
+        <div data-mg-numbers style={{ position: 'relative', zIndex: 2, maxWidth: MAX_W, margin: '0 auto', padding: '36px var(--page-pad)' }}>
+          <div className={styles.glanceGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(4, minmax(0, 1fr))', gap: 0 }}>
             {glance.map((g, i) => {
               const isFree = i === glance.length - 1;
               return (
@@ -454,29 +368,21 @@ export default function HomeView() {
                   key={g.label}
                   className={isFree ? styles.freeStat : styles.statCard}
                   style={{
-                    borderTop: `3px solid ${isFree ? 'rgba(255,255,255,0.82)' : 'rgba(255,255,255,0.36)'}`,
-                    padding: isFree ? '30px 28px' : '26px 26px',
-                    background: isFree ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.08)',
-                    border: `1px solid ${isFree ? 'rgba(255,255,255,0.42)' : 'rgba(255,255,255,0.16)'}`,
-                    borderRadius: 20,
-                    backdropFilter: 'blur(8px)',
-                    boxShadow: isFree ? '0 26px 50px -32px rgba(3,42,36,0.9)' : 'none',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: 14,
+                    minWidth: 0,
+                    padding: '12px 18px',
+                    borderLeft: i === 0 ? 'none' : '1px solid rgba(255,255,255,0.34)',
+                    background: 'transparent',
+                    boxShadow: 'none',
                   }}
                 >
-                  <div
-                    style={{
-                      fontWeight: isFree ? 800 : 700,
-                      fontSize: isFree ? 64 : 48,
-                      lineHeight: 1,
-                      letterSpacing: isFree ? '-0.045em' : '-0.026em',
-                      color: '#ffffff',
-                      marginBottom: 12,
-                      textShadow: '0 2px 16px rgba(3,42,36,0.4)',
-                    }}
-                  >
+                  <span style={{ fontWeight: isFree ? 800 : 700, fontSize: 42, lineHeight: 1, letterSpacing: '-0.03em', color: '#ffffff', whiteSpace: 'nowrap' }}>
                     {g.value}
-                  </div>
-                  <div style={{ fontSize: 18.5, lineHeight: 1.5, color: '#FFFFFF' }}>{g.label}</div>
+                  </span>
+                  <span style={{ fontSize: 16.5, lineHeight: 1.35, color: '#FFFFFF' }}>{g.label}</span>
                 </div>
               );
             })}
@@ -539,21 +445,11 @@ export default function HomeView() {
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
               <a
-                href="tel:+912168260247"
-                className={styles.emergencyCall}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 10,
-                  background: '#E1332A',
-                  color: '#fff',
-                  fontWeight: 700,
-                  fontSize: 20,
-                  padding: '16px 30px',
-                  borderRadius: 999,
-                }}
+                href="tel:+919822737195"
+                className={`mgButton ${styles.emergencyCall}`}
+                style={{ background: '#E1332A', color: '#fff' }}
               >
-                +91 21682 60247
+                +91 98227 37195
               </a>
             </div>
           </div>
@@ -576,9 +472,9 @@ export default function HomeView() {
             <div style={{ display: 'flex', flexDirection: 'column', marginBottom: 28 }}>
               {[
                 { label: 'Address', value: 'Mahabaleshwar - Medha Road, District - Satara – 412 806, Maharashtra' },
-                { label: 'Telephone', value: '+91 21682 60247' },
+                { label: 'Telephone', value: '+91 98227 37195' },
                 { label: 'Email', value: 'info@mgrh-mahabaleshwar.org' },
-                { label: 'OPD hours', value: '09:00 am – 01:00 pm and 04:00 pm – 06:00 pm' },
+                { label: 'OPD Timings', value: '9 a.m. to 1 p.m. and 4 p.m. to 6 p.m.' },
               ].map((r) => (
                 <div
                   key={r.label}
@@ -632,16 +528,45 @@ export default function HomeView() {
               Our <span style={{ fontWeight: 700 }}>Facilities</span>
             </h2>
           </div>
-          <p style={{ margin: '0 0 34px', fontSize: 21, lineHeight: 1.6, color: 'rgba(255,255,255,0.92)', maxWidth: 900 }}>
+          <p className="mgOnDarkBody" style={{ margin: '0 0 34px', maxWidth: 900 }}>
             The hospital provides OPD, Emergency and Casualty, ICU, operation theatres, diagnostics, maternity care, wards,
             pharmacy and other essential facilities on one campus.
           </p>
 
-          <div className={styles.facilityMarqueeViewport}>
-            <div className={styles.facilityMarqueeTrack}>
-              {renderFacilitySet(false)}
-              {renderFacilitySet(true)}
+          <div className={styles.facilityMarqueeLayout}>
+            <div className={styles.facilityMarqueeViewport}>
+              <div className={styles.facilityMarqueeTrack}>
+                {renderFacilitySet(false)}
+                {renderFacilitySet(true)}
+              </div>
             </div>
+            <a
+              href="/facilities"
+              className={styles.facilityMore}
+              style={{
+                width: 300,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                gap: 14,
+                background: '#ffffff',
+                border: '1px solid rgba(255,255,255,0.38)',
+                borderRadius: 16,
+                padding: '30px 32px',
+                color: '#0B4F45',
+              }}
+            >
+              <span style={{ fontWeight: 600, fontSize: 23, lineHeight: 1.24 }}>More Departments</span>
+              <span style={{ fontSize: 17.5, lineHeight: 1.5, color: '#4E5F5A' }}>
+                Theatres, maternity, dental, diagnostics and the wards — all photographed.
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, fontSize: 19, fontWeight: 700, color: '#0A8E7B' }}>
+                Read More
+                <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="#0B6558" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h13M12 5.5l6.5 6.5L12 18.5" />
+                </svg>
+              </span>
+            </a>
           </div>
         </div>
       </section>
@@ -654,7 +579,6 @@ export default function HomeView() {
       >
         <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
           <div className={styles.supportHeading}>
-            <div className={styles.supportEyebrow}>Your support can help us care for more lives</div>
             <h2 style={{ fontWeight: 500, fontSize: 34, margin: 0, color: '#1F3A34' }}>
               Support <span style={{ fontWeight: 700 }}>us</span>
             </h2>

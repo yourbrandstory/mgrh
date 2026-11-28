@@ -10,7 +10,7 @@ export interface Glance {
 
 export interface Centre {
   name: string;
-  count?: string;
+  anchor: string;
   img: string;
 }
 
@@ -61,13 +61,14 @@ export const glance: Glance[] = [
 
 export const centres: Centre[] = [
   {
-    name: 'Casualty & Critical Care',
+    name: 'Emergency & Critical Care',
+    anchor: 'emergency',
     img: '/images/home-casualty-critical-care.webp',
   },
-  { name: 'Operation Theatres', img: '/images/photo-ot-banner.webp' },
-  { name: 'Maternity & Newborn', img: '/images/photo-icu-bed.webp' },
-  { name: 'Dialysis', count: 'Coming Soon', img: '/images/03-facilities/facility-additional-facilities-corridor.webp' },
-  { name: 'Ophthalmology', count: 'Coming Soon', img: '/images/03-facilities/facility-pathology-lab.webp' },
+  { name: 'Surgery', anchor: 'surgery', img: '/images/photo-ot-banner.webp' },
+  { name: 'Maternity & Child Care', anchor: 'mother', img: '/images/maternity-ward.webp' },
+  { name: 'Diagnostics', anchor: 'diagnostics', img: '/images/photo-pathology.webp' },
+  { name: 'Wards & Support Facilities', anchor: 'wards', img: '/images/photo-corridor.webp' },
 ];
 
 export const programmes: Programme[] = [
@@ -122,7 +123,7 @@ export const support: SupportItem[] = [
 
 export const reachRows: ReachRow[] = [
   { label: 'Address', value: 'Mahabaleshwar - Medha Road, District - Satara – 412 806, Maharashtra' },
-  { label: 'Telephone', value: '+91 21682 60247' },
+  { label: 'Telephone', value: '+91 98227 37195' },
   { label: 'Email', value: 'info@mgrh-mahabaleshwar.org' },
   { label: 'OPD hours', value: '09:00 am – 01:00 pm and 04:00 pm – 06:00 pm' },
 ];

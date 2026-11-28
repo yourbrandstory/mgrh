@@ -104,6 +104,13 @@
   box-shadow: 0 24px 46px -30px rgba(3, 42, 36, 0.8);
 }
 
+.facilityMarqueeLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 22px;
+  align-items: stretch;
+}
+
 .facilityMarqueeViewport {
   width: 100%;
   overflow: hidden;
@@ -254,10 +261,6 @@
     font-size: 26px !important;
   }
 
-  .page p {
-    font-size: 18px !important;
-  }
-
   .page .heroText {
     max-width: 100% !important;
   }
@@ -284,6 +287,10 @@
     align-items: center;
     min-height: 44px;
   }
+
+  .facilityMarqueeLayout {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 @media (max-width: 767px) {
@@ -300,10 +307,6 @@
 
   .page h3 {
     font-size: 20px !important;
-  }
-
-  .page p {
-    font-size: 16.5px !important;
   }
 
   .page [style*='text-transform: uppercase'] {
@@ -331,7 +334,36 @@
   }
 
   .page .glanceGrid {
-    gap: 28px !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+  }
+
+  .page [data-mg-numbers] {
+    padding: 22px 10px !important;
+  }
+
+  .page [data-mg-numbers] .statCard,
+  .page [data-mg-numbers] .freeStat {
+    flex-direction: column !important;
+    gap: 6px !important;
+    padding: 4px 6px !important;
+    text-align: center !important;
+  }
+
+  .page [data-mg-numbers] .statCard span:first-child,
+  .page [data-mg-numbers] .freeStat span:first-child {
+    font-size: 26px !important;
+  }
+
+  .page [data-mg-numbers] .statCard span:last-child,
+  .page [data-mg-numbers] .freeStat span:last-child {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+  }
+
+  .facilityMarqueeLayout {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
   }
 
   .page .infoCard {

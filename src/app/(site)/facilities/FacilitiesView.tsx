@@ -131,6 +131,7 @@ function GroupSection({ group }: { group: FacilityGroup }) {
           {group.items.map((f) => (
             <div
               key={f.slot}
+              data-equal-row
               className={styles.itemGrid}
               style={{ display: 'grid', gridTemplateColumns: '420px 1fr', gap: 46, alignItems: 'start' }}
             >
@@ -225,6 +226,7 @@ export default function FacilitiesView({
   const [activeId, setActiveId] = useState('');
   const [launchOpen, setLaunchOpen] = useState(true);
   const jumpBarRef = useRef<HTMLDivElement>(null);
+  const anchorCorrected = useRef(false);
 
   const allGroups = [...groupsTop, ...groupsBottom];
   const jumps = [
@@ -273,6 +275,22 @@ export default function FacilitiesView({
       ro?.disconnect();
     };
   }, []);
+
+  // Direct hash loads happen before the jump bar has been measured; re-seat once.
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (!sectionIds.includes(id)) return;
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const offset = headerH + barH + 14;
+      const current = el.getBoundingClientRect().top;
+      if (anchorCorrected.current || Math.abs(current - offset) <= 4) return;
+      window.scrollTo({ top: current + window.scrollY - offset, behavior: 'instant' });
+      anchorCorrected.current = true;
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [headerH, barH]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!launchOpen) return;
@@ -338,17 +356,8 @@ export default function FacilitiesView({
             <button
               type="button"
               onClick={openEmergencyPopup}
-              className={styles.jumpPhone}
-              style={{
-                marginLeft: 'auto',
-                background: 'transparent',
-                border: 'none',
-                cursor: 'pointer',
-                fontFamily: 'inherit',
-                fontWeight: 700,
-                color: '#C42A21',
-                whiteSpace: 'nowrap',
-              }}
+              className={`mgButton ${styles.jumpPhone}`}
+              style={{ marginLeft: 'auto', background: 'transparent', border: 'none', color: '#C42A21' }}
             >
               Emergency numbers
             </button>
@@ -393,17 +402,12 @@ export default function FacilitiesView({
                   <a
                     key={j.id}
                     href={`#${j.id}`}
-                    className={styles.jumpLink}
+                    className={`mgButton ${styles.jumpLink}`}
                     style={{
                       flex: 'none',
                       border: `1px solid ${on ? '#2FAFAF' : j.soon ? '#F2C9C5' : '#D2E8E3'}`,
                       background: on ? '#2FAFAF' : j.soon ? '#FFF7F6' : 'transparent',
                       color: on ? '#ffffff' : j.soon ? '#9E2018' : '#1F3A34',
-                      fontWeight: on ? 700 : 500,
-                      fontSize: 15,
-                      padding: '7px 15px',
-                      borderRadius: '999px',
-                      whiteSpace: 'nowrap',
                       transition: 'background 0.25s ease, border-color 0.25s ease, color 0.25s ease',
                     }}
                   >
@@ -417,7 +421,7 @@ export default function FacilitiesView({
       </div>
 
       {/* ===== HERO ===== */}
-      <section data-sec="hero" style={{ position: 'relative', overflow: 'hidden' }}>
+      <section data-sec="hero" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden' }}>
         <div
           style={{
             position: 'absolute',
@@ -453,60 +457,21 @@ export default function FacilitiesView({
               'linear-gradient(90deg, rgba(3,96,84,0.92) 0%, rgba(4,104,94,0.82) 36%, rgba(10,140,140,0.45) 62%, rgba(43,178,196,0.12) 100%)',
           }}
         />
-        <div className={styles.heroInner} style={{ position: 'relative', zIndex: 3, maxWidth: MAX_W, margin: '0 auto', padding: '52px var(--page-pad) 84px' }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 9,
-              fontSize: 17,
-              letterSpacing: '0.12em',
-              fontWeight: 500,
-              textTransform: 'uppercase',
-              color: 'rgba(255,255,255,0.74)',
-              marginBottom: 20,
-              flexWrap: 'wrap',
-            }}
-          >
+        <div data-banner-inner className={styles.heroInner} style={{ position: 'relative', zIndex: 3, maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
+          <div className="siteBannerKicker" style={{ display: 'flex', alignItems: 'center', gap: 9, letterSpacing: '0.12em', fontWeight: 500, textTransform: 'uppercase', color: 'rgba(255,255,255,0.74)', marginBottom: 12, flexWrap: 'wrap' }}>
             <span style={{ cursor: 'pointer' }}>Home</span>
             <span style={{ opacity: 0.5 }}>/</span>
             <span style={{ color: 'rgba(255,255,255,0.6)' }}>Our Facilities</span>
           </div>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 10,
-              background: 'rgba(255,255,255,0.16)',
-              border: '1px solid rgba(255,255,255,0.28)',
-              color: '#EAF7F4',
-              fontSize: 17,
-              fontWeight: 600,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
-              padding: '7px 15px',
-              borderRadius: '999px',
-              marginBottom: 22,
-            }}
-          >
+          <div className="siteBannerKicker" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', color: '#EAF7F4', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '7px 15px', borderRadius: '999px' }}>
             <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#C7EDE6' }} />
             Complete Healthcare Under One Roof
           </div>
           <div style={{ maxWidth: 760 }}>
-            <h1
-              className="siteBannerTitle"
-              style={{
-                fontWeight: 500,
-                fontSize: 56,
-                lineHeight: 1.16,
-                margin: '0 0 20px',
-                color: '#ffffff',
-                letterSpacing: '-0.02em',
-              }}
-            >
+            <h1 className="siteBannerTitle" style={{ margin: '0 0 12px', color: '#ffffff' }}>
               Our Facilities
             </h1>
-            <p style={{ fontSize: 21, lineHeight: 1.6, color: 'rgba(255,255,255,0.92)', margin: 0 }}>
+            <p className="siteBannerTagline">
               Departments covering emergency care, surgery, diagnostics, maternity and inpatient wards all under one roof,
               and all provided free of charge.
             </p>
@@ -537,26 +502,15 @@ export default function FacilitiesView({
             <h3 style={{ fontWeight: 600, fontSize: 27, margin: '0 0 10px', color: '#ffffff' }}>
               Not sure which department you need?
             </h3>
-            <p style={{ margin: 0, fontSize: 18.5, lineHeight: 1.6, color: 'rgba(255,255,255,0.92)' }}>
+            <p className="mgOnDarkBody" style={{ margin: 0 }}>
               Visit the OPD counter when you arrive. Our staff will direct you to the right department, explain any
               tests the doctor orders, and share details of government health care schemes you may be eligible for.
             </p>
           </div>
           <a
             href="tel:+919822737195"
-            className={styles.callBtn}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 10,
-              background: '#ffffff',
-              color: '#0B6558',
-              fontWeight: 700,
-              fontSize: 17,
-              padding: '15px 28px',
-              borderRadius: '999px',
-              whiteSpace: 'nowrap',
-            }}
+            className={`mgButton ${styles.callBtn}`}
+            style={{ background: '#ffffff', color: '#0B6558' }}
           >
             +91 98227 37195
           </a>
@@ -621,7 +575,7 @@ export default function FacilitiesView({
             <p className={styles.launchBody}>
               We are expanding our care for you. Dialysis and Ophthalmology departments are coming soon. Stay tuned!
             </p>
-            <button type="button" onClick={() => setLaunchOpen(false)} className={styles.launchButton}>
+            <button type="button" onClick={() => setLaunchOpen(false)} className={`mgButton ${styles.launchButton}`}>
               Got it
             </button>
           </div>

@@ -38,7 +38,7 @@ export const locationFacts: LocationFact[] = [
     label: 'Serving',
     value: 'Mahabaleshwar town, surrounding villages and visitors to the region',
   },
-  { label: 'contact', value: '+91 21682 60247', phone: true },
+  { label: 'contact', value: '+91 98227 37195', phone: true },
 ];
 
 export const historyItems: HistoryItem[] = [
