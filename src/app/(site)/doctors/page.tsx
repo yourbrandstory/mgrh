@@ -1,4 +1,6 @@
 import { getCategoryRecords, getDoctors, getSupportStaff } from '@/lib/content';
+
+export const revalidate = 300;
 import DoctorsView from './DoctorsView';
 import { fallbackDoctors, supportRows, type DoctorItem, type SupportRow } from './data';
 

@@ -22,13 +22,15 @@
 
 .programBody {
   min-width: 0;
+  padding: 0 44px 42px;
 }
 
 .programImageWrap {
   position: relative;
   align-self: stretch;
+  min-height: 420px;
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: 0 20px 20px 0;
   background: #eef3f1;
 }
 
@@ -69,9 +71,13 @@
     max-width: 520px;
     width: 100%;
   }
+  .programBody {
+    padding: 0 26px 30px;
+  }
   .programImageWrap {
     min-height: 300px;
     order: -1;
+    border-radius: 20px 20px 0 0;
   }
 }
 

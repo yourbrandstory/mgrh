@@ -1,9 +1,10 @@
-'use client';
-
 import Image from 'next/image';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import { fallbackGroups, type FacilityGroup, type FacilityShot } from './data';
 import styles from './facilities.module.css';
+import FacilitiesBackToTop from './FacilitiesBackToTop';
+import FacilitiesJumpBar, { type FacilitiesJump } from './FacilitiesJumpBar';
+import FacilitiesLaunchNotice from './FacilitiesLaunchNotice';
 
 const MAX_W = 1800;
 const COMING_SOON = [
@@ -64,43 +65,17 @@ function SlotRing() {
 }
 
 function ShotImage({ shot, clone, marquee }: { shot: FacilityShot; clone: boolean; marquee: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [load, setLoad] = useState(false);
-
-  useEffect(() => {
-    if (load) return;
-    const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setLoad(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setLoad(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '300px 0px' },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [load]);
-
   return (
-    <div ref={ref} style={{ position: 'absolute', inset: 0 }}>
-      {load ? (
-        <Image
-          src={shot.src}
-          alt={clone ? '' : shot.label}
-          fill
-          sizes={clone || marquee ? '(max-width: 767px) 82vw, 450px' : '(max-width: 1023px) calc(100vw - 32px), 320px'}
-          className={styles.shotImage}
-          loading="lazy"
-          decoding="async"
-        />
-      ) : null}
+    <div style={{ position: 'absolute', inset: 0 }}>
+      <Image
+        src={shot.src}
+        alt={clone ? '' : shot.label}
+        fill
+        sizes={clone || marquee ? '(max-width: 767px) 82vw, 450px' : '(max-width: 1023px) calc(100vw - 32px), 320px'}
+        className={styles.shotImage}
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   );
 }
@@ -142,10 +117,6 @@ function ShotCarousel({ shots, slot }: { shots: FacilityShot[]; slot: string }) 
   );
 }
 
-function toTop() {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
 function GroupSection({ group }: { group: FacilityGroup }) {
   return (
     <section id={group.id} data-sec={group.id} className={styles.anchorSection} style={{ background: group.bg }}>
@@ -166,88 +137,101 @@ function GroupSection({ group }: { group: FacilityGroup }) {
           }}
         >
           <h2 style={{ fontWeight: 600, fontSize: 27, margin: 0, color: '#12564C' }}>{group.title}</h2>
-          <p style={{ margin: 0, fontSize: 18, color: '#4E5F5A', maxWidth: 560 }}>{group.blurb}</p>
+          <p className="mgBodyText" style={{ margin: 0, maxWidth: 560 }}>{group.blurb}</p>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 50 }}>
-          {group.items.map((f) => (
-            <div
-              key={f.slot}
-              data-equal-row
-              className={styles.itemGrid}
-              style={{ display: 'grid', gridTemplateColumns: '420px 1fr', gap: 46, alignItems: 'start' }}
-            >
-              <div>
+          {group.items.map((f) => {
+            if (f.slot === 'p-additional') {
+              const shot = f.shots.find((item) => item.src);
+              return (
+                <div key={f.slot} data-equal-row className={styles.itemGrid} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+                  <div style={{ maxWidth: 900 }}>
+                    <h3 style={{ fontWeight: 600, fontSize: 24, margin: '0 0 10px', color: '#1F3A34', lineHeight: 1.26 }}>
+                      {f.name}
+                    </h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                      {f.paras.map((para, i) => (
+                        <p key={i} className="mgBodyText" style={{ margin: 0 }}>
+                          {para}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                  <div
+                    style={{
+                      position: 'relative',
+                      width: '100%',
+                      maxWidth: 860,
+                      aspectRatio: '16 / 9',
+                      overflow: 'hidden',
+                      borderRadius: 12,
+                      background: '#eef3f1',
+                    }}
+                  >
+                    {shot ? (
+                      <Image
+                        src={shot.src}
+                        alt={shot.label}
+                        fill
+                        sizes="(max-width: 1023px) calc(100vw - 32px), 860px"
+                        className={styles.shotImage}
+                        loading="lazy"
+                        decoding="async"
+                        style={{ objectPosition: 'center' }}
+                      />
+                    ) : null}
+                  </div>
+                </div>
+              );
+            }
+
+            return (
+              <div
+                key={f.slot}
+                data-equal-row
+                className={styles.itemGrid}
+                style={{ display: 'grid', gridTemplateColumns: '420px 1fr', gap: 46, alignItems: 'start' }}
+              >
+                <div>
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'baseline',
+                      justifyContent: 'space-between',
+                      gap: 14,
+                      marginBottom: 10,
+                    }}
+                  >
+                    <h3 style={{ fontWeight: 600, fontSize: 24, margin: 0, color: '#1F3A34', lineHeight: 1.26 }}>
+                      {f.name}
+                    </h3>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    {f.paras.map((para, i) => (
+                      <p key={i} className="mgBodyText" style={{ margin: 0 }}>
+                        {para}
+                      </p>
+                    ))}
+                  </div>
+                </div>
                 <div
+                  className={styles.shotsRow}
                   style={{
                     display: 'flex',
-                    alignItems: 'baseline',
-                    justifyContent: 'space-between',
-                    gap: 14,
-                    marginBottom: 10,
+                    justifyContent: 'center',
+                    overflow: 'hidden',
+                    paddingBottom: 4,
+                    alignItems: 'flex-start',
                   }}
                 >
-                  <h3 style={{ fontWeight: 600, fontSize: 24, margin: 0, color: '#1F3A34', lineHeight: 1.26 }}>
-                    {f.name}
-                  </h3>
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  {f.paras.map((para, i) => (
-                    <p key={i} style={{ margin: 0, fontSize: 18, lineHeight: 1.62, color: '#4E5F5A' }}>
-                      {para}
-                    </p>
-                  ))}
+                  <ShotCarousel shots={f.shots} slot={f.slot} />
                 </div>
               </div>
-              <div
-                className={styles.shotsRow}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'center',
-                  overflow: 'hidden',
-                  paddingBottom: 4,
-                  alignItems: 'flex-start',
-                }}
-              >
-                <ShotCarousel shots={f.shots} slot={f.slot} />
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 34 }}>
-          <button
-            type="button"
-            onClick={toTop}
-            className={styles.toTop}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 8,
-              background: '#ffffff',
-              border: '1px solid #CBE6DF',
-              color: '#0A5F52',
-              fontFamily: 'inherit',
-              fontWeight: 600,
-              fontSize: 16,
-              padding: '10px 18px',
-              borderRadius: '999px',
-              cursor: 'pointer',
-              transition: 'background 0.25s ease, border-color 0.25s ease',
-            }}
-          >
-            <svg
-              width={15}
-              height={15}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#0A5F52"
-              strokeWidth={2.3}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M12 19V5.5M5.5 12 12 5.5 18.5 12" />
-            </svg>
-            Back to top
-          </button>
+          <FacilitiesBackToTop />
         </div>
       </div>
     </section>
@@ -261,105 +245,18 @@ export default function FacilitiesView({
   groupsTop: FacilityGroup[];
   groupsBottom: FacilityGroup[];
 }) {
-  const [headerH, setHeaderH] = useState(101);
-  const [barH, setBarH] = useState(96);
-  const [activeId, setActiveId] = useState('');
-  const [launchOpen, setLaunchOpen] = useState(false);
-  const jumpBarRef = useRef<HTMLDivElement>(null);
-  const anchorCorrected = useRef(false);
-
   const allGroups = [...groupsTop, ...groupsBottom];
-  const jumps = [
+  const jumps: FacilitiesJump[] = [
     ...allGroups.map((g) => ({ id: g.id, label: g.title, soon: false })),
     ...COMING_SOON.map((s) => ({ id: s.id, label: `${s.name} · Coming Soon`, soon: true })),
   ];
-  const sectionIds = jumps.map((jump) => jump.id);
-
-  useEffect(() => {
-    const header = document.querySelector('header') as HTMLElement | null;
-    const bar = jumpBarRef.current;
-    const measure = () => {
-      if (header) {
-        const hh = Math.round(header.getBoundingClientRect().height);
-        if (hh) setHeaderH((prev) => (hh !== prev ? hh : prev));
-      }
-      if (bar) {
-        const bh = Math.ceil(bar.getBoundingClientRect().height);
-        if (bh) setBarH((prev) => (bh !== prev ? bh : prev));
-      }
-    };
-    measure();
-    let ro: ResizeObserver | undefined;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(measure);
-      if (header) ro.observe(header);
-      if (bar) ro.observe(bar);
-    }
-    const onScroll = () => {
-      const hh = Math.round(header?.getBoundingClientRect().height || headerH);
-      const bh = Math.ceil(bar?.getBoundingClientRect().height || barH);
-      const line = hh + bh + 14;
-      let active = sectionIds[0] || '';
-      sectionIds.forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) active = id;
-      });
-      setActiveId((prev) => (active !== prev ? active : prev));
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      ro?.disconnect();
-    };
-  }, []);
-
-  // Direct hash loads happen before the jump bar has been measured; re-seat once.
-  useEffect(() => {
-    const id = location.hash.slice(1);
-    if (!sectionIds.includes(id)) return;
-    const timer = window.setTimeout(() => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const offset = headerH + barH + 14;
-      const current = el.getBoundingClientRect().top;
-      if (anchorCorrected.current || Math.abs(current - offset) <= 4) return;
-      window.scrollTo({ top: current + window.scrollY - offset, behavior: 'instant' });
-      anchorCorrected.current = true;
-    }, 80);
-    return () => window.clearTimeout(timer);
-  }, [headerH, barH]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    let timer = 0;
-    const schedule = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => setLaunchOpen(true), 1500);
-    };
-    if (document.readyState === 'complete') schedule();
-    else window.addEventListener('load', schedule, { once: true });
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener('load', schedule);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!launchOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setLaunchOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [launchOpen]);
-
-  const jumpBarTop = `${headerH}px`;
+  // Matches the jump bar island's initial measurements; the island updates it after measuring.
   const pageStyle = {
-    '--facilities-anchor-offset': `${headerH + barH + 14}px`,
+    '--facilities-anchor-offset': '211px',
   } as CSSProperties;
 
   return (
-    <div className={styles.page} style={pageStyle}>
+    <div className={styles.page} style={pageStyle} data-facilities-page>
       {/* ===== HERO ===== */}
       <section data-sec="hero" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden' }}>
         <div
@@ -372,19 +269,20 @@ export default function FacilitiesView({
         />
         <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
           <Image
-            src="/images/facilities-hero.webp"
-            width={1199}
-            height={856}
+            src="/images/facilities-banner.webp"
+            width={2000}
+            height={857}
             alt=""
             sizes="100vw"
             style={{
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: 'center 55%',
+              objectPosition: 'right center',
               display: 'block',
             }}
-            preload/>
+            priority
+          />
         </div>
         <div
           className="siteBannerOverlay"
@@ -420,73 +318,7 @@ export default function FacilitiesView({
       </section>
 
       {/* ===== STICKY JUMP MENU (directly after the banner) ===== */}
-      <div
-        ref={jumpBarRef}
-        className={styles.jumpBar}
-        style={{
-          position: 'sticky',
-          top: jumpBarTop,
-          zIndex: 55,
-          boxShadow: '0 12px 30px -22px rgba(12,70,62,0.5)',
-        }}
-      >
-        <div style={{ background: 'rgba(255,255,255,0.98)', borderBottom: '1px solid #E6ECEA' }}>
-          <div
-            style={{
-              maxWidth: MAX_W,
-              margin: '0 auto',
-              padding: '11px var(--page-pad)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 16,
-            }}
-          >
-            <span
-              style={{
-                flex: 'none',
-                fontWeight: 600,
-                fontSize: 13,
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                color: '#7A8C87',
-              }}
-            >
-              Jump to a section
-            </span>
-            <div
-              style={{
-                flex: 1,
-                minWidth: 0,
-                display: 'flex',
-                gap: 8,
-                overflowX: 'auto',
-                scrollbarWidth: 'none',
-              }}
-            >
-              {jumps.map((j) => {
-                const on = j.id === activeId;
-                return (
-                  <a
-                    key={j.id}
-                    href={`#${j.id}`}
-                    className={`mgButton ${styles.jumpLink}`}
-                    style={{
-                      flex: 'none',
-                      border: `1px solid ${on ? '#0A8E7B' : j.soon ? '#F2C9C5' : '#D2E8E3'}`,
-                      background: on ? '#0A8E7B' : j.soon ? '#FFF7F6' : 'transparent',
-                      color: on ? '#ffffff' : j.soon ? '#9E2018' : '#1F3A34',
-                      fontWeight: on ? 700 : undefined,
-                      transition: 'background 0.25s ease, border-color 0.25s ease, color 0.25s ease',
-                    }}
-                  >
-                    {j.label}
-                  </a>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
+      <FacilitiesJumpBar jumps={jumps} />
 
       {/* ===== DEPARTMENT SECTIONS (first half) ===== */}
       {groupsTop.map((g) => (
@@ -554,32 +386,7 @@ export default function FacilitiesView({
       ))}
 
       {/* ===== OPENING SOON ANNOUNCEMENT ===== */}
-      {launchOpen ? (
-        <div className={styles.launchNotice}>
-          <div className={styles.launchCard} role="status" aria-labelledby="facilities-launch-title">
-            <button
-              type="button"
-              onClick={() => setLaunchOpen(false)}
-              aria-label="Close announcement"
-              className={styles.launchClose}
-            >
-              <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round">
-                <path d="M6 6l12 12M18 6 6 18" />
-              </svg>
-            </button>
-            <div className={styles.launchBadge}>New departments</div>
-            <h2 id="facilities-launch-title" className={styles.launchTitle}>
-              Two New Departments Opening Soon
-            </h2>
-            <p className={styles.launchBody}>
-              Dialysis and Ophthalmology are coming soon.
-            </p>
-            <button type="button" onClick={() => setLaunchOpen(false)} className={`mgButton ${styles.launchButton}`}>
-              Got it
-            </button>
-          </div>
-        </div>
-      ) : null}
+      <FacilitiesLaunchNotice />
     </div>
   );
 }

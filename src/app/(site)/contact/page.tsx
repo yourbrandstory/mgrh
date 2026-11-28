@@ -1,6 +1,5 @@
-'use client';
-
 import Image from 'next/image';
+import DeferredMap from './DeferredMap';
 import { contactDetails, contactHours, type ContactDetailIcon } from './data';
 import styles from './contact.module.css';
 
@@ -56,9 +55,9 @@ export default function ContactPage() {
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(100deg, #10A08A 0%, #14A695 34%, #1BAAA8 66%, #2BB2C4 100%)' }} />
         <div style={{ position: 'absolute', inset: 0, background: '#48A8A2' }} />
         <div className={styles.heroArt} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: '52%', overflow: 'hidden' }}>
-          <Image src="/images/contact-hero.webp"
-            width={1199}
-            height={1102} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 52%', display: 'block' }}
+          <Image src="/images/contact-banner.webp"
+            width={2000}
+            height={857} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'right center', display: 'block' }}
             priority/>
         </div>
         <div className="siteBannerOverlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(3,96,84,0.72) 0%, rgba(4,110,100,0.62) 36%, rgba(10,140,140,0.28) 68%, rgba(69,184,204,0) 100%)' }} />
@@ -153,20 +152,8 @@ export default function ContactPage() {
           <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
           <h2 style={{ fontWeight: 600, fontSize: 31, margin: 0, color: '#1F3A34' }}>Finding us</h2>
         </div>
-        <p style={{ margin: '0 0 26px', fontSize: 21, lineHeight: 1.6, color: '#45605A', maxWidth: 900 }}>The hospital sits on Medha Road, a short drive from the Mahabaleshwar bus stand, with the campus set back among the trees.</p>
-        <div className={styles.mapWrap} style={{ position: 'relative', borderRadius: 16, overflow: 'hidden', border: '1px solid #DDEEEA', background: '#EEF3F1', height: 620 }}>
-          <iframe
-            src="https://maps.google.com/maps?q=Morarji+Gokuldas+Rural+Hospital,+Mahabaleshwar&t=m&z=15&output=embed"
-            width="100%"
-            height="100%"
-            style={{ border: 0, display: 'block' }}
-            loading="lazy"
-            allowFullScreen
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Morarji Gokuldas Rural Hospital location"
-            className={styles.mapFrame}
-          />
-        </div>
+        <p className="mgBodyText" style={{ margin: '0 0 26px', maxWidth: 900 }}>The hospital sits on Medha Road, a short drive from the Mahabaleshwar bus stand, with the campus set back among the trees.</p>
+        <DeferredMap />
         <div style={{ marginTop: 18 }}>
           <a
             href="https://www.google.com/maps/dir/?api=1&destination=Morarji+Gokuldas+Rural+Hospital,+Mahabaleshwar"

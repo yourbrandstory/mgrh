@@ -1,6 +1,7 @@
 ﻿import 'server-only';
 
-import { createServerSupabase } from './supabase/server';
+import { unstable_cache } from 'next/cache';
+import { createPublicSupabase, createServerSupabase } from './supabase/server';
 
 export type ContentStatus = 'draft' | 'published';
 
@@ -115,9 +116,9 @@ export async function getStaffPreview(): Promise<boolean> {
   }
 }
 
-export async function getCategories(kind: 'doctors' | 'facilities' | 'events') {
+async function loadCategories(kind: 'doctors' | 'facilities' | 'events') {
   try {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data } = await supabase
       .from('categories')
       .select('name, sort_order')
@@ -129,11 +130,20 @@ export async function getCategories(kind: 'doctors' | 'facilities' | 'events') {
   }
 }
 
-export async function getCategoryRecords(
+const cachedCategories = unstable_cache(loadCategories, ['public-categories'], {
+  revalidate: 300,
+  tags: ['categories'],
+});
+
+export function getCategories(kind: 'doctors' | 'facilities' | 'events') {
+  return cachedCategories(kind);
+}
+
+async function loadCategoryRecords(
   kind: 'doctors' | 'facilities' | 'events',
 ): Promise<PublicCategory[]> {
   try {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data } = await supabase
       .from('categories')
       .select('*')
@@ -150,9 +160,18 @@ export async function getCategoryRecords(
   }
 }
 
-export async function getSupportStaff(): Promise<PublicSupportRow[] | null> {
+const cachedCategoryRecords = unstable_cache(loadCategoryRecords, ['public-category-records'], {
+  revalidate: 300,
+  tags: ['categories'],
+});
+
+export function getCategoryRecords(kind: 'doctors' | 'facilities' | 'events') {
+  return cachedCategoryRecords(kind);
+}
+
+async function loadSupportStaff(): Promise<PublicSupportRow[] | null> {
   try {
-    const supabase = await createServerSupabase();
+    const supabase = createPublicSupabase();
     const { data, error } = await supabase
       .from('support_staff')
       .select('*')
@@ -170,10 +189,18 @@ export async function getSupportStaff(): Promise<PublicSupportRow[] | null> {
   }
 }
 
-export async function getDoctors(preview = false): Promise<ContentResult<PublicDoctor>> {
-  const showDrafts = preview && (await getStaffPreview());
+const cachedSupportStaff = unstable_cache(loadSupportStaff, ['public-support-staff'], {
+  revalidate: 300,
+  tags: ['support-staff'],
+});
+
+export function getSupportStaff(): Promise<PublicSupportRow[] | null> {
+  return cachedSupportStaff();
+}
+
+async function loadDoctors(showDrafts: boolean, cookieAuth: boolean): Promise<ContentResult<PublicDoctor>> {
   try {
-    const supabase = await createServerSupabase();
+    const supabase = cookieAuth ? await createServerSupabase() : createPublicSupabase();
     let query = supabase.from('doctors').select('*').order('sort_order', { ascending: true });
     if (!showDrafts) query = query.eq('status', 'published');
     const { data, error } = await query;
@@ -219,10 +246,22 @@ export async function getDoctors(preview = false): Promise<ContentResult<PublicD
   }
 }
 
-export async function getFacilities(preview = false): Promise<ContentResult<PublicFacility>> {
-  const showDrafts = preview && (await getStaffPreview());
+const cachedPublicDoctors = unstable_cache(() => loadDoctors(false, false), ['public-doctors'], {
+  revalidate: 300,
+  tags: ['doctors'],
+});
+
+export async function getDoctors(preview = false): Promise<ContentResult<PublicDoctor>> {
+  if (preview && (await getStaffPreview())) return loadDoctors(true, true);
+  return cachedPublicDoctors();
+}
+
+async function loadFacilities(
+  showDrafts: boolean,
+  cookieAuth: boolean,
+): Promise<ContentResult<PublicFacility>> {
   try {
-    const supabase = await createServerSupabase();
+    const supabase = cookieAuth ? await createServerSupabase() : createPublicSupabase();
     let query = supabase.from('facilities').select('*').order('sort_order', { ascending: true });
     if (!showDrafts) query = query.eq('status', 'published');
     const { data, error } = await query;
@@ -286,6 +325,17 @@ export async function getFacilities(preview = false): Promise<ContentResult<Publ
   } catch (error) {
     return { rows: [], preview: showDrafts, error: (error as Error).message };
   }
+}
+
+const cachedPublicFacilities = unstable_cache(
+  () => loadFacilities(false, false),
+  ['public-facilities'],
+  { revalidate: 300, tags: ['facilities', 'categories'] },
+);
+
+export async function getFacilities(preview = false): Promise<ContentResult<PublicFacility>> {
+  if (preview && (await getStaffPreview())) return loadFacilities(true, true);
+  return cachedPublicFacilities();
 }
 
 export async function getEvents(preview = false): Promise<ContentResult<PublicEvent>> {

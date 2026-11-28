@@ -1,9 +1,10 @@
-'use client';
-
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
-import { aboutSections, historyItems, historyPills, whyCards } from './data';
+import { whyCards } from './data';
 import styles from './about.module.css';
+import AboutJumpBar from './AboutJumpBar';
+import AboutReadMore from './AboutReadMore';
+import AboutTimeline from './AboutTimeline';
 
 const MAX_W = 1800;
 
@@ -49,228 +50,14 @@ function SectionHead({ title }: { title: string }) {
 }
 
 export default function AboutView() {
-  const [showJump, setShowJump] = useState(false);
-  const [headerH, setHeaderH] = useState(101);
-  const [barH, setBarH] = useState(96);
-  const [activeId, setActiveId] = useState('');
-  const [whoExpanded, setWhoExpanded] = useState(false);
-  const [seen, setSeen] = useState({ vision: false, mission: false });
-  const [tl, setTl] = useState({ p: 0, shift: 0, vh: 900, viewH: 520 });
-
-  const jumpBarRef = useRef<HTMLDivElement>(null);
-  const visionRef = useRef<HTMLDivElement>(null);
-  const missionRef = useRef<HTMLDivElement>(null);
-  const tlOuterRef = useRef<HTMLDivElement>(null);
-  const tlViewRef = useRef<HTMLDivElement>(null);
-  const tlTrackRef = useRef<HTMLDivElement>(null);
-  const anchorCorrected = useRef(false);
-
-  useEffect(() => {
-    const header = document.querySelector('header') as HTMLElement | null;
-    const bar = jumpBarRef.current;
-    const measure = () => {
-      if (header) {
-        const hh = Math.round(header.getBoundingClientRect().height);
-        if (hh) setHeaderH((prev) => (hh !== prev ? hh : prev));
-      }
-      if (bar) {
-        const bh = Math.ceil(bar.getBoundingClientRect().height);
-        if (bh) setBarH((prev) => (bh !== prev ? bh : prev));
-      }
-    };
-    measure();
-    let ro: ResizeObserver | undefined;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(measure);
-      if (header) ro.observe(header);
-      if (bar) ro.observe(bar);
-    }
-    const onScroll = () => {
-      setShowJump((prev) => {
-        const show = window.scrollY > 420;
-        return show !== prev ? show : prev;
-      });
-      const line = headerH + barH + 40;
-      let active = '';
-      ['who', 'history', 'vision', 'why', 'location'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) active = id;
-      });
-      setActiveId((prev) => (active !== prev ? active : prev));
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      ro?.disconnect();
-    };
-  }, [headerH, barH]);
-
-  // A direct hash load scrolls before the measured jump-bar height is known.
-  // Re-seat it once so the heading lands at the same offset as a normal click.
-  useEffect(() => {
-    const id = location.hash.slice(1);
-    if (!['who', 'history', 'vision', 'why', 'location'].includes(id)) return;
-    const deadline = Date.now() + 1200;
-    const correct = () => {
-      if (Date.now() > deadline) return;
-      const el = document.getElementById(id);
-      if (!el) return;
-      const offset = headerH + barH + 58;
-      const current = el.getBoundingClientRect().top;
-      if (Math.abs(current - offset) <= 4) return;
-      window.scrollTo({ top: current + window.scrollY - offset, behavior: 'instant' });
-      anchorCorrected.current = true;
-    };
-    const frame = requestAnimationFrame(correct);
-    const timers = [window.setTimeout(correct, 250), window.setTimeout(correct, 800)];
-    return () => {
-      cancelAnimationFrame(frame);
-      timers.forEach(window.clearTimeout);
-    };
-  }, [headerH, barH]);
-
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const outer = tlOuterRef.current;
-        const view = tlViewRef.current;
-        const track = tlTrackRef.current;
-        if (!outer || !view || !track) return;
-        const vh = window.innerHeight || 900;
-        const top = headerH + barH;
-        const shift = Math.max(0, track.scrollWidth - view.clientWidth);
-        const viewH = view.clientHeight;
-        const total = outer.offsetHeight - (vh - top);
-        const rect = outer.getBoundingClientRect();
-        const p = total > 0 ? Math.min(1, Math.max(0, (top - rect.top) / total)) : 0;
-        setTl((prev) =>
-          Math.abs(p - prev.p) > 0.001 || shift !== prev.shift || vh !== prev.vh || viewH !== prev.viewH
-            ? { p, shift, vh, viewH }
-            : prev,
-        );
-      });
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    const timer = setTimeout(update, 80);
-    return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-      clearTimeout(timer);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, [headerH, barH]);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      setSeen({ vision: true, mission: true });
-      return;
-    }
-    let fired = false;
-    const io = new IntersectionObserver(
-      (entries) => {
-        fired = true;
-        const next: { vision?: boolean; mission?: boolean } = {};
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          if (entry.target === visionRef.current) next.vision = true;
-          if (entry.target === missionRef.current) next.mission = true;
-          io.unobserve(entry.target);
-        });
-        if (Object.keys(next).length) setSeen((prev) => ({ ...prev, ...next }));
-      },
-      { rootMargin: '0px 0px -16% 0px', threshold: 0.15 },
-    );
-    if (visionRef.current) io.observe(visionRef.current);
-    if (missionRef.current) io.observe(missionRef.current);
-    const fallback = setTimeout(() => {
-      if (!fired) setSeen({ vision: true, mission: true });
-    }, 1200);
-    return () => {
-      io.disconnect();
-      clearTimeout(fallback);
-    };
-  }, []);
-
-  const jumpBarTop = `${headerH}px`;
-  const sectionTop = `${headerH + barH + 58}px`;
-  const anchorStyle = { '--about-section-offset': sectionTop } as React.CSSProperties;
-  const jumpBarTransform = showJump
-    ? 'translateY(0)'
-    : `translateY(-${headerH + barH + 260}px)`;
-  const jumpBarEvents = showJump ? 'auto' : 'none';
-
-  const roomy = (tl.viewH || 0) >= 520;
-  const current = Math.round(tl.p * (historyItems.length - 1));
-  const tlHeight = `${Math.round(tl.shift) + (tl.vh || 900)}px`;
-  const tlStickyTop = `${headerH + barH}px`;
-  const tlStickyH = `calc(100vh - ${headerH + barH}px)`;
-  const tlCardMax = `${Math.max(180, (tl.viewH || 520) - 24)}px`;
-  const tlImgH = `${Math.max(0, Math.min(150, (tl.viewH || 520) - 250))}px`;
-  const tlTransform = `translate3d(${(-tl.p * tl.shift).toFixed(1)}px, 0, 0)`;
-  const tlPct = `${Math.max(3, Math.round(tl.p * 100))}%`;
-  const tlPctLabel = `${Math.round(tl.p * 100)}%`;
+  // Matches the initial SSR value of the jump bar's measurements; AboutJumpBar
+  // updates the live value on each section after the header/bar are measured.
+  const anchorStyle = { '--about-section-offset': '255px' } as CSSProperties;
 
   return (
     <div className={styles.page}>
       {/* ===== STICKY SECTION JUMP ===== */}
-      <div
-        ref={jumpBarRef}
-        data-jump-menu=""
-        style={{
-          position: 'fixed',
-          top: jumpBarTop,
-          left: 0,
-          right: 0,
-          zIndex: 55,
-          background: 'rgba(255,255,255,0.97)',
-          borderBottom: '1px solid #E6ECEA',
-          boxShadow: '0 12px 30px -22px rgba(12,70,62,0.5)',
-          transform: jumpBarTransform,
-          transition: 'transform 0.28s ease',
-          pointerEvents: jumpBarEvents as 'auto' | 'none',
-        }}
-      >
-        <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '14px var(--page-pad)', display: 'flex', alignItems: 'center', gap: 18 }}>
-          <span
-            style={{
-              flex: 'none',
-              fontWeight: 600,
-              fontSize: 16,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              color: '#7A8C87',
-            }}
-          >
-            Jump to a section
-          </span>
-          <div className={styles.jumpLinks} style={{ flex: 1, minWidth: 0, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {aboutSections.map((section) => {
-              const on = section.href === '#' + activeId;
-              return (
-                <a
-                  key={section.href}
-                  href={section.href}
-                  className={`mgButton ${styles.jumpLink}`}
-                  style={{
-                    flex: 'none',
-                    border: `1px solid ${on ? '#2FAFAF' : '#D2E8E3'}`,
-                    background: on ? '#2FAFAF' : '#ffffff',
-                    color: on ? '#ffffff' : '#1F3A34',
-                    transition: 'background 0.25s ease, border-color 0.25s ease, color 0.25s ease',
-                  }}
-                >
-                  {section.label}
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+      <AboutJumpBar />
 
       {/* ===== HERO ===== */}
       <section data-sec="s0" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden', borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}>
@@ -278,9 +65,14 @@ export default function AboutView() {
         <div
           style={{
             position: 'absolute',
-            inset: 0,
+            top: 0,
+            bottom: 0,
+            left: '46%',
+            right: 0,
             zIndex: 1,
             overflow: 'hidden',
+            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, #000 30%)',
+            maskImage: 'linear-gradient(90deg, transparent 0%, #000 30%)',
           }}
         >
           <Image
@@ -292,14 +84,12 @@ export default function AboutView() {
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: '72% 40%',
-              transformOrigin: '72% 40%',
+              objectPosition: 'center 40%',
+              transformOrigin: 'center 40%',
               display: 'block',
-              animation: 'mgPan 28s ease-in-out infinite',
-              willChange: 'transform',
             }}
-          
-            priority/>
+            priority
+          />
         </div>
         <div
           className="siteBannerOverlay"
@@ -362,45 +152,7 @@ export default function AboutView() {
             alignItems: 'start',
           }}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 20, maxWidth: 900 }}>
-            <p className="mgBodyText" style={{ margin: 0 }}>
-              Morarji Gokuldas Rural Hospital is situated amidst the lush green landscape of Mahabaleshwar in Satara District, Maharashtra. The hospital building was generously donated by Shri Morarji Gokuldas in 1914 and has been serving the people of Mahabaleshwar and the surrounding villages ever since.
-            </p>
-            {whoExpanded ? (
-              <>
-                <p className="mgBodyText" style={{ margin: 0 }}>
-                  Over the years, the hospital has been administered by the Central Government, Zilla Parishad, Municipal Council, and, since 1988, the Government of Maharashtra.
-                </p>
-                <p className="mgBodyText" style={{ margin: 0 }}>
-                  Following a PPP-mode agreement signed in February 2019 between the Health Ministry of the Government of Maharashtra and the Indian Red Cross Society's Bel-Air Hospital, Panchgani, the Rural Hospital has undergone significant renovation and modernisation.
-                </p>
-                <p className="mgBodyText" style={{ margin: 0 }}>
-                  The hospital is managed by a team of qualified professionals under the leadership of Mr. Jayasingh Mariwala, Chairman of the Rural Hospital Managing Committee. Under his guidance, the hospital has been renovated and re-equipped to enhance the quality of healthcare services. It provides consultations, diagnostic tests, medicines and inpatient care, all free of charge under one roof, catering to the healthcare needs of the local and rural population as well as visitors to the region.
-                </p>
-              </>
-            ) : null}
-            <button
-              type="button"
-              onClick={() => setWhoExpanded((v) => !v)}
-              className={`mgButton ${styles.readMoreBtn}`}
-              aria-expanded={whoExpanded ? 'true' : 'false'}
-            >
-              {whoExpanded ? 'Read Less' : 'Read More'}
-              <svg
-                width={17}
-                height={17}
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#ffffff"
-                strokeWidth={2.2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{ transform: whoExpanded ? 'rotate(180deg)' : 'none', transition: 'transform 0.25s ease' }}
-              >
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </button>
-          </div>
+          <AboutReadMore />
           <div>
             <div style={{ maxWidth: 695, overflow: 'hidden', background: '#EEF3F1', borderTop: '4px solid #E1332A' }}>
               <Image
@@ -437,181 +189,16 @@ export default function AboutView() {
             A hundred years of care, in eleven decades of custody.
           </p>
         </div>
-        <div ref={tlOuterRef} className={styles.tlOuter} style={{ position: 'relative', height: tlHeight }}>
-          <div
-            style={{
-              position: 'sticky',
-              top: tlStickyTop,
-              height: tlStickyH,
-              overflow: 'hidden',
-              display: 'flex',
-              flexDirection: 'column',
-            }}
-          >
-            <div
-              style={{
-                maxWidth: MAX_W,
-                width: '100%',
-                margin: '0 auto',
-                padding: '14px var(--page-pad) 0',
-                textAlign: 'center',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 18,
-                flexWrap: 'wrap',
-              }}
-            >
-              <div style={{ fontSize: 17, color: '#5A6A66' }}>Scroll down to explore our timeline</div>
-              <div style={{ flex: '0 1 700px', minWidth: 240, height: 8, borderRadius: 999, background: '#E1EEEA', overflow: 'hidden' }}>
-                <div
-                  style={{
-                    height: '100%',
-                    width: tlPct,
-                    borderRadius: 999,
-                    background: 'linear-gradient(90deg, #06A88C, #45B8CC)',
-                  }}
-                />
-              </div>
-              <div style={{ fontSize: 17, color: '#5A6A66', minWidth: 110, textAlign: 'left' }}>{tlPctLabel} explored</div>
-            </div>
-            <div ref={tlViewRef} style={{ position: 'relative', flex: 1, minHeight: 0, overflow: 'hidden' }}>
-              <div
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  right: 0,
-                  top: '50%',
-                  height: 4,
-                  marginTop: -2,
-                  background: 'linear-gradient(90deg, #BFE3DB, #0A8E7B 40%, #45B8CC)',
-                }}
-              />
-              <div
-                ref={tlTrackRef}
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  top: 0,
-                  bottom: 0,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 36,
-                  padding: '0 8vw',
-                  transform: tlTransform,
-                  willChange: 'transform',
-                }}
-              >
-                {historyItems.map((item, i) => {
-                  const lift = current === i ? 'translateY(-8px) scale(1.02)' : 'none';
-                  return (
-                    <div
-                      key={item.year}
-                      style={{
-                        flex: 'none',
-                        width: 360,
-                        maxHeight: tlCardMax,
-                        overflow: 'hidden',
-                        alignSelf: 'center',
-                        margin: roomy ? (i % 2 === 0 ? '20px 0 0' : '0 0 20px') : '0',
-                        background: '#ffffff',
-                        border: '1px solid #E6ECEA',
-                        borderRadius: 18,
-                        padding: '20px 22px 22px',
-                        boxShadow: '0 28px 56px -40px rgba(6,80,68,0.5)',
-                        transform: lift,
-                        transition: 'transform 0.5s cubic-bezier(0.22,0.85,0.28,1), box-shadow 0.5s ease',
-                      }}
-                    >
-                      {item.img ? (
-                        <div
-                          style={{
-                            borderRadius: 14,
-                            backgroundColor: '#EEF3F1',
-                            height: tlImgH,
-                            backgroundImage: `url("${item.img}")`,
-                            backgroundSize: 'cover',
-                            backgroundPosition: 'center',
-                            marginBottom: 14,
-                          }}
-                          role="img"
-                          aria-label={item.caption}
-                        />
-                      ) : null}
-                      <span
-                        style={{
-                          display: 'inline-block',
-                          background: historyPills[i % historyPills.length],
-                          color: '#ffffff',
-                          fontWeight: 700,
-                          fontSize: 16,
-                          padding: '5px 13px',
-                          borderRadius: 999,
-                          marginBottom: 10,
-                        }}
-                      >
-                        {item.year}
-                      </span>
-                      <p style={{ margin: 0, fontSize: 18, lineHeight: 1.5, color: '#3C534D' }}>{item.text}</p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
-          <div style={{ height: 0 }} />
-        </div>
-        <div className={styles.tlMobile} style={{ maxWidth: MAX_W, margin: '0 auto', padding: '12px var(--page-pad) 0' }}>
-          {historyItems.map((item, i) => (
-            <div key={`m-${item.year}`} className={styles.tlMobileItem}>
-              <span className={styles.tlMobileDot} style={{ background: historyPills[i % historyPills.length] }} />
-              <div className={styles.tlMobileCard}>
-                {item.img ? (
-                  <div
-                    style={{
-                      borderRadius: 12,
-                      backgroundColor: '#EEF3F1',
-                      backgroundImage: `url("${item.img}")`,
-                      backgroundSize: 'cover',
-                      backgroundPosition: 'center',
-                      aspectRatio: '16 / 9',
-                      marginBottom: 12,
-                    }}
-                    role="img"
-                    aria-label={item.caption}
-                  />
-                ) : null}
-                <span
-                  style={{
-                    display: 'inline-block',
-                    background: historyPills[i % historyPills.length],
-                    color: '#ffffff',
-                    fontWeight: 700,
-                    fontSize: 15,
-                    padding: '4px 12px',
-                    borderRadius: 999,
-                    marginBottom: 8,
-                  }}
-                >
-                  {item.year}
-                </span>
-                <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.55, color: '#3C534D' }}>{item.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <AboutTimeline />
       </section>
 
       {/* ===== VISION & MISSION ===== */}
-      <section data-sec="s3" id="vision" data-mg-no-reveal="" className={styles.anchorSection} style={{ maxWidth: MAX_W, margin: '0 auto', padding: '48px var(--page-pad) 10px', ...anchorStyle }}>
+      <section data-sec="s3" id="vision" className={styles.anchorSection} style={{ maxWidth: MAX_W, margin: '0 auto', padding: '48px var(--page-pad) 10px', ...anchorStyle }}>
         <div style={{ marginBottom: 32 }}>
           <SectionHead title="Our Vision and Mission" />
         </div>
         <div className={styles.vmGrid} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, alignItems: 'stretch' }}>
           <div
-            ref={visionRef}
             className={`${styles.visionCard} ${styles.vmCard}`}
             style={{
               position: 'relative',
@@ -619,10 +206,7 @@ export default function AboutView() {
               background: '#E8F6F3',
               borderRadius: '20px 20px 130px 20px',
               padding: '36px 38px 40px',
-              opacity: seen.vision ? 1 : 0,
-              transform: seen.vision ? 'none' : 'translateX(-26px)',
-              transition:
-                'opacity 0.7s ease, transform 0.75s cubic-bezier(0.22,0.85,0.28,1), box-shadow 0.35s ease',
+              transition: 'box-shadow 0.35s ease',
             }}
           >
             <div
@@ -642,8 +226,7 @@ export default function AboutView() {
                   height: 6,
                   borderRadius: 3,
                   background: '#06A88C',
-                  width: seen.vision ? '44px' : '0px',
-                  transition: 'width 0.8s cubic-bezier(0.22,0.85,0.28,1) 0.15s',
+                  width: '44px',
                 }}
               />
               <h3 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34', whiteSpace: 'nowrap' }}>
@@ -656,7 +239,6 @@ export default function AboutView() {
             </p>
           </div>
           <div
-            ref={missionRef}
             className={`${styles.missionCard} ${styles.vmCard}`}
             style={{
               position: 'relative',
@@ -664,10 +246,7 @@ export default function AboutView() {
               background: '#E4F4F6',
               borderRadius: '20px 20px 130px 20px',
               padding: '36px 38px 40px',
-              opacity: seen.mission ? 1 : 0,
-              transform: seen.mission ? 'none' : 'translateX(26px)',
-              transition:
-                'opacity 0.7s ease 0.12s, transform 0.75s cubic-bezier(0.22,0.85,0.28,1) 0.12s, box-shadow 0.35s ease',
+              transition: 'box-shadow 0.35s ease',
             }}
           >
             <div
@@ -687,8 +266,7 @@ export default function AboutView() {
                   height: 6,
                   borderRadius: 3,
                   background: '#45B8CC',
-                  width: seen.mission ? '44px' : '0px',
-                  transition: 'width 0.8s cubic-bezier(0.22,0.85,0.28,1) 0.27s',
+                  width: '44px',
                 }}
               />
               <h3 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34', whiteSpace: 'nowrap' }}>

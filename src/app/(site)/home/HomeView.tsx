@@ -1,7 +1,5 @@
-'use client';
-
 import Image from 'next/image';
-import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import SupportUsReveal from '@/components/SupportUsReveal';
 import { centres, glance, support } from './data';
 import styles from './home.module.css';
@@ -10,67 +8,10 @@ const MAX_W = 1800;
 const SUPPORT_CARD_BACKGROUNDS = ['#E8F6F3', '#FFF1EF', '#EAF7FB'];
 
 export default function HomeView() {
-  const refs = useRef<Array<HTMLElement | null>>([]);
-  const [seen, setSeen] = useState<Record<string, boolean>>({ 0: true, 1: true, 2: true });
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
-    const els = refs.current.slice(0, 3);
-    if (els.some((el) => !el)) return;
-
-    const h = document.documentElement.clientHeight || 800;
-    const initial: Record<string, boolean> = {};
-    els.forEach((el, i) => {
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      initial[i] = r.top < h * 0.9 && r.bottom > 0;
-      el.setAttribute('data-sec', String(i));
-    });
-    setSeen(initial);
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const k = e.target.getAttribute('data-sec');
-          if (!k) return;
-          io.unobserve(e.target);
-          setSeen((s) => (s[k] ? s : { ...s, [k]: true }));
-        });
-      },
-      { rootMargin: '0px 0px -12% 0px', threshold: 0.12 },
-    );
-    els.forEach((el) => {
-      if (el) io.observe(el);
-    });
-
-    let scrolled = false;
-    const onScroll = () => {
-      scrolled = true;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    const safety = setTimeout(() => {
-      if (scrolled) return;
-      setSeen({ 0: true, 1: true, 2: true });
-    }, 1800);
-
-    return () => {
-      io.disconnect();
-      clearTimeout(safety);
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, []);
-
-  const reveal = (index: number) => ({
-    opacity: seen[index] ? 1 : 0,
-    transform: seen[index] ? 'none' : 'translateY(26px)',
-    transition: 'opacity 0.8s ease, transform 0.9s cubic-bezier(0.2,0.85,0.3,1)',
-  });
-
   const renderFacilitySet = (clone: boolean) => (
     <div className={styles.facilityMarqueeSet} aria-hidden={clone ? true : undefined}>
       {centres.map((c) => (
-        <a
+        <Link
           key={c.name}
           href={`/facilities#${c.anchor}`}
           className={styles.facilityCard}
@@ -101,7 +42,7 @@ export default function HomeView() {
           <div style={{ padding: '22px 24px 24px' }}>
             <span style={{ fontWeight: 600, fontSize: 21, lineHeight: 1.26, color: '#0B4F45' }}>{c.name}</span>
           </div>
-        </a>
+        </Link>
       ))}
     </div>
   );
@@ -183,7 +124,7 @@ export default function HomeView() {
               tests, medication and hospital stay provided free of charge under one roof.
             </p>
             <div className={styles.heroActions} style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
-              <a
+              <Link
                 href="/facilities"
                 className={`mgButton ${styles.heroPrimary}`}
                 style={{ background: '#0A8E7B', color: '#ffffff' }}
@@ -192,14 +133,14 @@ export default function HomeView() {
                 <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h13M12 5.5l6.5 6.5L12 18.5" />
                 </svg>
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/doctors"
                 className={`mgButton ${styles.heroSecondary}`}
                 style={{ border: '1px solid #9FD0C7', background: 'rgba(255,255,255,0.7)', color: '#0B5F55' }}
               >
                 Find a doctor
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -207,12 +148,8 @@ export default function HomeView() {
 
       {/* ===== ABOUT THE HOSPITAL ===== */}
       <section
-        ref={(el) => {
-          refs.current[0] = el;
-        }}
         data-sec="0"
-        data-mg-no-reveal=""
-        style={{ maxWidth: MAX_W, margin: '0 auto', padding: '20px var(--page-pad) 0', ...reveal(0) }}
+        style={{ maxWidth: MAX_W, margin: '0 auto', padding: '20px var(--page-pad) 0' }}
       >
         <div
           className={styles.aboutGrid}
@@ -241,7 +178,7 @@ export default function HomeView() {
               Maharashtra. The hospital building was generously donated by Shri Morarji Gokuldas in 1914 and has been serving
               the people of Mahabaleshwar and the surrounding villages ever since.
             </p>
-            <a
+            <Link
               href="/about#who"
               className={`mgButton ${styles.readHistory}`}
               style={{ background: '#0A8E7B', color: '#ffffff' }}
@@ -250,7 +187,7 @@ export default function HomeView() {
               <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h13M12 5.5l6.5 6.5L12 18.5" />
               </svg>
-            </a>
+            </Link>
 
             <div
               style={{
@@ -374,12 +311,8 @@ export default function HomeView() {
 
       {/* ===== EMERGENCY + REACH ===== */}
       <section
-        ref={(el) => {
-          refs.current[2] = el;
-        }}
         data-sec="2"
-        data-mg-no-reveal=""
-        style={{ maxWidth: MAX_W, margin: '0 auto', padding: '80px var(--page-pad) 0', ...reveal(2) }}
+        style={{ maxWidth: MAX_W, margin: '0 auto', padding: '80px var(--page-pad) 0' }}
       >
         <div
           className={styles.reachGrid}
@@ -478,7 +411,7 @@ export default function HomeView() {
                 </div>
               ))}
             </div>
-            <a href="tel:+919822737195" className={styles.reachPhone} style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+            <a href="tel:+919822737195" className={`mgButton ${styles.reachPhone}`}>
               <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#0A8E7B" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1Z" />
               </svg>
@@ -490,18 +423,13 @@ export default function HomeView() {
 
       {/* ===== FACILITIES ===== */}
       <section
-        ref={(el) => {
-          refs.current[1] = el;
-        }}
         data-sec="1"
-        data-mg-no-reveal=""
         style={{
           marginTop: 82,
           background: '#0B8574',
           borderTop: '1px solid rgba(255,255,255,0.18)',
           borderBottom: '1px solid rgba(255,255,255,0.18)',
           padding: '68px 0 76px',
-          ...reveal(1),
         }}
       >
         <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
@@ -524,7 +452,7 @@ export default function HomeView() {
                 {renderFacilitySet(true)}
               </div>
             </div>
-            <a
+            <Link
               href="/facilities"
               className={styles.facilityMore}
               style={{
@@ -550,7 +478,7 @@ export default function HomeView() {
                   <path d="M5 12h13M12 5.5l6.5 6.5L12 18.5" />
                 </svg>
               </span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -559,10 +487,19 @@ export default function HomeView() {
       <SupportUsReveal dataSec="support" className={styles.supportSection}>
         <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
           <div className={styles.supportHeading}>
-            <div className={styles.supportEyebrow} data-support-eyebrow>Donate · Volunteer · Partner</div>
-            <h2 data-support-heading style={{ fontWeight: 500, fontSize: 34, margin: 0, color: '#1F3A34' }}>
-              Support <span style={{ fontWeight: 700 }}>us</span>
-            </h2>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+              <span style={{ width: 30, height: 4, borderRadius: 2, background: '#0A8E7B', flex: 'none' }} />
+              <h2 data-support-heading style={{ fontWeight: 500, fontSize: 34, margin: 0, color: '#1F3A34' }}>
+                Support <span style={{ fontWeight: 700 }}>us</span>
+              </h2>
+              <Link
+                href="/support"
+                data-support-eyebrow
+                style={{ marginLeft: 'auto', fontSize: 18.5, fontWeight: 700, color: '#0B6558' }}
+              >
+                Ways to help →
+              </Link>
+            </div>
           </div>
           <p className={styles.supportIntro} style={{ margin: '0 0 32px', fontSize: 21, lineHeight: 1.6, color: '#45605A', maxWidth: 1000 }}>
             You can support the hospital through donations, volunteering and essential equipment.
@@ -570,7 +507,7 @@ export default function HomeView() {
           <div className={styles.supportGrid}>
             {support.map((sp, i) => (
               <div key={sp.title} className={styles.supportCardWrap}>
-                <a
+                <Link
                   href="/support"
                   className={styles.supportCard}
                   data-support-card
@@ -593,7 +530,7 @@ export default function HomeView() {
                       <path d="M5 12h13M12 5.5l6.5 6.5L12 18.5" />
                     </svg>
                   </span>
-                </a>
+                </Link>
               </div>
             ))}
           </div>

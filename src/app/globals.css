@@ -148,24 +148,20 @@ main h6 {
   text-transform: capitalize !important;
 }
 
-/* Site-wide, subtle scroll-based reveals for sections and cards. */
-html.mg-scroll-ready [data-mg-reveal]:not(.mg-revealed) {
+/* One shared scroll reveal. Content is visible by default; JavaScript adds
+   `will-animate` only to below-fold elements, then adds `visible` once on
+   entry. `visible` is never removed, so scrolling back up cannot hide it. */
+.will-animate {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-}
-[data-mg-reveal] {
-  transition:
-    opacity 0.72s ease,
-    transform 0.8s cubic-bezier(0.2, 0.8, 0.3, 1);
+  transition: opacity 0.72s ease;
   transition-delay: var(--mg-reveal-delay, 0ms);
 }
-[data-mg-reveal].mg-revealed {
+.will-animate.visible {
   opacity: 1;
-  transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  html.mg-scroll-ready [data-mg-reveal]:not(.mg-revealed),
-  [data-mg-reveal] {
+  .will-animate,
+  .will-animate.visible {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

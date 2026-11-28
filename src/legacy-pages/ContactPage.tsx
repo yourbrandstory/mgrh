@@ -23,7 +23,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero src="/images/contact-hero.webp" />
+      <PageHero src="/images/contact-banner.webp" />
       <section className="bg-white">
         <Container className="pt-[46px] pb-[60px]">
           <div className="mb-6 text-[15px] font-medium text-muted">

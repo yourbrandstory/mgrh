@@ -30,6 +30,12 @@ export async function createServerSupabase() {
   });
 }
 
+export function createPublicSupabase() {
+  return createSupabaseClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+}
+
 export function createServiceSupabase() {
   if (!SUPABASE_SERVICE_ROLE_KEY) {
     throw new Error('SUPABASE_SERVICE_ROLE_KEY is not configured.');

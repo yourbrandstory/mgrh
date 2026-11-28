@@ -1,4 +1,6 @@
 import { getCategoryRecords, getFacilities, type PublicCategory, type PublicFacility } from '@/lib/content';
+
+export const revalidate = 300;
 import FacilitiesView from './FacilitiesView';
 import {
   buildParas,
@@ -20,7 +22,7 @@ function itemsFor(group: FacilityGroup, rows: PublicFacility[]): FacilityItem[] 
       slot,
       name: row.name,
       paras: buildParas(row, sourceItem?.paras || []),
-      shots: buildShots(slot, labels, row.images),
+      shots: buildShots(slot, labels, row.images, sourceItem?.shots || []),
     };
   });
 }

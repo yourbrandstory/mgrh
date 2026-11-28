@@ -71,15 +71,17 @@
   color: #16413a !important;
 }
 
-.reachPhone {
-  color: #0a5f52;
-  font-size: 21px;
-  font-weight: 700;
-  text-decoration: none;
+.reachPhone:global(.mgButton) {
+  min-height: 56px !important;
+  padding: 16px 30px !important;
+  font-size: 20px !important;
+  background: #0a8e7b !important;
+  color: #ffffff !important;
 }
 
 .reachPhone:hover {
-  color: #0a8e7b !important;
+  background: #0b7f73 !important;
+  color: #ffffff !important;
 }
 
 .facilityEyebrow {

@@ -48,20 +48,21 @@ export default function SupportPage() {
         </div>
         <div className={styles.introGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))', gap: 56, alignItems: 'start' }}>
           <div>
+            <p className={styles.introStatement} style={{ fontWeight: 500, fontSize: 30, lineHeight: 1.2, letterSpacing: '-0.015em', color: '#12564C', margin: '0 0 30px' }}>Free for every patient <span style={{ fontWeight: 700 }}>since 1914</span></p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 900 }}>
+              <p className="mgBodyText" style={{ margin: 0 }}>Your support helps us continue providing free and quality healthcare to people in Mahabaleshwar and the surrounding rural areas. Your contribution can help us improve hospital facilities, purchase essential medical equipment and medicines, support healthcare camps, and reach more people in need.</p>
+              <p className="mgBodyText" style={{ margin: 0 }}>Together, we can strengthen rural healthcare and make a lasting difference in our community.</p>
+            </div>
+          </div>
+          <div>
             <div style={{ borderTop: '4px solid #E1332A', overflow: 'hidden', background: '#EEF3F1', aspectRatio: '16/9', maxWidth: 640 }}>
               <Image src="/images/campus-aerial.webp"
                 width={1600}
                 height={900} alt="The hospital campus at Mahabaleshwar, seen from above" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-            loading="lazy"/>
+                loading="lazy"
+              />
             </div>
             <div style={{ margin: '11px 2px 0', fontSize: 17, color: '#5A6A66', maxWidth: 640 }}>The campus at Mahabaleshwar, Medha Road</div>
-          </div>
-          <div>
-            <p className={styles.introStatement} style={{ fontWeight: 500, fontSize: 30, lineHeight: 1.2, letterSpacing: '-0.015em', color: '#12564C', margin: '0 0 30px' }}>Free for every patient <span style={{ fontWeight: 700 }}>since 1914</span></p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 900 }}>
-              <p style={{ margin: 0, fontSize: 22, lineHeight: 1.62, color: '#23423B' }}>Your support helps us continue providing free and quality healthcare to people in Mahabaleshwar and the surrounding rural areas. Your contribution can help us improve hospital facilities, purchase essential medical equipment and medicines, support healthcare camps, and reach more people in need.</p>
-              <p style={{ margin: 0, fontSize: 20, lineHeight: 1.62, color: '#4E5F5A' }}>Together, we can strengthen rural healthcare and make a lasting difference in our community.</p>
-            </div>
           </div>
         </div>
       </SupportUsReveal>
@@ -103,7 +104,7 @@ export default function SupportPage() {
             <span data-support-eyebrow style={{ width: 30, height: 4, borderRadius: 2, background: '#45B8CC', flex: 'none' }} />
             <h2 data-support-heading style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34' }}>Where Your <span style={{ fontWeight: 700 }}>Support Helps</span></h2>
           </div>
-          <p style={{ margin: '0 0 32px', fontSize: 20, lineHeight: 1.62, color: '#4E5F5A', maxWidth: 900 }}>Every contribution goes directly into care. These are the four areas where support makes the biggest difference.</p>
+          <p className="mgBodyText" style={{ margin: '0 0 32px', maxWidth: 900 }}>Every contribution goes directly into care. These are the four areas where support makes the biggest difference.</p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 26 }}>
             {roles.map((r, i) => (

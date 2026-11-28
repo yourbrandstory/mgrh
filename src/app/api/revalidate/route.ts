@@ -1,4 +1,4 @@
-﻿import { revalidatePath } from 'next/cache';
+﻿import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { createServerSupabase } from '@/lib/supabase/server';
 import { REVALIDATE_SECRET } from '@/lib/supabase/env';
@@ -22,8 +22,11 @@ export async function POST(request: Request) {
 
   if (!allowed) return NextResponse.json({ error: 'Not authorised.' }, { status: 401 });
 
-  for (const path of ['/', '/doctors', '/facilities', '/events', '/programmes']) {
+  for (const path of ['/', '/doctors', '/facilities', '/programmes', '/support', '/contact']) {
     revalidatePath(path);
+  }
+  for (const tag of ['categories', 'doctors', 'facilities', 'support-staff']) {
+    revalidateTag(tag, 'max');
   }
   return NextResponse.json({ revalidated: true, at: new Date().toISOString() });
 }

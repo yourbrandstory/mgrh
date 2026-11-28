@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
 import { createServiceSupabase } from '@/lib/supabase/server';
 import type { AdminRole, Collection, ManageKey } from './types';
@@ -208,8 +208,11 @@ export async function manageTitle(key: ManageKey, id: string): Promise<string> {
 }
 
 export function revalidateSite(): void {
-  for (const path of ['/', '/doctors', '/facilities', '/events']) {
+  for (const path of ['/', '/doctors', '/facilities', '/programmes', '/support', '/contact']) {
     revalidatePath(path);
+  }
+  for (const tag of ['categories', 'doctors', 'facilities', 'support-staff']) {
+    revalidateTag(tag, 'max');
   }
 }
 

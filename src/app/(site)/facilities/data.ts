@@ -117,6 +117,7 @@ const sourceGroups: {
       },
       {
         slot: 'p-minorot',
+        src: '/images/photo-ot-banner.webp',
         name: 'Minor Operation Theatre',
         desc: 'Minor OT provides the highest standards of safety and hygiene and is staffed by experienced and qualified medical professionals.',
       },
@@ -240,15 +241,22 @@ export function buildParas(
   return paras;
 }
 
-export function buildShots(slot: string, labels: string[], images: FacilityImage[]): FacilityShot[] {
-  const total = Math.max(3, images.length);
+export function buildShots(
+  slot: string,
+  labels: string[],
+  images: FacilityImage[],
+  fallbackShots: FacilityShot[] = [],
+): FacilityShot[] {
+  const total = Math.max(3, images.length, fallbackShots.length);
   return Array.from({ length: total }, (_, n) => {
     const image = images[n];
-    const label = labels[n] || image?.caption || image?.alt || DEFAULT_VIEWS[n % DEFAULT_VIEWS.length];
+    const label =
+      labels[n] || image?.caption || image?.alt || fallbackShots[n]?.label || DEFAULT_VIEWS[n % DEFAULT_VIEWS.length];
+    const localSrc = image?.url ? FACILITY_IMAGE_MAP[image.url] : undefined;
     return {
       id: `${slot}-${n + 1}`,
       label,
-      src: image?.url ? FACILITY_IMAGE_MAP[image.url] || image.url : '',
+      src: localSrc || fallbackShots[n]?.src || '',
       width: RHY[n % RHY.length],
     };
   });

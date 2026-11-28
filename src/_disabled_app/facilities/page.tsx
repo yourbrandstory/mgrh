@@ -69,7 +69,7 @@ export default async function FacilitiesPage({
   return (
     <>
       {result.preview && <DraftBanner />}
-      <PageHero src="/images/facilities-hero.webp" />
+      <PageHero src="/images/facilities-banner.webp" />
       <section className="bg-white">
         <Container className="pt-[46px] pb-[60px]">
           <div className="mb-6 text-[15px] font-medium text-muted">

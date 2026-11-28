@@ -40,7 +40,7 @@ export default async function DoctorsPage({
   return (
     <>
       {result.preview && <DraftBanner />}
-      <PageHero src="/images/doctors-hero.webp" />
+      <PageHero src="/images/doctors-banner.webp" />
       <section className="bg-white">
         <Container className="pt-[46px] pb-[60px]">
           <div className="mb-6 text-[15px] font-medium text-muted">
