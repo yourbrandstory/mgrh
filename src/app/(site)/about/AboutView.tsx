@@ -582,7 +582,7 @@ export default function AboutView() {
       </section>
 
       {/* ===== VISION & MISSION ===== */}
-      <section data-sec="s3" id="vision" className={styles.anchorSection} style={{ maxWidth: MAX_W, margin: '0 auto', padding: '48px var(--page-pad) 10px', ...anchorStyle }}>
+      <section data-sec="s3" id="vision" data-mg-no-reveal="" className={styles.anchorSection} style={{ maxWidth: MAX_W, margin: '0 auto', padding: '48px var(--page-pad) 10px', ...anchorStyle }}>
         <div style={{ marginBottom: 32 }}>
           <SectionHead title="Our Vision and Mission" />
         </div>

@@ -68,8 +68,6 @@
 }
 
 .supportCard:hover {
-  box-shadow: 0 24px 46px -24px rgba(6, 80, 68, 0.34) !important;
-  transform: translateY(-6px) !important;
   color: #16413a !important;
 }
 
@@ -182,47 +180,9 @@
   transform: none;
 }
 
-.supportVisible .supportEyebrow {
-  animation: mgSupportFadeUp 0.6s ease forwards;
-}
-
-.supportVisible .supportHeading h2 {
-  animation: mgSupportFadeUp 0.62s ease 0.08s forwards;
-}
-
-.supportVisible .supportIntro {
-  animation: mgSupportFadeUp 0.62s ease 0.14s forwards;
-}
-
-.supportVisible .supportCardWrap {
-  animation: mgSupportCardIn 0.68s cubic-bezier(0.2, 0.85, 0.3, 1) forwards;
-}
-
-.supportVisible .supportCardWrap:nth-child(1) { animation-delay: 0.24s; }
-.supportVisible .supportCardWrap:nth-child(2) { animation-delay: 0.39s; }
-.supportVisible .supportCardWrap:nth-child(3) { animation-delay: 0.54s; }
-
-@keyframes mgSupportFadeUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes mgSupportCardIn {
-  from { opacity: 0; transform: translateY(22px) scale(0.95); }
-  to { opacity: 1; transform: none; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .facilityMarqueeTrack {
     animation: none;
-  }
-  .supportVisible .supportEyebrow,
-  .supportVisible .supportHeading h2,
-  .supportVisible .supportIntro,
-  .supportVisible .supportCardWrap {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
   }
 }
 

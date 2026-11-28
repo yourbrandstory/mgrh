@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import SupportUsReveal from '@/components/SupportUsReveal';
 import { giveWays, roles } from './data';
 import styles from './support.module.css';
 
@@ -40,10 +41,10 @@ export default function SupportPage() {
       </section>
 
       {/* ===== INTRODUCTION ===== */}
-      <section data-sec="s1" style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 6px' }}>
+      <SupportUsReveal dataSec="s1" style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 6px' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, borderBottom: '1px solid #E6ECEA', paddingBottom: 14, marginBottom: 26 }}>
-          <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
-          <h2 style={{ fontWeight: 600, fontSize: 31, margin: 0, color: '#1F3A34' }}>Why We Need You</h2>
+          <span data-support-eyebrow style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
+          <h2 data-support-heading style={{ fontWeight: 600, fontSize: 31, margin: 0, color: '#1F3A34' }}>Why We Need You</h2>
         </div>
         <div className={styles.introGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))', gap: 56, alignItems: 'start' }}>
           <div>
@@ -63,17 +64,17 @@ export default function SupportPage() {
             </div>
           </div>
         </div>
-      </section>
+      </SupportUsReveal>
 
       {/* ===== DONATE ===== */}
-      <section data-sec="s2" id="donate" style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 10px', scrollMarginTop: 62 }}>
+      <SupportUsReveal dataSec="s2" id="donate" style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 10px', scrollMarginTop: 62 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, borderBottom: '1px solid #E6ECEA', paddingBottom: 16, marginBottom: 30 }}>
-          <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
-          <h2 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34' }}>Make a <span style={{ fontWeight: 700 }}>Donation</span></h2>
+          <span data-support-eyebrow style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
+          <h2 data-support-heading style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34' }}>Make a <span style={{ fontWeight: 700 }}>Donation</span></h2>
         </div>
 
         <div className={styles.donateGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(380px, 100%), 1fr))', gap: 40, alignItems: 'start', maxWidth: 1200 }}>
-          <div className={styles.donateCard} style={{ background: '#F1F8F6', border: '1px solid #E1F3EF', borderRadius: 16, padding: '30px 32px' }}>
+          <div className={styles.donateCard} data-support-card style={{ background: '#F1F8F6', border: '1px solid #E1F3EF', borderRadius: 16, padding: '30px 32px', animationDelay: '150ms' }}>
             <h3 style={{ fontWeight: 600, fontSize: 22, margin: '0 0 6px', color: '#12564C' }}>How to give</h3>
             <p style={{ margin: '0 0 22px', fontSize: 17, lineHeight: 1.56, color: '#5A6A66' }}>Contact the hospital office for account details, UPI, or to arrange a donation in kind.</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 24 }}>
@@ -86,29 +87,29 @@ export default function SupportPage() {
             </div>
             <a href="tel:+919822737195" className="mgButton" style={{ background: '#06A88C', color: '#FFFFFF' }}>+91 98227 37195</a>
           </div>
-          <div className={styles.donateCard} style={{ background: '#FFFFFF', border: '1px solid #DCEBE7', borderRadius: 16, padding: '32px 34px' }}>
+          <div className={styles.donateCard} data-support-card style={{ background: '#FFFFFF', border: '1px solid #DCEBE7', borderRadius: 16, padding: '32px 34px', animationDelay: '300ms' }}>
             <h3 style={{ fontWeight: 600, fontSize: 25, margin: '0 0 10px', color: '#1F3A34' }}>Not sure how you can help?</h3>
             <p style={{ margin: '0 0 26px', fontSize: '18.5px', lineHeight: 1.6, color: '#5A6A66' }}>Call the hospital office and ask what is needed this month. It may be a donation, a few hours at a camp, or equipment the wards are waiting on.</p>
             <a href="tel:+919822737195" className="mgButton" style={{ background: '#06A88C', color: '#FFFFFF' }}>+91 98227 37195</a>
             <p style={{ margin: '26px 0 0', fontSize: 17, lineHeight: 1.6, color: '#6A7A76' }}>Donations to the hospital are eligible for tax exemption under Section 80G of the Income Tax Act. A receipt and exemption certificate are issued for every contribution.</p>
           </div>
         </div>
-      </section>
+      </SupportUsReveal>
 
       {/* ===== VOLUNTEER ===== */}
-      <section data-sec="s3" id="volunteer" style={{ background: '#F7FBFA', borderTop: '1px solid #E6EFEC', marginTop: 50, scrollMarginTop: 62 }}>
+      <SupportUsReveal dataSec="s3" id="volunteer" style={{ background: '#F7FBFA', borderTop: '1px solid #E6EFEC', marginTop: 50, scrollMarginTop: 62 }}>
         <div style={{ maxWidth: 1800, margin: '0 auto', padding: '46px var(--page-pad) 52px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, borderBottom: '1px solid #DCEBE7', paddingBottom: 16, marginBottom: 30 }}>
-            <span style={{ width: 30, height: 4, borderRadius: 2, background: '#45B8CC', flex: 'none' }} />
-            <h2 style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34' }}>Where Your <span style={{ fontWeight: 700 }}>Support Helps</span></h2>
+            <span data-support-eyebrow style={{ width: 30, height: 4, borderRadius: 2, background: '#45B8CC', flex: 'none' }} />
+            <h2 data-support-heading style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34' }}>Where Your <span style={{ fontWeight: 700 }}>Support Helps</span></h2>
           </div>
           <p style={{ margin: '0 0 32px', fontSize: 20, lineHeight: 1.62, color: '#4E5F5A', maxWidth: 900 }}>Every contribution goes directly into care. These are the four areas where support makes the biggest difference.</p>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 26 }}>
-            {roles.map((r) => (
-              <div key={r.title} className={styles.roleCard} style={{ background: '#FFFFFF', border: '1px solid #E1EEEA', borderRadius: 12, padding: '26px 28px', transition: 'border-color 0.3s ease, box-shadow 0.3s ease' }}>
+            {roles.map((r, i) => (
+              <div key={r.title} className={styles.roleCard} data-support-card style={{ background: '#FFFFFF', border: '1px solid #E1EEEA', borderRadius: 12, padding: '26px 28px', transition: 'border-color 0.3s ease, box-shadow 0.3s ease', animationDelay: `${(i + 1) * 150}ms` }}>
                 <div style={{ width: 52, height: 52, borderRadius: 12, background: '#E1F3EF', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 18 }}>
-                  <svg width={26} height={26} viewBox="0 0 24 24" fill="none" stroke="#0A5F52" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg data-support-icon width={26} height={26} viewBox="0 0 24 24" fill="none" stroke="#0A5F52" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     {r.icon.map((d, i) => (
                       <path key={i} d={d} />
                     ))}
@@ -120,7 +121,7 @@ export default function SupportPage() {
             ))}
           </div>
         </div>
-      </section>
+      </SupportUsReveal>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import SupportUsReveal from '@/components/SupportUsReveal';
 import { centres, glance, support } from './data';
 import styles from './home.module.css';
 
@@ -10,9 +11,7 @@ const SUPPORT_CARD_BACKGROUNDS = ['#E8F6F3', '#FFF1EF', '#EAF7FB'];
 
 export default function HomeView() {
   const refs = useRef<Array<HTMLElement | null>>([]);
-  const supportRef = useRef<HTMLElement>(null);
   const [seen, setSeen] = useState<Record<string, boolean>>({ 0: true, 1: true, 2: true });
-  const [supportVisible, setSupportVisible] = useState(false);
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
@@ -60,24 +59,6 @@ export default function HomeView() {
       clearTimeout(safety);
       window.removeEventListener('scroll', onScroll);
     };
-  }, []);
-
-  useEffect(() => {
-    const el = supportRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const entered = entries.some((entry) => entry.isIntersecting);
-        if (!entered) return;
-        setSupportVisible(true);
-        io.unobserve(el);
-        io.disconnect();
-      },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
   }, []);
 
   const reveal = (index: number) => ({
@@ -230,6 +211,7 @@ export default function HomeView() {
           refs.current[0] = el;
         }}
         data-sec="0"
+        data-mg-no-reveal=""
         style={{ maxWidth: MAX_W, margin: '0 auto', padding: '20px var(--page-pad) 0', ...reveal(0) }}
       >
         <div
@@ -396,6 +378,7 @@ export default function HomeView() {
           refs.current[2] = el;
         }}
         data-sec="2"
+        data-mg-no-reveal=""
         style={{ maxWidth: MAX_W, margin: '0 auto', padding: '80px var(--page-pad) 0', ...reveal(2) }}
       >
         <div
@@ -511,6 +494,7 @@ export default function HomeView() {
           refs.current[1] = el;
         }}
         data-sec="1"
+        data-mg-no-reveal=""
         style={{
           marginTop: 82,
           background: '#0B8574',
@@ -572,14 +556,11 @@ export default function HomeView() {
       </section>
 
       {/* ===== SUPPORT US ===== */}
-      <section
-        ref={supportRef}
-        data-sec="support"
-        className={`${styles.supportSection} ${supportVisible ? styles.supportVisible : ''}`}
-      >
+      <SupportUsReveal dataSec="support" className={styles.supportSection}>
         <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
           <div className={styles.supportHeading}>
-            <h2 style={{ fontWeight: 500, fontSize: 34, margin: 0, color: '#1F3A34' }}>
+            <div className={styles.supportEyebrow} data-support-eyebrow>Donate · Volunteer · Partner</div>
+            <h2 data-support-heading style={{ fontWeight: 500, fontSize: 34, margin: 0, color: '#1F3A34' }}>
               Support <span style={{ fontWeight: 700 }}>us</span>
             </h2>
           </div>
@@ -592,6 +573,7 @@ export default function HomeView() {
                 <a
                   href="/support"
                   className={styles.supportCard}
+                  data-support-card
                   style={{
                     display: 'block',
                     background: SUPPORT_CARD_BACKGROUNDS[i % SUPPORT_CARD_BACKGROUNDS.length],
@@ -600,13 +582,14 @@ export default function HomeView() {
                     borderRadius: 16,
                     padding: '30px 32px 32px',
                     color: '#16413A',
+                    animationDelay: `${(i + 1) * 150}ms`,
                   }}
                 >
                   <h3 style={{ fontWeight: 600, fontSize: 24, lineHeight: 1.22, margin: '0 0 10px', color: '#0B4F45' }}>{sp.title}</h3>
                   <p style={{ margin: '0 0 18px', fontSize: 18.5, lineHeight: 1.56, color: '#4E5F5A' }}>{sp.desc}</p>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, fontSize: 18, fontWeight: 700, color: '#0B6558' }}>
                     {sp.cta}
-                    <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="#0B6558" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+                    <svg data-support-icon width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="#0B6558" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
                       <path d="M5 12h13M12 5.5l6.5 6.5L12 18.5" />
                     </svg>
                   </span>
@@ -615,7 +598,7 @@ export default function HomeView() {
             ))}
           </div>
         </div>
-      </section>
+      </SupportUsReveal>
     </div>
   );
 }

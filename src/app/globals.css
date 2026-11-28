@@ -172,6 +172,63 @@ html.mg-scroll-ready [data-mg-reveal]:not(.mg-revealed) {
   }
 }
 
+/* Support Us uses this animation only. Elements are visible by default; the
+   observer class below starts the animation once and never removes it. */
+[data-support-animate] [data-support-eyebrow],
+[data-support-animate] [data-support-heading],
+[data-support-animate] [data-support-card] {
+  opacity: 1;
+  transform: none;
+}
+[data-support-animate].visible [data-support-eyebrow] {
+  animation: mgSupportUsFadeUp 600ms ease-out backwards;
+}
+[data-support-animate].visible [data-support-heading] {
+  animation: mgSupportUsFadeUp 600ms ease-out 80ms backwards;
+}
+[data-support-animate].visible [data-support-card] {
+  animation: mgSupportUsCardIn 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+[data-support-card] {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+[data-support-icon] {
+  transition: transform 200ms ease;
+}
+[data-support-card]:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 50px -28px rgba(6, 80, 68, 0.42);
+}
+[data-support-card]:hover [data-support-icon] {
+  transform: scale(1.08);
+}
+
+@keyframes mgSupportUsFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mgSupportUsCardIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-support-animate] [data-support-eyebrow],
+  [data-support-animate] [data-support-heading],
+  [data-support-animate] [data-support-card],
+  [data-support-card]:hover,
+  [data-support-icon],
+  [data-support-card]:hover [data-support-icon] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* Safety net against stray horizontal overflow; clip (not hidden) keeps
    position: sticky working for the header. */
 html,

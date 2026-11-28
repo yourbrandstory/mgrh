@@ -405,9 +405,12 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     if (typeof IntersectionObserver === 'undefined') return;
     const root = document.documentElement;
     root.classList.add('mg-scroll-ready');
+    // Do not filter on data-mg-reveal here: React StrictMode runs effects twice,
+    // and the first pass leaves that attribute on the nodes. Re-selecting them
+    // keeps the second observer active so sections can never stay hidden.
     const nodes = Array.from(
       document.querySelectorAll<HTMLElement>('main section:not(:first-of-type), main [data-mg-card]'),
-    ).filter((el) => !el.hasAttribute('data-mg-reveal'));
+    ).filter((el) => !el.closest('[data-mg-no-reveal]'));
     nodes.forEach((el, index) => {
       el.setAttribute('data-mg-reveal', '');
       el.style.setProperty('--mg-reveal-delay', `${Math.min(index, 5) * 45}ms`);
@@ -420,17 +423,23 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
           io.unobserve(entry.target);
         });
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      { rootMargin: '0px 0px -10% 0px', threshold: 0.15 },
     );
     nodes.forEach((el) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
+      if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) {
         el.classList.add('mg-revealed');
         return;
       }
       io.observe(el);
     });
-    return () => io.disconnect();
+    const safety = window.setTimeout(() => {
+      nodes.forEach((el) => el.classList.add('mg-revealed'));
+    }, 2500);
+    return () => {
+      clearTimeout(safety);
+      io.disconnect();
+    };
   }, [pathname]);
 
   return (
