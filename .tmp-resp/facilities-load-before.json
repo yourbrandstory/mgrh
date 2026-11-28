@@ -1,0 +1,94 @@
+[
+  {
+    "viewport": "desktop",
+    "domContentLoaded": 1458,
+    "load": 1493,
+    "firstPaint": 1380,
+    "fcp": 1380,
+    "lcp": null,
+    "imageCount": 16,
+    "brokenImages": 0,
+    "responses": [
+      {
+        "status": 200,
+        "url": "http://localhost:3003/images/mgrh-logo.webp"
+      },
+      {
+        "status": 200,
+        "url": "http://localhost:3003/images/facilities-hero.webp"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/facility/d82596a9-ca22-4f04-b03a-6161f9feb1a0.jpg"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/facility/80d2fa05-9806-4011-8c46-8aa0288f2e70.jpg"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/cms/facility/1793796578215-735fb1da.jpg"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/cms/icu-2-c99ee88d-1793627263736-web.jpg"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/facility/e8afbfd7-a46c-452e-8499-a2dc67073815.jpg"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/cms/facility/1793796870147-963ee45c.jpg"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/cms/facility/1793793012795-6e3d30a6.jpg"
+      }
+    ]
+  },
+  {
+    "viewport": "mobile",
+    "domContentLoaded": 1260,
+    "load": 1352,
+    "firstPaint": 1132,
+    "fcp": 1132,
+    "lcp": null,
+    "imageCount": 16,
+    "brokenImages": 0,
+    "responses": [
+      {
+        "status": 200,
+        "url": "http://localhost:3003/images/mgrh-logo.webp"
+      },
+      {
+        "status": 200,
+        "url": "http://localhost:3003/images/facilities-hero.webp"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/facility/80d2fa05-9806-4011-8c46-8aa0288f2e70.jpg"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/cms/icu-2-c99ee88d-1793627263736-web.jpg"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/cms/facility/1793796578215-735fb1da.jpg"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/facility/e8afbfd7-a46c-452e-8499-a2dc67073815.jpg"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/cms/facility/1793796870147-963ee45c.jpg"
+      },
+      {
+        "status": 200,
+        "url": "https://wgdasstcuyuftupfiwqq.supabase.co/storage/v1/object/public/media/cms/facility/1793793012795-6e3d30a6.jpg"
+      }
+    ]
+  }
+]

@@ -1,0 +1,546 @@
+[
+  {
+    "viewport": "desktop",
+    "about": {
+      "bannerObjectPosition": "72% 40%",
+      "bodyStyleMatchesHome": true,
+      "bodyStyle": {
+        "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+        "fontSize": "21px",
+        "lineHeight": "33.6px",
+        "color": "rgb(69, 96, 90)"
+      },
+      "homeBodyStyle": {
+        "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+        "fontSize": "21px",
+        "lineHeight": "33.6px",
+        "color": "rgb(69, 96, 90)"
+      },
+      "bannerTitleMatchesHome": true,
+      "bannerStyle": {
+        "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+        "fontSize": "51.84px",
+        "lineHeight": "52.8768px",
+        "color": "rgb(255, 255, 255)"
+      },
+      "homeBannerStyle": {
+        "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+        "fontSize": "51.84px",
+        "lineHeight": "52.8768px",
+        "color": "rgb(11, 79, 69)"
+      },
+      "legacyText": "Serving Maharashtra since 1914",
+      "legacyWeight": "500",
+      "sinceWeight": "700",
+      "headings": [
+        "Our Vision",
+        "Our Mission",
+        "30-Bed Hospital",
+        "24×7 Emergency Care",
+        "Specialist Facilities",
+        "Rural & Community Focus",
+        "Aerial View Of MORARJI GOKULDAS RURAL HOSPITAL, In Mahabaleshwar"
+      ],
+      "planningVisitPresent": false
+    },
+    "facilities": {
+      "popupEarly": 0,
+      "popup": {
+        "present": true,
+        "insideBanner": true,
+        "rect": {
+          "top": 159,
+          "bottom": 413,
+          "left": 1064,
+          "right": 1414,
+          "w": 350,
+          "h": 254
+        },
+        "banner": {
+          "top": 143,
+          "bottom": 503
+        },
+        "pointerEvents": "none",
+        "animationName": "pdsV2W_mgLaunchNotice",
+        "hasClose": true,
+        "title": "Two New Departments Opening Soon"
+      },
+      "jump": {
+        "position": "sticky",
+        "gapAfterBanner": 0,
+        "top": 503,
+        "height": 67
+      },
+      "active": {
+        "highlighted": [
+          {
+            "href": "#consult",
+            "background": "rgb(10, 142, 123)",
+            "color": "rgb(255, 255, 255)",
+            "fontWeight": "700"
+          },
+          {
+            "href": "#dialysis",
+            "background": "rgb(255, 247, 246)",
+            "color": "rgb(158, 32, 24)",
+            "fontWeight": "700"
+          },
+          {
+            "href": "#ophthalmology",
+            "background": "rgb(255, 247, 246)",
+            "color": "rgb(158, 32, 24)",
+            "fontWeight": "700"
+          }
+        ],
+        "headingTop": 268,
+        "headingVisible": true
+      },
+      "galleries": [
+        {
+          "id": "emergency",
+          "gridDisplay": "none",
+          "marqueeDisplay": "block",
+          "trackAnimation": "pdsV2W_mgFacilityStrip",
+          "gridCount": 3,
+          "marqueeShotCount": 4,
+          "sameRow": true
+        },
+        {
+          "id": "consult",
+          "gridDisplay": "none",
+          "marqueeDisplay": "block",
+          "trackAnimation": "pdsV2W_mgFacilityStrip",
+          "gridCount": 3,
+          "marqueeShotCount": 4,
+          "sameRow": true
+        },
+        {
+          "id": "surgery",
+          "gridDisplay": "none",
+          "marqueeDisplay": "block",
+          "trackAnimation": "pdsV2W_mgFacilityStrip",
+          "gridCount": 3,
+          "marqueeShotCount": 4,
+          "sameRow": true
+        },
+        {
+          "id": "diagnostics",
+          "gridDisplay": "grid",
+          "marqueeDisplay": "none",
+          "trackAnimation": "pdsV2W_mgFacilityStrip",
+          "gridCount": 3,
+          "marqueeShotCount": 3,
+          "sameRow": true
+        },
+        {
+          "id": "mother",
+          "gridDisplay": "none",
+          "marqueeDisplay": "block",
+          "trackAnimation": "pdsV2W_mgFacilityStrip",
+          "gridCount": 3,
+          "marqueeShotCount": 4,
+          "sameRow": true
+        },
+        {
+          "id": "wards",
+          "gridDisplay": "none",
+          "marqueeDisplay": "block",
+          "trackAnimation": "pdsV2W_mgFacilityStrip",
+          "gridCount": 3,
+          "marqueeShotCount": 4,
+          "sameRow": true
+        }
+      ],
+      "redBands": []
+    },
+    "doctors": {
+      "imageInFirstSection": true,
+      "imageRightOfText": true,
+      "imageBelowText": false,
+      "textRect": {
+        "top": 549,
+        "right": 925,
+        "bottom": 869
+      },
+      "imageRect": {
+        "top": 549,
+        "left": 981,
+        "bottom": 874
+      },
+      "paragraphStyles": [
+        {
+          "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+          "fontSize": "21px",
+          "lineHeight": "33.6px",
+          "color": "rgb(69, 96, 90)"
+        },
+        {
+          "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+          "fontSize": "21px",
+          "lineHeight": "33.6px",
+          "color": "rgb(69, 96, 90)"
+        }
+      ],
+      "homeBodyStyle": {
+        "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+        "fontSize": "21px",
+        "lineHeight": "33.6px",
+        "color": "rgb(69, 96, 90)"
+      },
+      "paragraphStylesMatch": true
+    },
+    "programmes": {
+      "headingText": "Programmes and Community Service",
+      "headingTransform": "none",
+      "cardCount": 4,
+      "cardRects": [
+        {
+          "top": 1080,
+          "w": 1388,
+          "h": 524
+        },
+        {
+          "top": 1650,
+          "w": 1388,
+          "h": 389
+        },
+        {
+          "top": 2297,
+          "w": 1388,
+          "h": 456
+        },
+        {
+          "top": 2799,
+          "w": 1388,
+          "h": 490
+        }
+      ],
+      "imageTopMinusTextTop": 0,
+      "imageBottomMinusLastItemBottom": 0,
+      "bandPaddingTop": "38px",
+      "bandPaddingBottom": "38px",
+      "callButtonHeight": 44,
+      "callButtonPadding": "11px 22px"
+    },
+    "contact": {
+      "telephoneButtons": [
+        {
+          "text": "+91 98227 37195",
+          "href": "tel:+919822737195",
+          "height": 44
+        },
+        {
+          "text": "M : +91 98227 37195",
+          "href": "tel:+919822737195",
+          "height": 28
+        }
+      ],
+      "phoneNumbersInSection": [
+        "+91 98227 37195"
+      ],
+      "contactLines": [
+        {
+          "text": "Mr. Bajirao J. Ambrale",
+          "top": 1211,
+          "h": 33,
+          "whiteSpace": "normal",
+          "fontSize": "21px",
+          "scrollWidth": 592,
+          "clientWidth": 592
+        },
+        {
+          "text": "Assistant Superintendent (Administrator)",
+          "top": 1244,
+          "h": 33,
+          "whiteSpace": "nowrap",
+          "fontSize": "21px",
+          "scrollWidth": 592,
+          "clientWidth": 592
+        },
+        {
+          "text": "M : +91 98227 37195",
+          "top": 1278,
+          "h": 28,
+          "whiteSpace": "nowrap",
+          "fontSize": "21px",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        }
+      ],
+      "findingUsId": true,
+      "findingHeadingText": "Finding Us"
+    }
+  },
+  {
+    "viewport": "mobile",
+    "about": {
+      "bannerObjectPosition": "72% 40%",
+      "bodyStyleMatchesHome": true,
+      "bodyStyle": {
+        "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+        "fontSize": "16.5px",
+        "lineHeight": "26.4px",
+        "color": "rgb(69, 96, 90)"
+      },
+      "homeBodyStyle": {
+        "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+        "fontSize": "16.5px",
+        "lineHeight": "26.4px",
+        "color": "rgb(69, 96, 90)"
+      },
+      "bannerTitleMatchesHome": true,
+      "bannerStyle": {
+        "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+        "fontSize": "30px",
+        "lineHeight": "32.4px",
+        "color": "rgb(255, 255, 255)"
+      },
+      "homeBannerStyle": {
+        "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+        "fontSize": "30px",
+        "lineHeight": "32.4px",
+        "color": "rgb(11, 79, 69)"
+      },
+      "legacyText": "Serving Maharashtra since 1914",
+      "legacyWeight": "500",
+      "sinceWeight": "700",
+      "headings": [
+        "Our Vision",
+        "Our Mission",
+        "30-Bed Hospital",
+        "24×7 Emergency Care",
+        "Specialist Facilities",
+        "Rural & Community Focus",
+        "Aerial View Of MORARJI GOKULDAS RURAL HOSPITAL, In Mahabaleshwar"
+      ],
+      "planningVisitPresent": false
+    },
+    "facilities": {
+      "popupEarly": 0,
+      "popup": {
+        "present": true,
+        "insideBanner": true,
+        "rect": {
+          "top": 127,
+          "bottom": 354,
+          "left": 74,
+          "right": 374,
+          "w": 300,
+          "h": 227
+        },
+        "banner": {
+          "top": 111,
+          "bottom": 361
+        },
+        "pointerEvents": "none",
+        "animationName": "pdsV2W_mgLaunchNotice",
+        "hasClose": true,
+        "title": "Two New Departments Opening Soon"
+      },
+      "jump": {
+        "position": "sticky",
+        "gapAfterBanner": 0,
+        "top": 361,
+        "height": 67
+      },
+      "active": {
+        "highlighted": [
+          {
+            "href": "#consult",
+            "background": "rgb(10, 142, 123)",
+            "color": "rgb(255, 255, 255)",
+            "fontWeight": "700"
+          },
+          {
+            "href": "#dialysis",
+            "background": "rgb(255, 247, 246)",
+            "color": "rgb(158, 32, 24)",
+            "fontWeight": "700"
+          },
+          {
+            "href": "#ophthalmology",
+            "background": "rgb(255, 247, 246)",
+            "color": "rgb(158, 32, 24)",
+            "fontWeight": "700"
+          }
+        ],
+        "headingTop": 214,
+        "headingVisible": true
+      },
+      "galleries": [
+        {
+          "id": "emergency",
+          "gridDisplay": "none",
+          "marqueeDisplay": "block",
+          "trackAnimation": "pdsV2W_mgFacilityStrip",
+          "gridCount": 3,
+          "marqueeShotCount": 4,
+          "sameRow": true
+        },
+        {
+          "id": "consult",
+          "gridDisplay": "none",
+          "marqueeDisplay": "block",
+          "trackAnimation": "pdsV2W_mgFacilityStrip",
+          "gridCount": 3,
+          "marqueeShotCount": 4,
+          "sameRow": true
+        },
+        {
+          "id": "surgery",
+          "gridDisplay": "none",
+          "marqueeDisplay": "block",
+          "trackAnimation": "pdsV2W_mgFacilityStrip",
+          "gridCount": 3,
+          "marqueeShotCount": 4,
+          "sameRow": true
+        },
+        {
+          "id": "diagnostics",
+          "gridDisplay": "none",
+          "marqueeDisplay": "block",
+          "trackAnimation": "pdsV2W_mgFacilityStrip",
+          "gridCount": 3,
+          "marqueeShotCount": 3,
+          "sameRow": true
+        },
+        {
+          "id": "mother",
+          "gridDisplay": "none",
+          "marqueeDisplay": "block",
+          "trackAnimation": "pdsV2W_mgFacilityStrip",
+          "gridCount": 3,
+          "marqueeShotCount": 4,
+          "sameRow": true
+        },
+        {
+          "id": "wards",
+          "gridDisplay": "none",
+          "marqueeDisplay": "block",
+          "trackAnimation": "pdsV2W_mgFacilityStrip",
+          "gridCount": 3,
+          "marqueeShotCount": 4,
+          "sameRow": true
+        }
+      ],
+      "redBands": []
+    },
+    "doctors": {
+      "imageInFirstSection": true,
+      "imageRightOfText": false,
+      "imageBelowText": true,
+      "textRect": {
+        "top": 407,
+        "right": 374,
+        "bottom": 847
+      },
+      "imageRect": {
+        "top": 879,
+        "left": 16,
+        "bottom": 1103
+      },
+      "paragraphStyles": [
+        {
+          "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+          "fontSize": "16.5px",
+          "lineHeight": "26.4px",
+          "color": "rgb(69, 96, 90)"
+        },
+        {
+          "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+          "fontSize": "16.5px",
+          "lineHeight": "26.4px",
+          "color": "rgb(69, 96, 90)"
+        }
+      ],
+      "homeBodyStyle": {
+        "fontFamily": "\"DM Sans\", \"DM Sans\", sans-serif",
+        "fontSize": "16.5px",
+        "lineHeight": "26.4px",
+        "color": "rgb(69, 96, 90)"
+      },
+      "paragraphStylesMatch": true
+    },
+    "programmes": {
+      "headingText": "Programmes and Community Service",
+      "headingTransform": "none",
+      "cardCount": 4,
+      "cardRects": [
+        {
+          "top": 1366,
+          "w": 358,
+          "h": 830
+        },
+        {
+          "top": 2242,
+          "w": 358,
+          "h": 799
+        },
+        {
+          "top": 3379,
+          "w": 358,
+          "h": 841
+        },
+        {
+          "top": 4266,
+          "w": 358,
+          "h": 840
+        }
+      ],
+      "imageTopMinusTextTop": -252,
+      "imageBottomMinusLastItemBottom": -492,
+      "bandPaddingTop": "38px",
+      "bandPaddingBottom": "38px",
+      "callButtonHeight": 44,
+      "callButtonPadding": "11px 22px"
+    },
+    "contact": {
+      "telephoneButtons": [
+        {
+          "text": "+91 98227 37195",
+          "href": "tel:+919822737195",
+          "height": 44
+        },
+        {
+          "text": "M : +91 98227 37195",
+          "href": "tel:+919822737195",
+          "height": 21
+        }
+      ],
+      "phoneNumbersInSection": [
+        "+91 98227 37195"
+      ],
+      "contactLines": [
+        {
+          "text": "Mr. Bajirao J. Ambrale",
+          "top": 1046,
+          "h": 26,
+          "whiteSpace": "normal",
+          "fontSize": "16.5px",
+          "scrollWidth": 284,
+          "clientWidth": 284
+        },
+        {
+          "text": "Assistant Superintendent (Administrator)",
+          "top": 1072,
+          "h": 22,
+          "whiteSpace": "nowrap",
+          "fontSize": "14px",
+          "scrollWidth": 284,
+          "clientWidth": 284
+        },
+        {
+          "text": "M : +91 98227 37195",
+          "top": 1096,
+          "h": 21,
+          "whiteSpace": "nowrap",
+          "fontSize": "16.5px",
+          "scrollWidth": 0,
+          "clientWidth": 0
+        }
+      ],
+      "findingUsId": true,
+      "findingHeadingText": "Finding Us"
+    }
+  }
+]

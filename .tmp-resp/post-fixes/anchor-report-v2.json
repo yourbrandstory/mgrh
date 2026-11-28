@@ -1,0 +1,464 @@
+[
+  {
+    "viewport": "desktop",
+    "href": "/#top",
+    "exists": true,
+    "top": 101,
+    "expected": 101,
+    "delta": 0,
+    "scrollY": 42,
+    "hash": "#top"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/about#who",
+    "exists": true,
+    "top": 232,
+    "expected": 232,
+    "delta": 0,
+    "scrollY": 271,
+    "hash": "#who"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/about#history",
+    "exists": true,
+    "top": 232,
+    "expected": 232,
+    "delta": 0,
+    "scrollY": 981,
+    "hash": "#history"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/about#vision",
+    "exists": true,
+    "top": 232,
+    "expected": 232,
+    "delta": 0,
+    "scrollY": 3200,
+    "hash": "#vision"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/about#why",
+    "exists": true,
+    "top": 232,
+    "expected": 232,
+    "delta": 0,
+    "scrollY": 3686,
+    "hash": "#why"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/about#location",
+    "exists": true,
+    "top": 232,
+    "expected": 232,
+    "delta": 0,
+    "scrollY": 4212,
+    "hash": "#location"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/facilities#emergency",
+    "exists": true,
+    "top": 211,
+    "expected": 243,
+    "delta": -32,
+    "scrollY": 292,
+    "hash": "#emergency"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/facilities#consult",
+    "exists": true,
+    "top": 243,
+    "expected": 243,
+    "delta": 0,
+    "scrollY": 1208,
+    "hash": "#consult"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/facilities#diagnostics",
+    "exists": true,
+    "top": 243,
+    "expected": 243,
+    "delta": 0,
+    "scrollY": 3422,
+    "hash": "#diagnostics"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/facilities#surgery",
+    "exists": true,
+    "top": 243,
+    "expected": 243,
+    "delta": 0,
+    "scrollY": 2188,
+    "hash": "#surgery"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/facilities#mother",
+    "exists": true,
+    "top": 243,
+    "expected": 243,
+    "delta": 0,
+    "scrollY": 4370,
+    "hash": "#mother"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/facilities#wards",
+    "exists": true,
+    "top": 243,
+    "expected": 243,
+    "delta": 0,
+    "scrollY": 5672,
+    "hash": "#wards"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/doctors#team",
+    "exists": true,
+    "top": 101,
+    "expected": 101,
+    "delta": 0,
+    "scrollY": 1028,
+    "hash": "#team"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/programmes#programmes",
+    "exists": true,
+    "top": 101,
+    "expected": 101,
+    "delta": 0,
+    "scrollY": 901,
+    "hash": "#programmes"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/programmes#grp-mother-child-health",
+    "exists": true,
+    "top": 101,
+    "expected": 101,
+    "delta": 0,
+    "scrollY": 935,
+    "hash": "#grp-mother-child-health"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/programmes#grp-communicable-disease-control",
+    "exists": true,
+    "top": 101,
+    "expected": 101,
+    "delta": 0,
+    "scrollY": 1505,
+    "hash": "#grp-communicable-disease-control"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/programmes#grp-non-communicable-disease-prevention",
+    "exists": true,
+    "top": 101,
+    "expected": 101,
+    "delta": 0,
+    "scrollY": 2184,
+    "hash": "#grp-non-communicable-disease-prevention"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/programmes#grp-community-outreach",
+    "exists": true,
+    "top": 101,
+    "expected": 101,
+    "delta": 0,
+    "scrollY": 2686,
+    "hash": "#grp-community-outreach"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/support#donate",
+    "exists": true,
+    "top": 101,
+    "expected": 101,
+    "delta": 0,
+    "scrollY": 929,
+    "hash": "#donate"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/support#volunteer",
+    "exists": true,
+    "top": 101,
+    "expected": 101,
+    "delta": 0,
+    "scrollY": 1703,
+    "hash": "#volunteer"
+  },
+  {
+    "viewport": "desktop",
+    "href": "/contact#finding-us",
+    "exists": true,
+    "top": 101,
+    "expected": 101,
+    "delta": 0,
+    "scrollY": 1219,
+    "hash": "#finding-us"
+  },
+  {
+    "viewport": "desktop",
+    "href": "Home Read More (click)",
+    "url": "/about#who",
+    "exists": true,
+    "top": 232
+  },
+  {
+    "viewport": "desktop",
+    "href": "Footer Get Directions (click)",
+    "url": "/contact#finding-us",
+    "exists": true,
+    "top": 101
+  },
+  {
+    "viewport": "desktop",
+    "href": "Home facility card (click)",
+    "url": "/facilities#wards",
+    "exists": true,
+    "top": 211
+  },
+  {
+    "viewport": "mobile",
+    "href": "/#top",
+    "exists": true,
+    "top": 69,
+    "expected": 69,
+    "delta": 0,
+    "scrollY": 42,
+    "hash": "#top"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/about#who",
+    "exists": true,
+    "top": 223,
+    "expected": 223,
+    "delta": 0,
+    "scrollY": 138,
+    "hash": "#who"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/about#history",
+    "exists": true,
+    "top": 223,
+    "expected": 223,
+    "delta": 0,
+    "scrollY": 909,
+    "hash": "#history"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/about#vision",
+    "exists": true,
+    "top": 223,
+    "expected": 223,
+    "delta": 0,
+    "scrollY": 2887,
+    "hash": "#vision"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/about#why",
+    "exists": true,
+    "top": 223,
+    "expected": 223,
+    "delta": 0,
+    "scrollY": 3545,
+    "hash": "#why"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/about#location",
+    "exists": true,
+    "top": 223,
+    "expected": 223,
+    "delta": 0,
+    "scrollY": 4705,
+    "hash": "#location"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/facilities#emergency",
+    "exists": true,
+    "top": 211,
+    "expected": 211,
+    "delta": 0,
+    "scrollY": 150,
+    "hash": "#emergency"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/facilities#consult",
+    "exists": true,
+    "top": 211,
+    "expected": 211,
+    "delta": 0,
+    "scrollY": 1455,
+    "hash": "#consult"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/facilities#diagnostics",
+    "exists": true,
+    "top": 211,
+    "expected": 211,
+    "delta": 0,
+    "scrollY": 4496,
+    "hash": "#diagnostics"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/facilities#surgery",
+    "exists": true,
+    "top": 211,
+    "expected": 211,
+    "delta": 0,
+    "scrollY": 2812,
+    "hash": "#surgery"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/facilities#mother",
+    "exists": true,
+    "top": 211,
+    "expected": 211,
+    "delta": 0,
+    "scrollY": 5774,
+    "hash": "#mother"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/facilities#wards",
+    "exists": true,
+    "top": 211,
+    "expected": 211,
+    "delta": 0,
+    "scrollY": 7658,
+    "hash": "#wards"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/doctors#team",
+    "exists": true,
+    "top": 69,
+    "expected": 69,
+    "delta": 0,
+    "scrollY": 1041,
+    "hash": "#team"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/programmes#programmes",
+    "exists": true,
+    "top": 69,
+    "expected": 69,
+    "delta": 0,
+    "scrollY": 1219,
+    "hash": "#programmes"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/programmes#grp-mother-child-health",
+    "exists": true,
+    "top": 69,
+    "expected": 69,
+    "delta": 0,
+    "scrollY": 1253,
+    "hash": "#grp-mother-child-health"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/programmes#grp-communicable-disease-control",
+    "exists": true,
+    "top": 69,
+    "expected": 69,
+    "delta": 0,
+    "scrollY": 2129,
+    "hash": "#grp-communicable-disease-control"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/programmes#grp-non-communicable-disease-prevention",
+    "exists": true,
+    "top": 69,
+    "expected": 69,
+    "delta": 0,
+    "scrollY": 3299,
+    "hash": "#grp-non-communicable-disease-prevention"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/programmes#grp-community-outreach",
+    "exists": true,
+    "top": 69,
+    "expected": 69,
+    "delta": 0,
+    "scrollY": 4186,
+    "hash": "#grp-community-outreach"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/support#donate",
+    "exists": true,
+    "top": 69,
+    "expected": 69,
+    "delta": 0,
+    "scrollY": 1025,
+    "hash": "#donate"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/support#volunteer",
+    "exists": true,
+    "top": 69,
+    "expected": 69,
+    "delta": 0,
+    "scrollY": 2350,
+    "hash": "#volunteer"
+  },
+  {
+    "viewport": "mobile",
+    "href": "/contact#finding-us",
+    "exists": true,
+    "top": 69,
+    "expected": 69,
+    "delta": 0,
+    "scrollY": 1818,
+    "hash": "#finding-us"
+  },
+  {
+    "viewport": "mobile",
+    "href": "Home Read More (click)",
+    "url": "/about#who",
+    "exists": true,
+    "top": 255
+  },
+  {
+    "viewport": "mobile",
+    "href": "Footer Get Directions (click)",
+    "url": "/",
+    "exists": false,
+    "top": null
+  },
+  {
+    "viewport": "mobile",
+    "href": "Home facility card (click)",
+    "url": "/facilities#wards",
+    "exists": true,
+    "top": 211
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "viewport": "desktop",
+    "domContentLoaded": 2876,
+    "load": 3880,
+    "firstPaint": 3992,
+    "fcp": 3992,
+    "imageCount": 8,
+    "brokenImages": 0
+  },
+  {
+    "viewport": "mobile",
+    "domContentLoaded": 2676,
+    "load": 3017,
+    "firstPaint": 2432,
+    "fcp": 2432,
+    "imageCount": 4,
+    "brokenImages": 0
+  }
+]

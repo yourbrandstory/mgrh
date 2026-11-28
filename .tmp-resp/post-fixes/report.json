@@ -1,0 +1,733 @@
+{
+  "screenshots": [
+    {
+      "viewport": "desktop",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\home-desktop.png",
+      "url": "/",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 3476,
+      "overflowX": 0,
+      "bannerHeight": null,
+      "h1": "Quality healthcare, provided free of charge.",
+      "h1Size": "51.84px",
+      "headerH": "101px"
+    },
+    {
+      "viewport": "desktop",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\about-desktop.png",
+      "url": "/about",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 3771,
+      "overflowX": 0,
+      "bannerHeight": 360,
+      "h1": "About Us",
+      "h1Size": "51.84px",
+      "headerH": "101px"
+    },
+    {
+      "viewport": "desktop",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\facilities-desktop.png",
+      "url": "/facilities",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 4498,
+      "overflowX": 0,
+      "bannerHeight": 360,
+      "h1": "Our Facilities",
+      "h1Size": "51.84px",
+      "headerH": "101px"
+    },
+    {
+      "viewport": "desktop",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\doctors-desktop.png",
+      "url": "/doctors",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 3916,
+      "overflowX": 0,
+      "bannerHeight": 360,
+      "h1": "Our Medical Team",
+      "h1Size": "51.84px",
+      "headerH": "101px"
+    },
+    {
+      "viewport": "desktop",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\programmes-desktop.png",
+      "url": "/programmes",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 4603,
+      "overflowX": 0,
+      "bannerHeight": 360,
+      "h1": "Our Programmes",
+      "h1Size": "51.84px",
+      "headerH": "101px"
+    },
+    {
+      "viewport": "desktop",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\support-desktop.png",
+      "url": "/support",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 3147,
+      "overflowX": 0,
+      "bannerHeight": 360,
+      "h1": "Support Us",
+      "h1Size": "51.84px",
+      "headerH": "101px"
+    },
+    {
+      "viewport": "desktop",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\contact-desktop.png",
+      "url": "/contact",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 1857,
+      "overflowX": 0,
+      "bannerHeight": 360,
+      "h1": "Contact Us",
+      "h1Size": "51.84px",
+      "headerH": "101px"
+    },
+    {
+      "viewport": "desktop",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\numbers-desktop.png",
+      "url": "/ (numbers band)",
+      "height": 141,
+      "columns": [
+        466,
+        466,
+        466,
+        466
+      ],
+      "cardCount": 4,
+      "labels": [
+        "1914 The year the hospital was donated",
+        "14 Departments on a single campus",
+        "24 hrs Casualty, every day of the year",
+        "FREE Consultation to Discharge"
+      ],
+      "dividerColors": [
+        "rgba(255, 255, 255, 0.34)",
+        "rgba(255, 255, 255, 0.34)",
+        "rgba(255, 255, 255, 0.34)"
+      ],
+      "dividerWidths": [
+        "1px",
+        "1px",
+        "1px"
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\home-mobile.png",
+      "url": "/",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 3357,
+      "overflowX": 0,
+      "bannerHeight": null,
+      "h1": "Quality healthcare, provided free of charge.",
+      "h1Size": "30px",
+      "headerH": "69px"
+    },
+    {
+      "viewport": "mobile",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\about-mobile.png",
+      "url": "/about",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 3513,
+      "overflowX": 0,
+      "bannerHeight": 250,
+      "h1": "About Us",
+      "h1Size": "30px",
+      "headerH": "69px"
+    },
+    {
+      "viewport": "mobile",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\facilities-mobile.png",
+      "url": "/facilities",
+      "status": 200,
+      "readyState": "interactive",
+      "textLength": 4319,
+      "overflowX": 0,
+      "bannerHeight": 250,
+      "h1": "Our Facilities",
+      "h1Size": "30px",
+      "headerH": "69px"
+    },
+    {
+      "viewport": "mobile",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\doctors-mobile.png",
+      "url": "/doctors",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 3797,
+      "overflowX": 0,
+      "bannerHeight": 250,
+      "h1": "Our Medical Team",
+      "h1Size": "30px",
+      "headerH": "69px"
+    },
+    {
+      "viewport": "mobile",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\programmes-mobile.png",
+      "url": "/programmes",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 4484,
+      "overflowX": 0,
+      "bannerHeight": 250,
+      "h1": "Our Programmes",
+      "h1Size": "30px",
+      "headerH": "69px"
+    },
+    {
+      "viewport": "mobile",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\support-mobile.png",
+      "url": "/support",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 3028,
+      "overflowX": 0,
+      "bannerHeight": 250,
+      "h1": "Support Us",
+      "h1Size": "30px",
+      "headerH": "69px"
+    },
+    {
+      "viewport": "mobile",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\contact-mobile.png",
+      "url": "/contact",
+      "status": 200,
+      "readyState": "complete",
+      "textLength": 1740,
+      "overflowX": 0,
+      "bannerHeight": 250,
+      "h1": "Contact Us",
+      "h1Size": "30px",
+      "headerH": "69px"
+    },
+    {
+      "viewport": "mobile",
+      "path": "C:\\Users\\guess\\Downloads\\mgrh-website (1)\\mgrh-website\\.tmp-resp\\post-fixes\\numbers-mobile.png",
+      "url": "/ (numbers band)",
+      "height": 129,
+      "columns": [
+        414,
+        414,
+        414,
+        414
+      ],
+      "cardCount": 4,
+      "labels": [
+        "1914 The year the hospital was donated",
+        "14 Departments on a single campus",
+        "24 hrs Casualty, every day of the year",
+        "FREE Consultation to Discharge"
+      ],
+      "dividerColors": [
+        "rgba(255, 255, 255, 0.34)",
+        "rgba(255, 255, 255, 0.34)",
+        "rgba(255, 255, 255, 0.34)"
+      ],
+      "dividerWidths": [
+        "1px",
+        "1px",
+        "1px"
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "viewport": "desktop",
+      "href": "/#top",
+      "exists": true,
+      "top": 143,
+      "height": 556,
+      "scrollMarginTop": "101px",
+      "hash": "#top"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/about#who",
+      "exists": true,
+      "top": 356,
+      "height": 656,
+      "scrollMarginTop": "232px",
+      "hash": "#who"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/about#history",
+      "exists": true,
+      "top": 341,
+      "height": 2220,
+      "scrollMarginTop": "232px",
+      "hash": "#history"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/about#vision",
+      "exists": true,
+      "top": 333,
+      "height": 486,
+      "scrollMarginTop": "232px",
+      "hash": "#vision"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/about#why",
+      "exists": true,
+      "top": 333,
+      "height": 526,
+      "scrollMarginTop": "232px",
+      "hash": "#why"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/about#location",
+      "exists": true,
+      "top": 333,
+      "height": 461,
+      "scrollMarginTop": "232px",
+      "hash": "#location"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/facilities#emergency",
+      "exists": true,
+      "top": 312,
+      "height": 948,
+      "scrollMarginTop": "243px",
+      "hash": "#emergency"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/facilities#consult",
+      "exists": true,
+      "top": 350,
+      "height": 980,
+      "scrollMarginTop": "243px",
+      "hash": "#consult"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/facilities#diagnostics",
+      "exists": true,
+      "top": 2560,
+      "height": 948,
+      "scrollMarginTop": "243px",
+      "hash": "#diagnostics"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/facilities#surgery",
+      "exists": true,
+      "top": 344,
+      "height": 980,
+      "scrollMarginTop": "243px",
+      "hash": "#surgery"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/facilities#mother",
+      "exists": true,
+      "top": 373,
+      "height": 1302,
+      "scrollMarginTop": "243px",
+      "hash": "#mother"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/facilities#wards",
+      "exists": false
+    },
+    {
+      "viewport": "desktop",
+      "href": "/doctors#team",
+      "exists": true,
+      "top": 202,
+      "height": 1365,
+      "scrollMarginTop": "101px",
+      "hash": "#team"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/programmes#programmes",
+      "exists": true,
+      "top": 202,
+      "height": 1013,
+      "scrollMarginTop": "101px",
+      "hash": "#programmes"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/programmes#grp-mother-child-health",
+      "exists": true,
+      "top": 202,
+      "height": 524,
+      "scrollMarginTop": "101px",
+      "hash": "#grp-mother-child-health"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/programmes#grp-communicable-disease-control",
+      "exists": true,
+      "top": 202,
+      "height": 389,
+      "scrollMarginTop": "101px",
+      "hash": "#grp-communicable-disease-control"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/programmes#grp-non-communicable-disease-prevention",
+      "exists": true,
+      "top": 202,
+      "height": 456,
+      "scrollMarginTop": "101px",
+      "hash": "#grp-non-communicable-disease-prevention"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/programmes#grp-community-outreach",
+      "exists": true,
+      "top": 202,
+      "height": 490,
+      "scrollMarginTop": "101px",
+      "hash": "#grp-community-outreach"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/support#donate",
+      "exists": true,
+      "top": 202,
+      "height": 724,
+      "scrollMarginTop": "101px",
+      "hash": "#donate"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/support#volunteer",
+      "exists": true,
+      "top": 203,
+      "height": 615,
+      "scrollMarginTop": "101px",
+      "hash": "#volunteer"
+    },
+    {
+      "viewport": "desktop",
+      "href": "/contact#finding-us",
+      "exists": true,
+      "top": 224,
+      "height": 1041,
+      "scrollMarginTop": "101px",
+      "hash": "#finding-us"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/#top",
+      "exists": true,
+      "top": 111,
+      "height": 508,
+      "scrollMarginTop": "69px",
+      "hash": "#top"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/about#who",
+      "exists": true,
+      "top": 324,
+      "height": 717,
+      "scrollMarginTop": "223px",
+      "hash": "#who"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/about#history",
+      "exists": true,
+      "top": 293,
+      "height": 1979,
+      "scrollMarginTop": "223px",
+      "hash": "#history"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/about#vision",
+      "exists": true,
+      "top": 292,
+      "height": 658,
+      "scrollMarginTop": "223px",
+      "hash": "#vision"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/about#why",
+      "exists": true,
+      "top": 292,
+      "height": 1159,
+      "scrollMarginTop": "223px",
+      "hash": "#why"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/about#location",
+      "exists": true,
+      "top": 292,
+      "height": 962,
+      "scrollMarginTop": "223px",
+      "hash": "#location"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/facilities#emergency",
+      "exists": true,
+      "top": 280,
+      "height": 1305,
+      "scrollMarginTop": "211px",
+      "hash": "#emergency"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/facilities#consult",
+      "exists": true,
+      "top": 280,
+      "height": 1357,
+      "scrollMarginTop": "211px",
+      "hash": "#consult"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/facilities#diagnostics",
+      "exists": true,
+      "top": 300,
+      "height": 1278,
+      "scrollMarginTop": "211px",
+      "hash": "#diagnostics"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/facilities#surgery",
+      "exists": true,
+      "top": 280,
+      "height": 1305,
+      "scrollMarginTop": "211px",
+      "hash": "#surgery"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/facilities#mother",
+      "exists": true,
+      "top": 282,
+      "height": 1884,
+      "scrollMarginTop": "211px",
+      "hash": "#mother"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/facilities#wards",
+      "exists": false
+    },
+    {
+      "viewport": "mobile",
+      "href": "/doctors#team",
+      "exists": true,
+      "top": 138,
+      "height": 4023,
+      "scrollMarginTop": "69px",
+      "hash": "#team"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/programmes#programmes",
+      "exists": true,
+      "top": 138,
+      "height": 1729,
+      "scrollMarginTop": "69px",
+      "hash": "#programmes"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/programmes#grp-mother-child-health",
+      "exists": true,
+      "top": 138,
+      "height": 830,
+      "scrollMarginTop": "69px",
+      "hash": "#grp-mother-child-health"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/programmes#grp-communicable-disease-control",
+      "exists": true,
+      "top": 138,
+      "height": 799,
+      "scrollMarginTop": "69px",
+      "hash": "#grp-communicable-disease-control"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/programmes#grp-non-communicable-disease-prevention",
+      "exists": true,
+      "top": 138,
+      "height": 841,
+      "scrollMarginTop": "69px",
+      "hash": "#grp-non-communicable-disease-prevention"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/programmes#grp-community-outreach",
+      "exists": true,
+      "top": 138,
+      "height": 840,
+      "scrollMarginTop": "69px",
+      "hash": "#grp-community-outreach"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/support#donate",
+      "exists": true,
+      "top": 138,
+      "height": 1275,
+      "scrollMarginTop": "69px",
+      "hash": "#donate"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/support#volunteer",
+      "exists": true,
+      "top": 139,
+      "height": 1394,
+      "scrollMarginTop": "69px",
+      "hash": "#volunteer"
+    },
+    {
+      "viewport": "mobile",
+      "href": "/contact#finding-us",
+      "exists": true,
+      "top": 138,
+      "height": 745,
+      "scrollMarginTop": "69px",
+      "hash": "#finding-us"
+    }
+  ],
+  "links": [
+    {
+      "viewport": "desktop",
+      "readMore": [
+        {
+          "text": "Read More",
+          "href": "/about#who"
+        }
+      ],
+      "facilityCards": [
+        {
+          "text": "Emergency & Critical Care",
+          "href": "/facilities#emergency"
+        },
+        {
+          "text": "Surgery",
+          "href": "/facilities#surgery"
+        },
+        {
+          "text": "Maternity & Child Care",
+          "href": "/facilities#mother"
+        },
+        {
+          "text": "Diagnostics",
+          "href": "/facilities#diagnostics"
+        },
+        {
+          "text": "Wards & Support Facilities",
+          "href": "/facilities#wards"
+        },
+        {
+          "text": "Emergency & Critical Care",
+          "href": "/facilities#emergency"
+        },
+        {
+          "text": "Surgery",
+          "href": "/facilities#surgery"
+        },
+        {
+          "text": "Maternity & Child Care",
+          "href": "/facilities#mother"
+        },
+        {
+          "text": "Diagnostics",
+          "href": "/facilities#diagnostics"
+        },
+        {
+          "text": "Wards & Support Facilities",
+          "href": "/facilities#wards"
+        }
+      ],
+      "getDirections": [
+        {
+          "text": "Get Directions",
+          "href": "/contact#finding-us"
+        }
+      ]
+    },
+    {
+      "viewport": "mobile",
+      "readMore": [
+        {
+          "text": "Read More",
+          "href": "/about#who"
+        }
+      ],
+      "facilityCards": [
+        {
+          "text": "Emergency & Critical Care",
+          "href": "/facilities#emergency"
+        },
+        {
+          "text": "Surgery",
+          "href": "/facilities#surgery"
+        },
+        {
+          "text": "Maternity & Child Care",
+          "href": "/facilities#mother"
+        },
+        {
+          "text": "Diagnostics",
+          "href": "/facilities#diagnostics"
+        },
+        {
+          "text": "Wards & Support Facilities",
+          "href": "/facilities#wards"
+        },
+        {
+          "text": "Emergency & Critical Care",
+          "href": "/facilities#emergency"
+        },
+        {
+          "text": "Surgery",
+          "href": "/facilities#surgery"
+        },
+        {
+          "text": "Maternity & Child Care",
+          "href": "/facilities#mother"
+        },
+        {
+          "text": "Diagnostics",
+          "href": "/facilities#diagnostics"
+        },
+        {
+          "text": "Wards & Support Facilities",
+          "href": "/facilities#wards"
+        }
+      ],
+      "getDirections": [
+        {
+          "text": "Get Directions",
+          "href": "/contact#finding-us"
+        }
+      ]
+    }
+  ],
+  "consoleErrors": []
+}
