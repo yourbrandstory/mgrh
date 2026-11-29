@@ -30,7 +30,7 @@ export default function DoctorsView({
             width={2000}
             height={857}
             alt=""
-            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'right center', display: 'block' }}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'right 25%', display: 'block' }}
             priority
           />
         </div>
