@@ -42,22 +42,22 @@ function ProgramCard({
         boxShadow: '0 28px 56px -46px rgba(6,80,68,0.45)',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14, padding: '34px 44px 0' }}>
-        <span style={{ width: 34, height: 5, borderRadius: 3, background: group.accent, flex: 'none' }} />
-        <span
-          style={{
-            fontSize: 15,
-            fontWeight: 600,
-            letterSpacing: '0.12em',
-            textTransform: 'uppercase',
-            color: '#7A8C87',
-          }}
-        >
-          {rows.length} programmes
-        </span>
-      </div>
       <div data-equal-row className={styles.programGrid}>
         <div className={styles.programBody}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
+            <span style={{ width: 34, height: 5, borderRadius: 3, background: group.accent, flex: 'none' }} />
+            <span
+              style={{
+                fontSize: 15,
+                fontWeight: 600,
+                letterSpacing: '0.12em',
+                textTransform: 'uppercase',
+                color: '#7A8C87',
+              }}
+            >
+              {rows.length} programmes
+            </span>
+          </div>
           <h2
             style={{
               fontWeight: 600,

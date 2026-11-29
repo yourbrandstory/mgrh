@@ -14,23 +14,25 @@
 }
 
 .programGrid {
+  --program-card-pad: 56px;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
   gap: 40px;
   align-items: stretch;
+  padding: var(--program-card-pad);
 }
 
 .programBody {
   min-width: 0;
-  padding: 0 44px 42px;
+  padding: 0;
 }
 
 .programImageWrap {
   position: relative;
   align-self: stretch;
-  min-height: 420px;
+  min-height: 0;
   overflow: hidden;
-  border-radius: 0 20px 20px 0;
+  border-radius: 12px;
   background: #eef3f1;
 }
 
@@ -67,17 +69,22 @@
     grid-template-columns: 1fr !important;
     gap: 32px !important;
   }
+  .programGrid {
+    --program-card-pad: 26px;
+  }
   .communityImage {
     max-width: 520px;
     width: 100%;
   }
   .programBody {
-    padding: 0 26px 30px;
+    padding: 0;
   }
   .programImageWrap {
-    min-height: 300px;
-    order: -1;
-    border-radius: 20px 20px 0 0;
+    align-self: start;
+    min-height: 0;
+    aspect-ratio: 1600 / 2143;
+    order: 2;
+    border-radius: 12px;
   }
 }
 
@@ -98,9 +105,6 @@
   .heroInner {
     padding-top: 36px !important;
     padding-bottom: 48px !important;
-  }
-  .programImageWrap {
-    min-height: 220px;
   }
   .accText {
     padding: 0 16px 16px 18px !important;
