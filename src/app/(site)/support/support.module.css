@@ -3,6 +3,14 @@
   box-shadow: 0 20px 44px -34px rgba(6, 120, 100, 0.5);
 }
 
+.introImageWrap {
+  position: relative;
+  align-self: stretch;
+  min-height: 0;
+  overflow: hidden;
+  background: #eef3f1;
+}
+
 /* ---------- Responsive (desktop >=1280px untouched) ---------- */
 @media (max-width: 1023px) {
   .page h1 {
@@ -23,11 +31,12 @@
     grid-template-columns: 1fr !important;
     gap: 36px !important;
   }
+  .introImageWrap {
+    align-self: start;
+    aspect-ratio: 16 / 9;
+  }
   .donateGrid {
     grid-template-columns: 1fr !important;
-  }
-  .page .introStatement {
-    font-size: 24px !important;
   }
 }
 
@@ -48,9 +57,6 @@
   .heroInner {
     padding-top: 36px !important;
     padding-bottom: 48px !important;
-  }
-  .page .introStatement {
-    font-size: 20px !important;
   }
   .donateCard {
     padding: 24px 22px !important;

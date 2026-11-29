@@ -46,23 +46,37 @@ export default function SupportPage() {
           <span data-support-eyebrow style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
           <h2 data-support-heading style={{ fontWeight: 600, fontSize: 31, margin: 0, color: '#1F3A34' }}>Why We Need You</h2>
         </div>
-        <div className={styles.introGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))', gap: 56, alignItems: 'start' }}>
+        <div className={styles.introGrid} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 0.85fr)', gap: 56, alignItems: 'stretch' }}>
           <div>
-            <p className={styles.introStatement} style={{ fontWeight: 500, fontSize: 30, lineHeight: 1.2, letterSpacing: '-0.015em', color: '#12564C', margin: '0 0 30px' }}>Free for every patient <span style={{ fontWeight: 700 }}>since 1914</span></p>
+            <p
+              className="mgKeepParagraph"
+              style={{
+                fontWeight: 500,
+                fontSize: 42,
+                lineHeight: 1.08,
+                letterSpacing: '-0.028em',
+                color: '#0B4F45',
+                margin: '0 0 22px',
+                maxWidth: 720,
+                textWrap: 'balance',
+              }}
+            >
+              Free For Every Patient <span style={{ fontWeight: 700 }}>Since 1914</span>
+            </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 900 }}>
               <p className="mgBodyText" style={{ margin: 0 }}>Your support helps us continue providing free and quality healthcare to people in Mahabaleshwar and the surrounding rural areas. Your contribution can help us improve hospital facilities, purchase essential medical equipment and medicines, support healthcare camps, and reach more people in need.</p>
               <p className="mgBodyText" style={{ margin: 0 }}>Together, we can strengthen rural healthcare and make a lasting difference in our community.</p>
             </div>
           </div>
-          <div>
-            <div style={{ borderTop: '4px solid #E1332A', overflow: 'hidden', background: '#EEF3F1', aspectRatio: '16/9', maxWidth: 640 }}>
-              <Image src="/images/campus-aerial.webp"
-                width={1600}
-                height={900} alt="The hospital campus at Mahabaleshwar, seen from above" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                loading="lazy"
-              />
-            </div>
-            <div style={{ margin: '11px 2px 0', fontSize: 17, color: '#5A6A66', maxWidth: 640 }}>The campus at Mahabaleshwar, Medha Road</div>
+          <div className={styles.introImageWrap}>
+            <Image
+              src="/images/campus-aerial.webp"
+              width={1600}
+              height={900}
+              alt="The hospital campus at Mahabaleshwar, seen from above"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              loading="lazy"
+            />
           </div>
         </div>
       </SupportUsReveal>
