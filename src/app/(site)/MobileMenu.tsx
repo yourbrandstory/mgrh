@@ -129,22 +129,31 @@ export default function MobileMenu() {
     return () => window.removeEventListener('keydown', onKey);
   }, [mobileMenuOpen]);
 
-  // Close the menu when the user scrolls the main page (not the menu panel itself).
-  const handleScroll = useCallback((e: Event) => {
-    if (!mobileMenuOpen) return;
-    const panel = panelRef.current;
-    if (panel && panel.contains(e.target as Node)) return;
-    setMobileMenuOpen(false);
-  }, [mobileMenuOpen]);
-
+    // Close the menu only when the PAGE itself scrolls (not carousels/galleries
+  // that auto-scroll sideways), and only after a real scroll of 12px or more.
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll, true);
-    window.addEventListener('touchmove', handleScroll as EventListener, { passive: false });
-    return () => {
-      window.removeEventListener('scroll', handleScroll, true);
-      window.removeEventListener('touchmove', handleScroll as EventListener);
+    if (!mobileMenuOpen) return;
+    const startY = window.scrollY;
+
+    const onPageScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 12) setMobileMenuOpen(false);
     };
-  }, [handleScroll]);
+
+    const onTouchMove = (e: TouchEvent) => {
+      const panel = panelRef.current;
+      if (panel && panel.contains(e.target as Node)) return; // scrolling inside the menu
+      if (Math.abs(window.scrollY - startY) > 12) setMobileMenuOpen(false);
+    };
+
+    // No capture flag: this only fires for the page (window) scroll,
+    // not for horizontal scrolling inside carousels.
+    window.addEventListener('scroll', onPageScroll, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onPageScroll);
+      window.removeEventListener('touchmove', onTouchMove);
+    };
+  }, [mobileMenuOpen]);
 
   const closeMenu = useCallback(() => setMobileMenuOpen(false), []);
 
