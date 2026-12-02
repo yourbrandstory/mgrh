@@ -153,11 +153,13 @@ main h6 {
    entry. `visible` is never removed, so scrolling back up cannot hide it. */
 .will-animate {
   opacity: 0;
-  transition: opacity 0.72s ease;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
   transition-delay: var(--mg-reveal-delay, 0ms);
 }
 .will-animate.visible {
   opacity: 1;
+  transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .will-animate,
@@ -502,15 +504,20 @@ html body h1.siteBannerTitle span {
     letter-spacing: -0.025em !important;
   }
 }
-.siteBannerOverlay {
+
+ .siteBannerOverlay {
   background: linear-gradient(
-      96deg,
-      rgba(3, 96, 84, 0.94) 0%,
-      rgba(4, 110, 100, 0.88) 40%,
-      rgba(10, 140, 140, 0.5) 52%,
-      rgba(43, 178, 196, 0) 64%
-    ) !important;
+    90deg,
+    rgba(3, 96, 84, 0.70) 0%,
+    rgba(4, 110, 100, 0.55) 22%,
+    rgba(10, 140, 140, 0.20) 32%,
+    rgba(69, 184, 204, 0) 45%
+  ) !important;
+  pointer-events: none;
 }
+
+
+
 
 /* Jump-to menus are desktop-only; mobile uses the floating menu button. */
 @media (max-width: 767px) {

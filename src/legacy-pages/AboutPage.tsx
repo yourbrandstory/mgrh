@@ -217,7 +217,7 @@ export default function AboutPage() {
 <path d={'M6.6 2.2c.5-.1 1 .2 1.1.7l1.1 4.6c.1.4-.1.9-.5 1.1L6.4 9.8a13.5 13.5 0 0 0 7.8 7.8l1.2-1.9c.2-.4.7-.6 1.1-.5l4.6 1.1c.5.1.8.6.7 1.1-.5 2.6-2.8 4.4-5.4 4.3C9.1 21.3 2.7 14.9 2.3 7.6 2.2 5 4 2.7 6.6 2.2Z'} />
 </svg>
 <span>
-<span>+91 21682 60247</span>
+<span>+91 02168 260247</span>
 </span>
 </span>
 </div>
@@ -324,7 +324,7 @@ export default function AboutPage() {
 <h3 style={{ fontWeight: '600', fontSize: '27px', margin: '0px 0px 8px', color: 'rgb(31, 58, 52)' }}>Planning a visit?</h3>
 <p style={{ margin: '0px', fontSize: '20.5px', lineHeight: '1.6', color: 'rgb(90, 106, 102)' }}>Consultations, diagnostic tests, medication and hospital stay are provided free of charge under one roof for the local and rural population and for visitors to the region.</p>
 </div>
-<a href={'tel:+912168260247'} style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'rgb(6, 168, 140)', color: 'rgb(255, 255, 255)', fontWeight: '700', fontSize: '20px', padding: '14px 26px', borderRadius: '999px', whiteSpace: 'nowrap' }}>Call the hospital</a>
+<a href={'tel:+9102168260247'} style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'rgb(6, 168, 140)', color: 'rgb(255, 255, 255)', fontWeight: '700', fontSize: '20px', padding: '14px 26px', borderRadius: '999px', whiteSpace: 'nowrap' }}>Call the hospital</a>
 </div>
 </section>
 <div style={{ position: 'fixed', right: '30px', bottom: '30px', zIndex: '90', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '14px' }}>

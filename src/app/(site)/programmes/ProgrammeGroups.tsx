@@ -172,7 +172,7 @@ export default function ProgrammeGroups({ children }: { children: ReactNode }) {
 
       {children}
 
-      <section data-sec="s5" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '46px var(--page-pad) 70px' }}>
+      <section data-sec="s5" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '24px var(--page-pad) 70px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 46 }}>
           {programmeGroups.slice(2).map((g) => (
             <ProgramCard key={g.title} group={g} open={open} toggle={toggle} />

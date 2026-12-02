@@ -13,8 +13,14 @@ export const EMERGENCY = '#E1332A';
 export const FOOTER_GRADIENT =
   'linear-gradient(122deg, rgb(5, 145, 125) 0%, rgb(9, 144, 153) 55%, rgb(47, 169, 191) 100%)';
 export const FOOTER_COLOR = '#DCEDEA';
-export const EMERGENCY_HELPLINE = '+91 21682 60247';
-export const EMERGENCY_HELPLINE_HREF = 'tel:+912168260247';
+export const HOSPITAL_PHONE = '+91 02168 260247';
+export const HOSPITAL_TEL = 'tel:+9102168260247';
+
+export const CONTACT_PERSON_PHONE = '+91 82088 61336';
+export const CONTACT_PERSON_TEL = 'tel:+918208861336';
+
+export const EMERGENCY_HELPLINE = HOSPITAL_PHONE;
+export const EMERGENCY_HELPLINE_HREF = HOSPITAL_TEL;
 
 export const programmeSlug = (title: string) =>
   title
@@ -84,8 +90,6 @@ export const alertBandPhoneIcon = (
 );
 
 export const ADDRESS_LINE = 'Mahabaleshwar - Medha Road, District - Satara – 412 806, Maharashtra';
-export const PHONE_TEXT = '+91 98227 37195';
-export const PHONE_HREF = 'tel:+919822737195';
 export const EMAIL_TEXT = 'info@mgrh-mahabaleshwar.org';
 export const OPD_TIMINGS = 'OPD Timings: 9 a.m. to 1 p.m. and 4 p.m. to 6 p.m.';
 

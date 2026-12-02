@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
+import { HOSPITAL_PHONE, HOSPITAL_TEL } from '@/app/(site)/siteChromeShared';
 
 const locationIcon = (
   <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="#CFEDEF" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -44,11 +45,11 @@ export function TopBand() {
     <div style={bandStyle}>
       <div style={containerStyle}>
         <div style={leftGroupStyle}>
-          <span style={itemStyle}>{locationIcon}Mahabaleshwar - Medha Road, District - Satara – 412 806, Maharashtra</span>
+          <span style={itemStyle}>{locationIcon}Mahabaleshwar - Medha Road, District - Satara â€“ 412 806, Maharashtra</span>
           <span style={itemStyle}>{clockIcon}OPD time 09:00 am - 01:00 pm and 04:00 pm - 06:00 pm</span>
         </div>
         <div style={rightGroupStyle}>
-          <span style={telItemStyle}>{phoneIcon}<a href="tel:+912168260247" style={telLinkStyle}>+91 21682 60247</a></span>
+          <span style={telItemStyle}>{phoneIcon}<a href={HOSPITAL_TEL} style={telLinkStyle}>{HOSPITAL_PHONE}</a></span>
           <span style={itemStyle}>{mailIcon}<a href="mailto:info@mgrh-mahabaleshwar.org" style={mailLinkStyle}>info@mgrh-mahabaleshwar.org</a></span>
         </div>
       </div>

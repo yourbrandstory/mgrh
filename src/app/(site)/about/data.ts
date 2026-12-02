@@ -38,7 +38,7 @@ export const locationFacts: LocationFact[] = [
     label: 'Serving',
     value: 'Mahabaleshwar town, surrounding villages and visitors to the region',
   },
-  { label: 'contact', value: '+91 98227 37195', phone: true },
+  { label: 'contact', value: '+91 82088 61336', phone: true },
 ];
 
 export const historyItems: HistoryItem[] = [
@@ -70,7 +70,7 @@ export const historyItems: HistoryItem[] = [
   },
   {
     year: '2019 - present',
-    text: 'In February 2019, a tripartite agreement was signed by Health Ministry, Government of Maharashtra, the Red Cross Society and Bel-Air.',
+    text: 'A Public-Private Partnership (PPP) agreement was signed in February 2019 between the Health Department of the Government of Maharashtra and the Indian Red Cross Society’s Bel-Air Hospital, Panchgani.',
     img: '/images/about-building-new.webp',
     ratio: '515 / 216',
     caption: 'The hospital today, after renovation',

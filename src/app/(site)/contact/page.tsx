@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import DeferredMap from './DeferredMap';
 import { contactDetails, contactHours, type ContactDetailIcon } from './data';
+import { HOSPITAL_TEL } from '../siteChromeShared';
 import styles from './contact.module.css';
 
 function DetailIcon({ kind }: { kind: ContactDetailIcon }) {
@@ -51,16 +52,15 @@ export default function ContactPage() {
   return (
     <div className={styles.page}>
       {/* ===== HERO ===== */}
-      <section data-sec="s0" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(100deg, #10A08A 0%, #14A695 34%, #1BAAA8 66%, #2BB2C4 100%)' }} />
-        <div style={{ position: 'absolute', inset: 0, background: '#48A8A2' }} />
-        <div className={styles.heroArt} style={{ position: 'absolute', top: 0, right: 0, bottom: 0, width: '52%', overflow: 'hidden' }}>
+      <section data-sec="s0" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden', padding: '60px 0 100px' }}>
+        <div style={{ position: 'absolute', inset: 0, zIndex: 0, background: 'linear-gradient(100deg, #10A08A 0%, #14A695 34%, #1BAAA8 66%, #2BB2C4 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
           <Image src="/images/contact-banner.webp"
             width={2000}
-            height={857} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'right center', display: 'block' }}
+            height={857} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'right top', display: 'block' }}
             priority/>
         </div>
-        <div className="siteBannerOverlay" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(3,96,84,0.72) 0%, rgba(4,110,100,0.62) 36%, rgba(10,140,140,0.28) 68%, rgba(69,184,204,0) 100%)' }} />
+        <div className="siteBannerOverlay" style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(90deg, rgba(3,96,84,0.70) 0%, rgba(4,110,100,0.60) 38%, rgba(10,140,140,0.26) 68%, rgba(69,184,204,0) 100%)' }} />
         <div data-banner-inner className={styles.heroGrid} style={{ position: 'relative', zIndex: 2, maxWidth: 1800, margin: '0 auto', padding: '0 var(--page-pad)', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(320px, 400px)', gap: 60, alignItems: 'center' }}>
           <div>
             <div className="siteBannerKicker" style={{ display: 'flex', alignItems: 'center', gap: 9, letterSpacing: '0.12em', fontWeight: 500, textTransform: 'uppercase', color: 'rgba(255,255,255,0.74)', marginBottom: 12, flexWrap: 'wrap' }}>
@@ -79,8 +79,8 @@ export default function ContactPage() {
       </section>
 
       {/* ===== CONTACT DETAILS + PHOTO ===== */}
-      <section data-sec="s1" style={{ maxWidth: 1800, margin: '0 auto', padding: '56px var(--page-pad) 0' }}>
-        <div data-equal-row className={styles.detailsGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))', gap: 56, alignItems: 'start' }}>
+      <section data-sec="s1" style={{ margin: '0 auto', padding: '56px var(--page-pad) 0' }}>
+        <div data-equal-row className={styles.detailsGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 30, alignItems: 'stretch' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, borderBottom: '1px solid #E6ECEA', paddingBottom: 14, marginBottom: 30 }}>
               <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
@@ -96,7 +96,7 @@ export default function ContactPage() {
                     <div style={{ fontSize: '14.5px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#0B7F73', marginBottom: 7 }}>{d.label}</div>
                     {d.label === 'Telephone' ? (
                       <a
-                        href="tel:+919822737195"
+                        href={HOSPITAL_TEL}
                         className={`mgButton ${styles.callButton}`}
                         style={{ background: '#0A8E7B', color: '#ffffff' }}
                       >
@@ -147,7 +147,7 @@ export default function ContactPage() {
       </section>
 
       {/* ===== MAP ===== */}
-      <section data-sec="s2" id="finding-us" style={{ maxWidth: 1800, margin: '0 auto', padding: '60px var(--page-pad) 90px' }}>
+      <section data-sec="s2" id="finding-us" style={{ maxWidth: 1800, margin: '0 auto', padding: '60px var(--page-pad) 64px' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, borderBottom: '1px solid #E6ECEA', paddingBottom: 14, marginBottom: 26 }}>
           <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C', flex: 'none' }} />
           <h2 style={{ fontWeight: 600, fontSize: 31, margin: 0, color: '#1F3A34' }}>Finding us</h2>

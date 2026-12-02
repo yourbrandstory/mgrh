@@ -31,10 +31,10 @@ export type EmergencyFaq = {
 export const contacts: EmergencyContact[] = [
   {
     label: 'Casualty · 24 hours',
-    value: '+91 21682 60247',
+    value: '+91 02168 260247',
     phone: true,
     note: 'The hospital line reaches the duty desk at any hour of the day or night.',
-    href: 'tel:+912168260247',
+    href: 'tel:+9102168260247',
     bg: '#FDF1F0',
     border: '#F6D8D5',
     accent: '#E1332A',

@@ -49,6 +49,30 @@
   width: 100%;
 }
 
+.campBandInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 34px;
+  flex-wrap: wrap;
+}
+@media (max-width: 767px) {
+  .campBandInner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+}
+.campBandSection {
+  padding: 24px var(--page-pad) 26px;
+}
+@media (max-width: 767px) {
+  .campBandSection {
+    padding-top: 28px !important;
+    padding-bottom: 30px !important;
+  }
+}
+
 .campBtn:hover {
   background: #ffffff !important;
   color: #0b8574 !important;

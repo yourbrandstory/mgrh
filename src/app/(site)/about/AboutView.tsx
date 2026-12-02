@@ -97,8 +97,6 @@ export default function AboutView() {
             position: 'absolute',
             inset: 0,
             zIndex: 2,
-            background:
-              'linear-gradient(90deg, rgba(3,96,84,0.72) 0%, rgba(4,110,100,0.62) 36%, rgba(10,140,140,0.28) 68%, rgba(69,184,204,0) 100%)',
           }}
         />
         <div data-banner-inner className={styles.heroInner} style={{ position: 'relative', zIndex: 4, maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>

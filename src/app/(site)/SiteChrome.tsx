@@ -25,8 +25,8 @@ import {
   OPD_TIMINGS,
   phoneFilledIcon,
   phoneIcon,
-  PHONE_HREF,
-  PHONE_TEXT,
+  HOSPITAL_PHONE,
+  HOSPITAL_TEL,
   sirenIcon,
 } from './siteChromeShared';
 
@@ -100,7 +100,7 @@ function TopBand({ pathname }: { pathname: string }) {
           </span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, color: '#FFFFFF', fontWeight: 600 }}>
             {phoneFilledIcon}
-            <a href={PHONE_HREF} className={styles.bandPhone} style={{ color: '#FFFFFF', textDecoration: 'none' }}>{PHONE_TEXT}</a>
+            <a href={HOSPITAL_TEL} className={styles.bandPhone} style={{ color: '#FFFFFF', textDecoration: 'none' }}>{HOSPITAL_PHONE}</a>
           </span>
           <a className={styles.bandSecondary} href="https://www.mgrh-mahabaleshwar.org" style={{ color: '#F0FAFB', textDecoration: 'none' }}>www.mgrh-mahabaleshwar.org</a>
         </div>
@@ -130,7 +130,7 @@ function TopBand({ pathname }: { pathname: string }) {
       <div className={styles.bandRight} style={{ display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, color: '#FFFFFF', fontWeight: 600 }}>
           {isFacilities ? phoneFilledIcon : phoneIcon}
-          <a href={PHONE_HREF} className={styles.bandPhone} style={{ color: '#FFFFFF', textDecoration: 'none' }}>{PHONE_TEXT}</a>
+          <a href={HOSPITAL_TEL} className={styles.bandPhone} style={{ color: '#FFFFFF', textDecoration: 'none' }}>{HOSPITAL_PHONE}</a>
         </span>
         <span className={styles.bandSecondary} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
           {mailIcon}
@@ -177,15 +177,17 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
     flex: '0 0 auto',
     display: 'inline-flex',
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'center',
+    gap: 9,
     fontWeight: 700,
-    fontSize: 18,
+    fontSize: 16,
+    minHeight: 44,
     marginLeft: variantA ? 14 : 12,
     background: EMERGENCY,
     color: '#FFFFFF',
-    padding: '9px 16px',
+    padding: '11px 22px',
     border: 'none',
-    borderRadius: 6,
+    borderRadius: 999,
     whiteSpace: 'nowrap',
     textDecoration: 'none',
     cursor: 'pointer',
@@ -199,7 +201,12 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
         <Link href="/" className={styles.logoLink} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto', padding: 0, lineHeight: 0 }} aria-label={`${hospitalName} — home`}>
           <Image src="/images/mgrh-logo.webp"
             width={250}
-            height={220} alt={hospitalName} className={styles.logo} style={{ height: 84, width: 'auto', display: 'block' }}
+            height={220} alt={hospitalName} className={styles.logo} style={{
+  height: 84,
+  width: 'auto',
+  display: 'block',
+  transform: 'translateY(-4.2px)',
+}}
             loading="eager"/>
         </Link>
         <nav style={{ flex: '1 1 0%', minWidth: 0, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 0 }}>

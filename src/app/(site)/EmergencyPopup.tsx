@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { emergencyPoints } from './contact/data';
 import { OPEN_EMERGENCY_EVENT } from './emergencyEvent';
+import { HOSPITAL_PHONE, HOSPITAL_TEL } from './siteChromeShared';
 import styles from './EmergencyPopup.module.css';
 
 export default function EmergencyPopup() {
@@ -74,7 +75,7 @@ export default function EmergencyPopup() {
             ))}
           </div>
           <div className={styles.footerRow}>
-            <a href="tel:+919822737195" className={`mgButton ${styles.helpButton}`}>+91 98227 37195</a>
+            <a href={HOSPITAL_TEL} className={`mgButton ${styles.helpButton}`}>{HOSPITAL_PHONE}</a>
             <span className={styles.address}>Mahabaleshwar - Medha Road, Satara – 412 806</span>
           </div>
         </div>

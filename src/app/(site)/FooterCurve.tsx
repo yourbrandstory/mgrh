@@ -16,9 +16,9 @@ export default function FooterCurve() {
         top: -1,
         left: 0,
         width: '100%',
-        height: 110,
+        height: 70,
         background: footerCurveColor,
-        clipPath: 'ellipse(130% 100% at 50% 0%)',
+       clipPath: 'ellipse(100% 100% at 50% 0%)',
         zIndex: 1,
       }}
       aria-hidden="true"

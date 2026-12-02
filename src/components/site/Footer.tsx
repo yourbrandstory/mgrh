@@ -23,16 +23,23 @@ export default function Footer({ curveFrom = '#EAF5F2' }: { curveFrom?: string }
   const { settings: s } = useSiteContent();
 
   const footerStyle: CSSProperties = { position: 'relative', background: 'linear-gradient(122deg, #05917D 0%, #099099 55%, #2FA9BF 100%)', color: '#DCEDEA' };
-  const curveStyle: CSSProperties = { position: 'absolute', top: -1, left: 0, width: '100%', height: 110, background: '#FFFFFF', clipPath: 'ellipse(130% 100% at 50% 0%)', zIndex: 1 };
-  const innerStyle: CSSProperties = { position: 'relative', zIndex: 2, maxWidth: 1800, margin: '0 auto', padding: '118px 26px 0' };
-  const bandStyle: CSSProperties = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap', background: 'rgba(255,255,255,0.12)', border: `1px solid rgba(255,255,255,0.26)`, borderRadius: 16, padding: '22px 28px', marginBottom: 52 };
+ const curveStyle: CSSProperties = { position: 'absolute', top: -1, left: 0, width: '100%', height: 90, background: '#FFFFFF', clipPath: 'ellipse(130% 100% at 50% 0%)', zIndex: 1 };
+
+const innerStyle: CSSProperties = {
+  position: 'relative',
+  zIndex: 2,
+  maxWidth: 1800,
+  margin: '0 auto',
+  padding: '200px 26px 0'
+};
+  const bandStyle: CSSProperties = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24, flexWrap: 'wrap', background: 'rgba(255,255,255,0.12)', border: `1px solid rgba(255,255,255,0.26)`, borderRadius: 16, padding: '22px 28px', marginBottom: 90  };
   const bandLeftStyle: CSSProperties = { display: 'flex', alignItems: 'center', gap: 14 };
   const dotStyle: CSSProperties = { width: 12, height: 12, borderRadius: '50%', background: '#FFFFFF', boxShadow: 'rgba(225, 51, 42, 0.5) 0px 0px 0px 5px', flex: '0 0 auto' };
   const bandTextStyle: CSSProperties = { fontWeight: 700, fontSize: 23, color: '#FFFFFF' };
   const bandSubStyle: CSSProperties = { fontSize: 18, color: '#DCEDEA', marginTop: 3 };
   const bandRightStyle: CSSProperties = { display: 'flex', flexWrap: 'wrap', gap: 12 };
-  const telLinkStyle: CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 10, background: '#E1332A', color: '#FFFFFF', fontWeight: 700, fontSize: 19, padding: '13px 24px', borderRadius: '999px', textDecoration: 'none' };
-  const infoLinkStyle: CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 10, background: '#FFFFFF', color: '#0E7D6B', fontWeight: 700, fontSize: 19, padding: '13px 24px', borderRadius: '999px', textDecoration: 'none' };
+  const telLinkStyle: CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 9, minHeight: 44, background: '#E1332A', color: '#FFFFFF', fontWeight: 700, fontSize: 16, padding: '11px 22px', borderRadius: '999px', textDecoration: 'none' };
+  const infoLinkStyle: CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 9, minHeight: 44, background: '#FFFFFF', color: '#0E7D6B', fontWeight: 700, fontSize: 16, padding: '11px 22px', borderRadius: '999px', textDecoration: 'none' };
   const gridStyle: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 44, paddingBottom: 44 };
   const colHeadStyle: CSSProperties = { fontWeight: 600, fontSize: 16, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#C7EDE6', marginBottom: 16 };
   const orgTitleStyle: CSSProperties = { fontWeight: 700, fontSize: 26, lineHeight: 1.25, color: '#FFFFFF', marginBottom: 12 };
@@ -91,7 +98,7 @@ export default function Footer({ curveFrom = '#EAF5F2' }: { curveFrom?: string }
         </div>
 
         <div style={copyrightStyle}>
-          <span>© {new Date().getFullYear()} {s.hospital_name}, {s.town}</span>
+          <span>ï¿½ {new Date().getFullYear()} {s.hospital_name}, {s.town}</span>
           <a href={`mailto:${s.email}`} style={mailLinkStyle}>{s.email}</a>
         </div>
       </div>

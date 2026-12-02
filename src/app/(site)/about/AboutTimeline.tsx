@@ -193,7 +193,7 @@ export default function AboutTimeline() {
                     <span
                       style={{
                         display: 'inline-block',
-                        background: historyPills[i % historyPills.length],
+                        background: '#0A8E7B',
                         color: '#ffffff',
                         fontWeight: 700,
                         fontSize: 16,
@@ -238,7 +238,7 @@ export default function AboutTimeline() {
               <span
                 style={{
                   display: 'inline-block',
-                  background: historyPills[i % historyPills.length],
+                  background: '#0A8E7B',
                   color: '#ffffff',
                   fontWeight: 700,
                   fontSize: 15,

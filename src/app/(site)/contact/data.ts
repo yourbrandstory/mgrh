@@ -1,3 +1,5 @@
+import { CONTACT_PERSON_PHONE, HOSPITAL_PHONE } from '../siteChromeShared';
+
 export type ContactDetailIcon = 'location' | 'phone' | 'mail' | 'website';
 
 export type ContactDetail = {
@@ -19,7 +21,7 @@ export const contactDetails: ContactDetail[] = [
   },
   {
     label: 'Telephone',
-    value: '+91 98227 37195',
+    value: HOSPITAL_PHONE,
     extra: '',
     hasExtra: false,
     icon: 'phone',
@@ -44,7 +46,7 @@ export const contactDetails: ContactDetail[] = [
     extra: 'Assistant Superintendent (Administrator)',
     hasExtra: true,
     icon: 'phone',
-    mobile: '+91 98227 37195',
+    mobile: CONTACT_PERSON_PHONE,
   },
 ];
 

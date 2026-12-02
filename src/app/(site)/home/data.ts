@@ -1,3 +1,5 @@
+import { HOSPITAL_PHONE } from '../siteChromeShared';
+
 export interface Milestone {
   year: string;
   text: string;
@@ -123,7 +125,7 @@ export const support: SupportItem[] = [
 
 export const reachRows: ReachRow[] = [
   { label: 'Address', value: 'Mahabaleshwar - Medha Road, District - Satara – 412 806, Maharashtra' },
-  { label: 'Telephone', value: '+91 98227 37195' },
+  { label: 'Telephone', value: HOSPITAL_PHONE },
   { label: 'Email', value: 'info@mgrh-mahabaleshwar.org' },
   { label: 'OPD hours', value: '09:00 am – 01:00 pm and 04:00 pm – 06:00 pm' },
 ];

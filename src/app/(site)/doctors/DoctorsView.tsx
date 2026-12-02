@@ -41,7 +41,7 @@ export default function DoctorsView({
             inset: 0,
             zIndex: 2,
             background:
-              'linear-gradient(90deg, rgba(3,96,84,0.93) 0%, rgba(4,110,100,0.82) 38%, rgba(10,140,140,0.38) 68%, rgba(69,184,204,0.08) 100%)',
+              'linear-gradient(90deg, rgba(3,96,84,0.70) 0%, rgba(4,110,100,0.60) 38%, rgba(10,140,140,0.26) 68%, rgba(69,184,204,0) 100%)',
           }}
         />
         <div

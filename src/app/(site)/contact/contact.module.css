@@ -35,6 +35,13 @@
   border: 0;
 }
 
+/* Last section to footer gap on mobile. */
+@media (max-width: 767px) {
+  .page section[data-sec="s2"] {
+    padding-bottom: 40px !important;
+  }
+}
+
 .modalClose:hover {
   background: rgba(255, 255, 255, 0.16) !important;
 }
@@ -65,8 +72,8 @@
     display: none !important;
   }
   .detailsGrid {
-    grid-template-columns: 1fr !important;
-    gap: 40px !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 30px !important;
   }
   .detailValue {
     font-size: 18px !important;
@@ -96,6 +103,10 @@
   }
   .detailValue {
     font-size: 16.5px !important;
+  }
+  .detailsGrid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
   }
   .mapWrap {
     height: 300px !important;

@@ -1,18 +1,108 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { useCallback, useEffect, useRef } from 'react';
 import SupportUsReveal from '@/components/SupportUsReveal';
 import { centres, glance, support } from './data';
+import { HOSPITAL_PHONE, HOSPITAL_TEL } from '../siteChromeShared';
 import styles from './home.module.css';
 
 const MAX_W = 1800;
 const SUPPORT_CARD_BACKGROUNDS = ['#E8F6F3', '#FFF1EF', '#EAF7FB'];
 
-export default function HomeView() {
-  const renderFacilitySet = (clone: boolean) => (
-    <div className={styles.facilityMarqueeSet} aria-hidden={clone ? true : undefined}>
+const FacilityCarousel = () => {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const setRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef<number>(0);
+  const dragRef = useRef({ x: 0, scrollLeft: 0, active: false });
+  const pausedUntilRef = useRef(0);
+  const maxScrollRef = useRef(0);
+
+  useEffect(() => {
+    const firstSet = setRef.current;
+    maxScrollRef.current = Math.max(0, firstSet?.scrollWidth ?? 0);
+  }, []);
+
+  const startAutoplay = useCallback(() => {
+    cancelAnimationFrame(rafRef.current);
+    const scroll = () => {
+      const el = viewportRef.current;
+      if (!dragRef.current.active && Date.now() > pausedUntilRef.current && el) {
+        const next = el.scrollLeft + 0.55;
+        if (next >= maxScrollRef.current) {
+          el.scrollLeft = 0;
+        } else {
+          el.scrollLeft = next;
+        }
+      }
+      rafRef.current = requestAnimationFrame(scroll);
+    };
+    rafRef.current = requestAnimationFrame(scroll);
+  }, []);
+
+  useEffect(() => {
+    startAutoplay();
+    return () => cancelAnimationFrame(rafRef.current);
+  }, [startAutoplay]);
+
+  useEffect(() => {
+    const el = viewportRef.current;
+    const trackEl = trackRef.current;
+    if (!el || !trackEl) return;
+
+    trackEl.style.animation = 'none';
+
+    const onDown = (e: MouseEvent | TouchEvent) => {
+      dragRef.current.active = true;
+      pausedUntilRef.current = Date.now() + 2500;
+      const clientX = ('touches' in e ? e.touches[0] : e).clientX;
+      dragRef.current.x = clientX;
+      dragRef.current.scrollLeft = el.scrollLeft;
+      cancelAnimationFrame(rafRef.current);
+    };
+    const onMove = (e: MouseEvent | TouchEvent) => {
+      if (!dragRef.current.active) return;
+      const clientX = ('touches' in e ? e.touches[0] : e).clientX;
+      el.scrollLeft = dragRef.current.scrollLeft - (clientX - dragRef.current.x);
+    };
+    const onUp = () => {
+      dragRef.current.active = false;
+    };
+
+    el.addEventListener('mousedown', onDown as EventListener);
+    el.addEventListener('touchstart', onDown as EventListener, { passive: false });
+    el.addEventListener('mousemove', onMove as EventListener);
+    el.addEventListener('touchmove', onMove as EventListener, { passive: false });
+    el.addEventListener('mouseup', onUp);
+    el.addEventListener('touchend', onUp);
+    el.addEventListener('mouseleave', onUp);
+    const onScroll = () => {
+      if (el.scrollLeft >= maxScrollRef.current) el.scrollLeft = 0;
+    };
+    el.addEventListener('scroll', onScroll);
+    return () => {
+      el.removeEventListener('mousedown', onDown as EventListener);
+      el.removeEventListener('touchstart', onDown as EventListener);
+      el.removeEventListener('mousemove', onMove as EventListener);
+      el.removeEventListener('touchmove', onMove as EventListener);
+      el.removeEventListener('mouseup', onUp);
+      el.removeEventListener('touchend', onUp);
+      el.removeEventListener('mouseleave', onUp);
+      el.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  const renderSet = (clone: boolean) => (
+    <div
+      className={styles.facilityMarqueeSet}
+      ref={clone ? undefined : setRef}
+      aria-hidden={clone ? true : undefined}
+    >
       {centres.map((c) => (
         <Link
-          key={c.name}
+          key={c.name + (clone ? '-clone' : '')}
           href={`/facilities#${c.anchor}`}
           className={styles.facilityCard}
           style={{
@@ -20,32 +110,78 @@ export default function HomeView() {
             width: 400,
             maxWidth: '82vw',
             display: 'block',
+            padding: 0,
+boxSizing: 'border-box',
             background: '#ffffff',
-            border: '1px solid rgba(255,255,255,0.32)',
+            border: 'none',
             borderRadius: 16,
             overflow: 'hidden',
             color: '#16413A',
             transition: 'transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease',
           }}
         >
-          <div
-            role="img"
-            aria-label={c.name}
-            style={{
-              aspectRatio: '16 / 10',
-              backgroundColor: '#EEF3F1',
-              backgroundImage: `url("${c.img}")`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-            }}
-          />
-          <div style={{ padding: '22px 24px 24px' }}>
+<div
+  style={{
+    position: 'relative',
+    width: '100%',
+    height: 280,
+    minHeight: 280,
+    overflow: 'hidden',
+    flexShrink: 0,
+    margin: 0,
+    padding: 0,
+    lineHeight: 0,
+    background: 'transparent',
+  }}
+>
+  <Image
+    src={c.img}
+    alt={c.name}
+    fill
+    sizes="(max-width: 767px) 82vw, 400px"
+    draggable={false}
+    style={{
+      position: 'absolute',
+      inset: 0,
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover',
+      objectPosition: 'center',
+      display: 'block',
+    }}
+  />
+</div>
+          <div style={{ background: '#ffffff', padding: '18px 24px 20px' }}>
             <span style={{ fontWeight: 600, fontSize: 21, lineHeight: 1.26, color: '#0B4F45' }}>{c.name}</span>
           </div>
         </Link>
       ))}
     </div>
   );
+
+  return (
+    <div
+      className={styles.facilityMarqueeViewport}
+      ref={viewportRef}
+      style={{ width: '100%', overflow: 'hidden', position: 'relative' }}
+    >
+      <div
+        className={styles.facilityMarqueeTrack}
+        ref={trackRef}
+        style={{
+          display: 'flex',
+          alignItems: 'stretch',
+          width: 'max-content',
+        }}
+      >
+        {renderSet(false)}
+        {renderSet(true)}
+      </div>
+    </div>
+  );
+};
+
+export default function HomeView() {
 
   return (
     <div className={styles.page}>
@@ -63,6 +199,7 @@ export default function HomeView() {
             priority/>
         </div>
         <div
+          className={styles.heroGradient}
           style={{
             position: 'absolute',
             inset: 0,
@@ -216,7 +353,7 @@ export default function HomeView() {
                   width={693}
                   height={484}
                   alt="The hospital building on Medha Road"
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
                 
             loading="lazy"/>
               </div>
@@ -361,11 +498,11 @@ export default function HomeView() {
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
               <a
-                href="tel:+919822737195"
+                href={HOSPITAL_TEL}
                 className={`mgButton ${styles.emergencyCall}`}
                 style={{ background: '#E1332A', color: '#fff' }}
               >
-                +91 98227 37195
+                {HOSPITAL_PHONE}
               </a>
             </div>
           </div>
@@ -388,7 +525,7 @@ export default function HomeView() {
             <div style={{ display: 'flex', flexDirection: 'column', marginBottom: 28 }}>
               {[
                 { label: 'Address', value: 'Mahabaleshwar - Medha Road, District - Satara – 412 806, Maharashtra' },
-                { label: 'Telephone', value: '+91 98227 37195' },
+                { label: 'Telephone', value: HOSPITAL_PHONE },
                 { label: 'Email', value: 'info@mgrh-mahabaleshwar.org' },
                 { label: 'OPD Timings', value: '9 a.m. to 1 p.m. and 4 p.m. to 6 p.m.' },
               ].map((r) => (
@@ -411,11 +548,11 @@ export default function HomeView() {
                 </div>
               ))}
             </div>
-            <a href="tel:+919822737195" className={`mgButton ${styles.reachPhone}`}>
+            <a href={HOSPITAL_TEL} className={`mgButton ${styles.reachPhone}`}>
               <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#0A8E7B" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1Z" />
               </svg>
-              +91 98227 37195
+              {HOSPITAL_PHONE}
             </a>
           </div>
         </div>
@@ -446,26 +583,24 @@ export default function HomeView() {
           </p>
 
           <div className={styles.facilityMarqueeLayout}>
-            <div className={styles.facilityMarqueeViewport}>
-              <div className={styles.facilityMarqueeTrack}>
-                {renderFacilitySet(false)}
-                {renderFacilitySet(true)}
-              </div>
-            </div>
+            <FacilityCarousel />
             <Link
               href="/facilities"
               className={styles.facilityMore}
               style={{
                 width: 300,
+                maxWidth: '100%',
+                height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
-                gap: 14,
+                gap: 18,
                 background: '#ffffff',
                 border: '1px solid rgba(255,255,255,0.38)',
                 borderRadius: 16,
-                padding: '30px 32px',
+                padding: '40px 32px',
                 color: '#0B4F45',
+                boxSizing: 'border-box',
               }}
             >
               <span style={{ fontWeight: 600, fontSize: 23, lineHeight: 1.24 }}>More Departments</span>
@@ -486,6 +621,9 @@ export default function HomeView() {
       {/* ===== SUPPORT US ===== */}
       <SupportUsReveal dataSec="support" className={styles.supportSection}>
         <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
+          <div className={styles.supportEyebrow}>
+  Your support can help us care for more lives
+</div>
           <div className={styles.supportHeading}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
               <span style={{ width: 30, height: 4, borderRadius: 2, background: '#0A8E7B', flex: 'none' }} />

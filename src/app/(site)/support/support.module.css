@@ -36,7 +36,7 @@
     aspect-ratio: 16 / 9;
   }
   .donateGrid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: repeat(2, 1fr) !important;
   }
 }
 
@@ -60,5 +60,8 @@
   }
   .donateCard {
     padding: 24px 22px !important;
+  }
+  .donateGrid {
+    grid-template-columns: 1fr !important;
   }
 }

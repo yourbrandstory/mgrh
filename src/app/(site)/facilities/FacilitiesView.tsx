@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
 import { fallbackGroups, type FacilityGroup, type FacilityShot } from './data';
+import { HOSPITAL_PHONE, HOSPITAL_TEL } from '../siteChromeShared';
 import styles from './facilities.module.css';
 import FacilitiesBackToTop from './FacilitiesBackToTop';
 import FacilitiesJumpBar, { type FacilitiesJump } from './FacilitiesJumpBar';
@@ -81,11 +82,12 @@ function ShotImage({ shot, clone, marquee }: { shot: FacilityShot; clone: boolea
 }
 
 function ShotCarousel({ shots, slot }: { shots: FacilityShot[]; slot: string }) {
-  const visibleShots = slot === 'p-additional' ? shots.filter((shot) => shot.src) : shots;
+  const visibleShots = shots.filter((shot) => shot.src);
   if (!visibleShots.length) return null;
 
   const hasMany = visibleShots.length > 3;
   const stripShots = visibleShots.slice(0, 4);
+  const columnCount = visibleShots.length >= 3 ? 3 : visibleShots.length;
   const frame = (shot: FacilityShot, clone: boolean) => (
     <div
       key={`${shot.id}-${clone ? 'clone' : 'main'}`}
@@ -106,7 +108,7 @@ function ShotCarousel({ shots, slot }: { shots: FacilityShot[]; slot: string }) 
 
   return (
     <div className={`${styles.shotSetWrap} ${hasMany ? styles.hasMany : ''}`}>
-      <div className={styles.shotGrid}>{visibleShots.slice(0, 3).map((shot) => frame(shot, false))}</div>
+      <div className={styles.shotGrid} style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}>{visibleShots.slice(0, 3).map((shot) => frame(shot, false))}</div>
       <div className={styles.shotMarquee}>
         <div className={styles.shotTrack}>
           <div className={styles.shotSet}>{stripShots.map((shot) => frame(shot, false))}</div>
@@ -120,7 +122,7 @@ function ShotCarousel({ shots, slot }: { shots: FacilityShot[]; slot: string }) 
 function GroupSection({ group }: { group: FacilityGroup }) {
   return (
     <section id={group.id} data-sec={group.id} className={styles.anchorSection} style={{ background: group.bg }}>
-      <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '46px var(--page-pad) 50px' }}>
+      <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '40px var(--page-pad) 44px' }}>
         <div
           className={styles.groupBand}
           style={{
@@ -139,7 +141,7 @@ function GroupSection({ group }: { group: FacilityGroup }) {
           <h2 style={{ fontWeight: 600, fontSize: 27, margin: 0, color: '#12564C' }}>{group.title}</h2>
           <p className="mgBodyText" style={{ margin: 0, maxWidth: 560 }}>{group.blurb}</p>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 50 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 34 }}>
           {group.items.map((f) => {
             if (f.slot === 'p-additional') {
               const shot = f.shots.find((item) => item.src);
@@ -284,17 +286,15 @@ export default function FacilitiesView({
             priority
           />
         </div>
-        <div
-          className="siteBannerOverlay"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            zIndex: 2,
-            pointerEvents: 'none',
-            background:
-              'linear-gradient(90deg, rgba(3,96,84,0.92) 0%, rgba(4,104,94,0.82) 36%, rgba(10,140,140,0.45) 62%, rgba(43,178,196,0.12) 100%)',
-          }}
-        />
+       <div
+  className="siteBannerOverlay"
+  style={{
+    position: 'absolute',
+    inset: 0,
+    zIndex: 2,
+    pointerEvents: 'none',
+  }}
+/>
         <div data-banner-inner className={styles.heroInner} style={{ position: 'relative', zIndex: 3, maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
           <div className="siteBannerKicker" style={{ display: 'flex', alignItems: 'center', gap: 9, letterSpacing: '0.12em', fontWeight: 500, textTransform: 'uppercase', color: 'rgba(255,255,255,0.74)', marginBottom: 12, flexWrap: 'wrap' }}>
             <span style={{ cursor: 'pointer' }}>Home</span>
@@ -349,11 +349,11 @@ export default function FacilitiesView({
             </p>
           </div>
           <a
-            href="tel:+919822737195"
+            href={HOSPITAL_TEL}
             className={`mgButton ${styles.callBtn}`}
             style={{ background: '#ffffff', color: '#0B6558' }}
           >
-            +91 98227 37195
+            {HOSPITAL_PHONE}
           </a>
         </div>
       </section>

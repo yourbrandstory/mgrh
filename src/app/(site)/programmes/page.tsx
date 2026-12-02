@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { introFacts } from './data';
 import ProgrammeGroups from './ProgrammeGroups';
+import { HOSPITAL_PHONE, HOSPITAL_TEL } from '../siteChromeShared';
 import styles from './programmes.module.css';
 
 const MAX_W = 1800;
@@ -36,11 +37,10 @@ export default function ProgrammesPage() {
             position: 'absolute',
             inset: 0,
             zIndex: 2,
-            background:
-              'linear-gradient(90deg, rgba(3,96,84,0.86) 0%, rgba(4,110,100,0.7) 36%, rgba(10,140,140,0.2) 56%, rgba(69,184,204,0) 70%)',
+           
           }}
         />
-        <div
+        {/* <div
           style={{
             position: 'absolute',
             zIndex: 2,
@@ -52,7 +52,7 @@ export default function ProgrammesPage() {
             background: 'radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 68%)',
             animation: 'mgBloom 18s ease-in-out infinite',
           }}
-        />
+        /> */}
 
         <div data-banner-inner className={styles.heroInner} style={{ position: 'relative', zIndex: 4, maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad)' }}>
           <div className="siteBannerKicker" style={{ display: 'flex', alignItems: 'center', gap: 9, letterSpacing: '0.12em', fontWeight: 500, textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)', marginBottom: 12, flexWrap: 'wrap' }}>
@@ -141,20 +141,8 @@ export default function ProgrammesPage() {
 
       <ProgrammeGroups>
         {/* ===== CAMP BAND ===== */}
-        <section data-sec="s4" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '46px var(--page-pad) 70px' }}>
-          <div
-            style={{
-              background: '#F1F8F6',
-              border: '1px solid #E1F3EF',
-              borderRadius: 20,
-              padding: '38px 42px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 34,
-              flexWrap: 'wrap',
-            }}
-          >
+        <section data-sec="s4" className={styles.campBandSection} style={{ maxWidth: MAX_W, margin: '0 auto' }}>
+          <div className={styles.campBandInner} style={{ background: '#F1F8F6', border: '1px solid #E1F3EF', borderRadius: 20, padding: '26px 32px' }}>
             <div style={{ maxWidth: 760 }}>
               <h3 className={styles.exactHeading} style={{ fontWeight: 600, fontSize: 28, margin: '0 0 12px', color: '#0B4F45' }}>Want to join a camp or clinic?</h3>
               <p className="mgBodyText" style={{ margin: 0 }}>
@@ -163,7 +151,7 @@ export default function ProgrammesPage() {
               </p>
             </div>
             <a
-              href="tel:+919822737195"
+              href={HOSPITAL_TEL}
               className={`mgButton ${styles.campBtn}`}
               style={{ background: '#0A8E7B', color: '#ffffff' }}
             >

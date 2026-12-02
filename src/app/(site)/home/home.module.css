@@ -71,14 +71,6 @@
   color: #16413a !important;
 }
 
-.reachPhone:global(.mgButton) {
-  min-height: 56px !important;
-  padding: 16px 30px !important;
-  font-size: 20px !important;
-  background: #0a8e7b !important;
-  color: #ffffff !important;
-}
-
 .reachPhone:hover {
   background: #0b7f73 !important;
   color: #ffffff !important;
@@ -153,7 +145,6 @@
 }
 
 .supportHeading {
-  border-bottom: 1px solid #d6e7e2;
   padding-bottom: 16px;
   margin-bottom: 26px;
 }
@@ -244,6 +235,7 @@
   .page .eventsInner {
     gap: 36px !important;
   }
+
   .page .supportLink {
     display: inline-flex !important;
     align-items: center;
@@ -276,18 +268,30 @@
   }
 
   .heroInner {
-    padding-top: 30px !important;
-    padding-bottom: 78px !important;
+    padding-top: 40px !important;
+    padding-bottom: 100px !important;
   }
 
   .heroPhoto {
-    object-position: 64% 32% !important;
-    transform: scale(1.06);
-    transform-origin: 60% 40%;
+    object-position: 64% 25% !important;
+    transform: scale(1.02);
+    transform-origin: 60% 30%;
   }
 
   .heroActions {
     gap: 10px !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .page .heroPrimary,
+  .page .heroSecondary {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .page .heroParagraph {
+    max-width: 60% !important;
   }
 
   .heroCurve {
@@ -422,5 +426,30 @@
 
   .page .galleryGrid {
     grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .page .heroParagraph {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 24px !important;
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+  }
+
+  .heroActions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .page .heroPrimary,
+  .page .heroSecondary {
+    width: 100% !important;
+    min-height: 50px !important;
+    justify-content: center !important;
   }
 }
