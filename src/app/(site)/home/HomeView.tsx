@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import SupportUsReveal from '@/components/SupportUsReveal';
 import { centres, glance, support } from './data';
 import { HOSPITAL_PHONE, HOSPITAL_TEL } from '../siteChromeShared';
@@ -11,7 +11,9 @@ import styles from './home.module.css';
 const MAX_W = 1800;
 const SUPPORT_CARD_BACKGROUNDS = ['#E8F6F3', '#FFF1EF', '#EAF7FB'];
 
-const FacilityCarousel = () => {
+const MOBILE_BREAKPOINT = 1023;
+
+const FacilityCarousel = ({ includeMore = false }: { includeMore?: boolean }) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const setRef = useRef<HTMLDivElement>(null);
@@ -56,7 +58,7 @@ const FacilityCarousel = () => {
 
     const onDown = (e: MouseEvent | TouchEvent) => {
       dragRef.current.active = true;
-      pausedUntilRef.current = Date.now() + 2500;
+      pausedUntilRef.current = Date.now() + 4000;
       const clientX = ('touches' in e ? e.touches[0] : e).clientX;
       dragRef.current.x = clientX;
       dragRef.current.scrollLeft = el.scrollLeft;
@@ -71,6 +73,16 @@ const FacilityCarousel = () => {
       dragRef.current.active = false;
     };
 
+    const onWheel = (e: WheelEvent) => {
+      // Horizontal trackpad/wheel scroll moves the carousel; vertical scroll
+      // is left to the page.
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        e.preventDefault();
+        el.scrollLeft += e.deltaX;
+        pausedUntilRef.current = Date.now() + 4000;
+      }
+    };
+
     el.addEventListener('mousedown', onDown as EventListener);
     el.addEventListener('touchstart', onDown as EventListener, { passive: false });
     el.addEventListener('mousemove', onMove as EventListener);
@@ -78,6 +90,7 @@ const FacilityCarousel = () => {
     el.addEventListener('mouseup', onUp);
     el.addEventListener('touchend', onUp);
     el.addEventListener('mouseleave', onUp);
+    el.addEventListener('wheel', onWheel, { passive: false });
     const onScroll = () => {
       if (el.scrollLeft >= maxScrollRef.current) el.scrollLeft = 0;
     };
@@ -90,6 +103,7 @@ const FacilityCarousel = () => {
       el.removeEventListener('mouseup', onUp);
       el.removeEventListener('touchend', onUp);
       el.removeEventListener('mouseleave', onUp);
+      el.removeEventListener('wheel', onWheel);
       el.removeEventListener('scroll', onScroll);
     };
   }, []);
@@ -156,6 +170,45 @@ boxSizing: 'border-box',
           </div>
         </Link>
       ))}
+      {includeMore && (
+        <Link
+          key="more-departments"
+          href="/facilities"
+          className={styles.facilityCard}
+          style={{
+            flex: 'none',
+            width: 400,
+            maxWidth: '82vw',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+            textAlign: 'center',
+            padding: '24px 20px',
+            boxSizing: 'border-box',
+            background: '#ffffff',
+            border: 'none',
+            borderRadius: 16,
+            overflow: 'hidden',
+            color: '#16413A',
+            minHeight: 320,
+            gap: 12,
+          }}
+        >
+          <span style={{ fontWeight: 600, fontSize: 23, lineHeight: 1.24, color: '#0B4F45', display: 'block', marginBottom: 6 }}>
+            More Departments
+          </span>
+          <span style={{ fontSize: 17.5, lineHeight: 1.5, color: '#4E5F5A', display: 'block', maxWidth: 300 }}>
+            Theatres, maternity, dental, diagnostics and the wards — all photographed.
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, fontSize: 19, fontWeight: 700, color: '#0A8E7B' }}>
+            Read More
+            <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="#0B6558" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h13M12 5.5l6.5 6.5L12 18.5" />
+            </svg>
+          </span>
+        </Link>
+      )}
     </div>
   );
 
@@ -182,6 +235,14 @@ boxSizing: 'border-box',
 };
 
 export default function HomeView() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const update = () => setIsMobile(window.innerWidth <= MOBILE_BREAKPOINT);
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
 
   return (
     <div className={styles.page}>
@@ -583,37 +644,39 @@ export default function HomeView() {
           </p>
 
           <div className={styles.facilityMarqueeLayout}>
-            <FacilityCarousel />
-            <Link
-              href="/facilities"
-              className={styles.facilityMore}
-              style={{
-                width: 300,
-                maxWidth: '100%',
-                height: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                gap: 18,
-                background: '#ffffff',
-                border: '1px solid rgba(255,255,255,0.38)',
-                borderRadius: 16,
-                padding: '40px 32px',
-                color: '#0B4F45',
-                boxSizing: 'border-box',
-              }}
-            >
-              <span style={{ fontWeight: 600, fontSize: 23, lineHeight: 1.24 }}>More Departments</span>
-              <span style={{ fontSize: 17.5, lineHeight: 1.5, color: '#4E5F5A' }}>
-                Theatres, maternity, dental, diagnostics and the wards — all photographed.
-              </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, fontSize: 19, fontWeight: 700, color: '#0A8E7B' }}>
-                Read More
-                <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="#0B6558" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h13M12 5.5l6.5 6.5L12 18.5" />
-                </svg>
-              </span>
-            </Link>
+            <FacilityCarousel includeMore={isMobile} />
+            {!isMobile && (
+              <Link
+                href="/facilities"
+                className={styles.facilityMore}
+                style={{
+                  width: 300,
+                  maxWidth: '100%',
+                  height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  gap: 18,
+                  background: '#ffffff',
+                  border: '1px solid rgba(255,255,255,0.38)',
+                  borderRadius: 16,
+                  padding: '40px 32px',
+                  color: '#0B4F45',
+                  boxSizing: 'border-box',
+                }}
+              >
+                <span style={{ fontWeight: 600, fontSize: 23, lineHeight: 1.24 }}>More Departments</span>
+                <span style={{ fontSize: 17.5, lineHeight: 1.5, color: '#4E5F5A' }}>
+                  Theatres, maternity, dental, diagnostics and the wards — all photographed.
+                </span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, fontSize: 19, fontWeight: 700, color: '#0A8E7B' }}>
+                  Read More
+                  <svg width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="#0B6558" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h13M12 5.5l6.5 6.5L12 18.5" />
+                  </svg>
+                </span>
+              </Link>
+            )}
           </div>
         </div>
       </section>
