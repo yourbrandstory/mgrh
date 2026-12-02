@@ -8,7 +8,6 @@ import { openEmergencyPopup } from './emergencyEvent';
 import styles from './layout.module.css';
 import {
   CONTACT_PERSON_TEL,
-  emergencyMenuIcon,
   HOSPITAL_TEL,
   phoneIcon,
   sirenIcon,
@@ -22,15 +21,6 @@ type FabItem = {
 };
 
 const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
-  '/': {
-    title: 'Quick links',
-    items: [
-      { label: 'Our departments', href: '/facilities' },
-      { label: 'Find a doctor', href: '/doctors' },
-      { label: 'Call the hospital', href: HOSPITAL_TEL, icon: phoneIcon },
-      { label: 'Emergency', href: '', icon: sirenIcon, emergency: true },
-    ],
-  },
   '/about': {
     title: 'On this page',
     items: [
@@ -66,6 +56,7 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
   '/programmes': {
     title: 'On this page',
     items: [
+      { label: 'Programmes and Community Service', href: '/programmes#programmes' },
       { label: 'Mother & Child Health', href: '/programmes#grp-mother-child-health' },
       { label: 'Communicable Disease Control', href: '/programmes#grp-communicable-disease-control' },
       { label: 'Non-Communicable Disease & Prevention', href: '/programmes#grp-non-communicable-disease-prevention' },
@@ -75,35 +66,22 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
     ],
   },
   '/support': {
-    title: 'Quick links',
+    title: 'On this page',
     items: [
-      { label: 'Make a donation', href: '/support#donate' },
-      { label: 'Volunteer', href: '/support#volunteer' },
+      { label: 'Why We Need You', href: '/support#why' },
+      { label: 'Make A Donation', href: '/support#donate' },
+      { label: 'Where Your Support Helps', href: '/support#helps' },
       { label: 'Call the hospital', href: HOSPITAL_TEL, icon: phoneIcon },
       { label: 'Emergency', href: '', icon: sirenIcon, emergency: true },
     ],
   },
   '/contact': {
-    title: 'Quick links',
+    title: 'On this page',
     items: [
-      { label: 'Finding us', href: '/contact#finding-us' },
+      { label: 'Reach the Hospital', href: '/contact#reach' },
+      { label: 'Finding Us', href: '/contact#finding-us' },
       { label: 'Call the hospital', href: HOSPITAL_TEL, icon: phoneIcon },
       { label: 'Talk to the contact person', href: CONTACT_PERSON_TEL, icon: phoneIcon },
-      { label: 'Emergency', href: '', icon: sirenIcon, emergency: true },
-    ],
-  },
-  '/events': {
-    title: 'Quick links',
-    items: [
-      { label: 'Upcoming events', href: '/events' },
-      { label: 'Call the hospital', href: HOSPITAL_TEL, icon: phoneIcon },
-      { label: 'Emergency', href: '', icon: sirenIcon, emergency: true },
-    ],
-  },
-  '/emergency': {
-    title: 'Quick links',
-    items: [
-      { label: 'Call the hospital', href: HOSPITAL_TEL, icon: phoneIcon },
       { label: 'Emergency', href: '', icon: sirenIcon, emergency: true },
     ],
   },
@@ -114,7 +92,7 @@ export default function MobileMenu() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
-  const items = routeFabItems[pathname] ?? routeFabItems['/'];
+  const items = routeFabItems[pathname];
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -129,7 +107,7 @@ export default function MobileMenu() {
     return () => window.removeEventListener('keydown', onKey);
   }, [mobileMenuOpen]);
 
-    // Close the menu only when the PAGE itself scrolls (not carousels/galleries
+  // Close the menu only when the PAGE itself scrolls (not carousels/galleries
   // that auto-scroll sideways), and only after a real scroll of 12px or more.
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -141,12 +119,10 @@ export default function MobileMenu() {
 
     const onTouchMove = (e: TouchEvent) => {
       const panel = panelRef.current;
-      if (panel && panel.contains(e.target as Node)) return; // scrolling inside the menu
+      if (panel && panel.contains(e.target as Node)) return;
       if (Math.abs(window.scrollY - startY) > 12) setMobileMenuOpen(false);
     };
 
-    // No capture flag: this only fires for the page (window) scroll,
-    // not for horizontal scrolling inside carousels.
     window.addEventListener('scroll', onPageScroll, { passive: true });
     window.addEventListener('touchmove', onTouchMove, { passive: true });
     return () => {
@@ -157,9 +133,14 @@ export default function MobileMenu() {
 
   const closeMenu = useCallback(() => setMobileMenuOpen(false), []);
 
+  // No floating menu on the Home page (or any page without a list) —
+  // keep only the Emergency pop-up so the header Emergency button still works.
+  if (!items) {
+    return <EmergencyPopup />;
+  }
+
   const renderItem = (item: FabItem) => {
     const external = item.href.startsWith('tel:') || item.href.startsWith('mailto:') || item.href.startsWith('http');
-    const onClick = () => closeMenu();
     const content = (
       <>
         {item.icon}
@@ -169,7 +150,7 @@ export default function MobileMenu() {
     if (item.emergency) {
       return (
         <button
-          key={item.href}
+          key={`emergency-${item.label}`}
           type="button"
           className={styles.mobileFabEmergency}
           onClick={() => {
@@ -182,11 +163,11 @@ export default function MobileMenu() {
       );
     }
     return external ? (
-      <a key={item.href} href={item.href} className={styles.mobileFabLink} onClick={onClick}>
+      <a key={`${item.label}-${item.href}`} href={item.href} className={styles.mobileFabLink} onClick={closeMenu}>
         {content}
       </a>
     ) : (
-      <Link key={item.href} href={item.href} className={styles.mobileFabLink} onClick={onClick}>
+      <Link key={`${item.label}-${item.href}`} href={item.href} className={styles.mobileFabLink} onClick={closeMenu}>
         {content}
       </Link>
     );
