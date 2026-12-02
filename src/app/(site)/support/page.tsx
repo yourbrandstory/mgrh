@@ -49,19 +49,7 @@ export default function SupportPage() {
         </div>
         <div className={styles.introGrid} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 0.85fr)', gap: 56, alignItems: 'stretch' }}>
           <div>
-            <p
-              className="mgKeepParagraph"
-              style={{
-                fontWeight: 500,
-                fontSize: 42,
-                lineHeight: 1.08,
-                letterSpacing: '-0.028em',
-                color: '#0B4F45',
-                margin: '0 0 22px',
-                maxWidth: 720,
-                textWrap: 'balance',
-              }}
-            >
+            <p className="mgKeepParagraph mgLegacyLine">
               Free For Every Patient <span style={{ fontWeight: 700 }}>Since 1914</span>
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 900 }}>
@@ -89,11 +77,11 @@ export default function SupportPage() {
           <h2 data-support-heading style={{ fontWeight: 500, fontSize: 32, margin: 0, color: '#1F3A34' }}>Make a <span style={{ fontWeight: 700 }}>Donation</span></h2>
         </div>
 
-        <div className={styles.donateGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 30, alignItems: 'stretch' }}>
-          <div className={styles.donateCard} data-support-card style={{ background: '#F1F8F6', border: '1px solid #E1F3EF', borderRadius: 16, padding: '28px 32px', display: 'flex', flexDirection: 'column', height: '100%', animationDelay: '150ms' }}>
+        <div className={styles.donateGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 32, alignItems: 'stretch', width: '100%' }}>
+          <div className={styles.donateCard} data-support-card style={{ background: '#F1F8F6', border: '1px solid #E1F3EF', borderRadius: 16, padding: '40px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', height: '100%', animationDelay: '150ms' }}>
             <h3 style={{ fontWeight: 600, fontSize: 22, margin: '0 0 10px', color: '#12564C' }}>How to give</h3>
             <p style={{ margin: '0 0 22px', fontSize: 17, lineHeight: 1.56, color: '#5A6A66' }}>Contact the hospital office for account details, UPI, or to arrange a donation in kind.</p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 'auto' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 24 }}>
               {giveWays.map((g) => (
                 <div key={g.title} style={{ paddingBottom: 12, borderBottom: '1px solid #DCEBE7' }}>
                   <div style={{ fontWeight: 600, fontSize: 18, color: '#12564C', marginBottom: 4 }}>{g.title}</div>
@@ -101,13 +89,13 @@ export default function SupportPage() {
                 </div>
               ))}
             </div>
-            <a href={HOSPITAL_TEL} className="mgButton" style={{ background: '#06A88C', color: '#FFFFFF', marginTop: 'auto' }}>{HOSPITAL_PHONE}</a>
+            <a href={HOSPITAL_TEL} className="mgButton" style={{ background: '#06A88C', color: '#FFFFFF', marginTop: 'auto', alignSelf: 'flex-start' }}>{HOSPITAL_PHONE}</a>
           </div>
-          <div className={styles.donateCard} data-support-card style={{ background: '#FFFFFF', border: '1px solid #DCEBE7', borderRadius: 16, padding: '28px 32px', display: 'flex', flexDirection: 'column', height: '100%', animationDelay: '300ms' }}>
+          <div className={styles.donateCard} data-support-card style={{ background: '#FFFFFF', border: '1px solid #DCEBE7', borderRadius: 16, padding: '40px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', height: '100%', animationDelay: '300ms' }}>
             <h3 style={{ fontWeight: 600, fontSize: 22, margin: '0 0 10px', color: '#1F3A34' }}>Not sure how you can help?</h3>
             <p style={{ margin: '0 0 18px', fontSize: '18.5px', lineHeight: 1.6, color: '#5A6A66' }}>Call the hospital office and ask what is needed this month. It may be a donation, a few hours at a camp, or equipment the wards are waiting on.</p>
-            <p style={{ margin: '0 0 0', fontSize: 17, lineHeight: 1.6, color: '#6A7A76' }}>Donations to the hospital are eligible for tax exemption under Section 80G of the Income Tax Act. A receipt and exemption certificate are issued for every contribution.</p>
-            <a href={HOSPITAL_TEL} className="mgButton" style={{ background: '#06A88C', color: '#FFFFFF', marginTop: 'auto' }}>{HOSPITAL_PHONE}</a>
+            <p style={{ margin: '0 0 24px', fontSize: 17, lineHeight: 1.6, color: '#6A7A76' }}>Donations to the hospital are eligible for tax exemption under Section 80G of the Income Tax Act. A receipt and exemption certificate are issued for every contribution.</p>
+            <a href={HOSPITAL_TEL} className="mgButton" style={{ background: '#06A88C', color: '#FFFFFF', marginTop: 'auto', alignSelf: 'flex-start' }}>{HOSPITAL_PHONE}</a>
           </div>
         </div>
       </SupportUsReveal>

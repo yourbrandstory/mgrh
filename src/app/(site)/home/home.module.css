@@ -138,10 +138,10 @@
 }
 
 .supportSection {
-  margin-top: 82px;
+  margin-top: 0;
   background: #ffffff;
-  border-top: 1px solid #e6ecea;
-  padding: 72px 0 78px;
+  border-top: none;
+  padding: 72px 0 64px;
 }
 
 .supportHeading {
@@ -166,6 +166,13 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 22px;
+  align-items: stretch;
+}
+.supportCardWrap {
+  display: flex;
+}
+.supportCardWrap > a {
+  flex: 1;
 }
 
 .supportCardWrap {
@@ -451,5 +458,40 @@
     width: 100% !important;
     min-height: 50px !important;
     justify-content: center !important;
+  }
+}
+
+
+/* Mobile hero: the photo stays full-bleed behind the banner, in its usual
+   place. The text sits in a narrower column on the left over a light wash,
+   so the doctors on the right stay visible. The banner grows taller if needed. */
+@media (max-width: 767px) {
+  .heroGradient {
+    background: linear-gradient(
+      90deg,
+      rgba(240, 249, 247, 0.96) 0%,
+      rgba(240, 249, 247, 0.9) 50%,
+      rgba(240, 249, 247, 0.4) 66%,
+      rgba(240, 249, 247, 0) 80%
+    ) !important;
+  }
+  .heroPhoto {
+    object-position: 78% center !important;
+    transform: none !important;
+  }
+  .page .heroText {
+    max-width: 64% !important;
+  }
+  .page .heroParagraph {
+    max-width: 100% !important;
+  }
+  .heroInner {
+    padding-top: 32px !important;
+    padding-bottom: 110px !important;
+  }
+}
+@media (max-width: 767px) {
+  .supportSection {
+    padding: 48px 0 40px;
   }
 }

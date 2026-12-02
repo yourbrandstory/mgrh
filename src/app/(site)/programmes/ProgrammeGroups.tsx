@@ -162,7 +162,7 @@ export default function ProgrammeGroups({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <section data-sec="s3" id="programmes" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '34px var(--page-pad) 20px', scrollMarginTop: 52 }}>
+      <section data-sec="s3" id="programmes" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '34px var(--page-pad) 0', scrollMarginTop: 52 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 46 }}>
           {programmeGroups.slice(0, 2).map((g) => (
             <ProgramCard key={g.title} group={g} open={open} toggle={toggle} />
@@ -172,7 +172,7 @@ export default function ProgrammeGroups({ children }: { children: ReactNode }) {
 
       {children}
 
-      <section data-sec="s5" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '24px var(--page-pad) 70px' }}>
+      <section data-sec="s5" style={{ maxWidth: MAX_W, margin: '0 auto', padding: '0 var(--page-pad) 64px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 46 }}>
           {programmeGroups.slice(2).map((g) => (
             <ProgramCard key={g.title} group={g} open={open} toggle={toggle} />

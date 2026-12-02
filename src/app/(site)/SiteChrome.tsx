@@ -158,11 +158,34 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
     const onResize = () => {
       if (window.innerWidth > 1023) setMenuOpen(false);
     };
+    // Close the menu as soon as the page behind it is scrolled or swiped.
+    const startY = window.scrollY;
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - startY) > 8) setMenuOpen(false);
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const panel = document.getElementById('site-mobile-nav');
+      if (panel && panel.contains(e.target as Node)) return;
+      setMenuOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      const panel = document.getElementById('site-mobile-nav');
+      const target = e.target as Element;
+      if (panel && panel.contains(target)) return;
+      if (target.closest && target.closest('[aria-controls="site-mobile-nav"]')) return;
+      setMenuOpen(false);
+    };
     window.addEventListener('keydown', onKey);
     window.addEventListener('resize', onResize);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+    document.addEventListener('pointerdown', onPointerDown);
     return () => {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('touchmove', onTouchMove);
+      document.removeEventListener('pointerdown', onPointerDown);
     };
   }, [menuOpen]);
 
@@ -197,15 +220,14 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
 
   return (
     <header style={{ position: 'sticky', top: 0, zIndex: 60, background: '#FFFFFF', borderBottom: `1px solid ${variantA ? '#E0EDE9' : BORDER_LINE}` }}>
-      <div className={styles.headerRow} style={{ maxWidth: 1800, margin: '0 auto', padding: '8px var(--page-pad)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
+      <div className={styles.headerRow} style={{ maxWidth: 1800, margin: '0 auto', padding: '14px var(--page-pad)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
         <Link href="/" className={styles.logoLink} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto', padding: 0, lineHeight: 0 }} aria-label={`${hospitalName} — home`}>
-          <Image src="/images/mgrh-logo.webp"
-            width={250}
-            height={220} alt={hospitalName} className={styles.logo} style={{
-  height: 84,
+          <Image src="/images/mgrh-logo-tight.webp"
+            width={186}
+            height={188} alt={hospitalName} className={styles.logo} style={{
+  height: 72,
   width: 'auto',
   display: 'block',
-  transform: 'translateY(-4.2px)',
 }}
             loading="eager"/>
         </Link>

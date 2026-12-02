@@ -12,6 +12,7 @@ export default function FacilitiesJumpBar({ jumps }: { jumps: FacilitiesJump[] }
   const [barH, setBarH] = useState(96);
   const [activeId, setActiveId] = useState('');
   const jumpBarRef = useRef<HTMLDivElement>(null);
+  const pillsRef = useRef<HTMLDivElement>(null);
   const anchorCorrected = useRef(false);
 
   const sectionIds = jumps.map((jump) => jump.id);
@@ -77,6 +78,17 @@ export default function FacilitiesJumpBar({ jumps }: { jumps: FacilitiesJump[] }
     page?.style.setProperty('--facilities-anchor-offset', `${headerH + barH + 14}px`);
   }, [headerH, barH]);
 
+  // Keep the active pill in view: scroll the pill row sideways (never the page).
+  useEffect(() => {
+    const row = pillsRef.current;
+    if (!row || !activeId) return;
+    const pill = row.querySelector<HTMLElement>(`[data-jump="${activeId}"]`);
+    if (!pill) return;
+    const first = sectionIds[0] === activeId;
+    const target = first ? 0 : pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2;
+    row.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+  }, [activeId]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const jumpBarTop = `${headerH}px`;
 
   return (
@@ -114,7 +126,9 @@ export default function FacilitiesJumpBar({ jumps }: { jumps: FacilitiesJump[] }
             Jump to a section
           </span>
           <div
+            ref={pillsRef}
             style={{
+              position: 'relative',
               flex: 1,
               minWidth: 0,
               display: 'flex',
@@ -128,6 +142,7 @@ export default function FacilitiesJumpBar({ jumps }: { jumps: FacilitiesJump[] }
               return (
                 <a
                   key={j.id}
+                  data-jump={j.id}
                   href={`#${j.id}`}
                   className={`mgButton ${styles.jumpLink}`}
                   style={{

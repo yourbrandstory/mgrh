@@ -54,12 +54,34 @@ export default function ContactPage() {
       {/* ===== HERO ===== */}
       <section data-sec="s0" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden', padding: '60px 0 100px' }}>
         <div style={{ position: 'absolute', inset: 0, zIndex: 0, background: 'linear-gradient(100deg, #10A08A 0%, #14A695 34%, #1BAAA8 66%, #2BB2C4 100%)' }} />
-        <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
-          <Image src="/images/contact-banner.webp"
-            width={2000}
-            height={857} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'right top', display: 'block' }}
-            priority/>
-        </div>
+        
+<div
+  style={{
+    position: 'absolute',
+    inset: 0,
+    zIndex: 1,
+    overflow: 'hidden',
+  }}
+>
+  <Image
+    src="/images/contact-banner.webp"
+    width={2000}
+    height={857}
+    alt=""
+    priority
+    sizes="100vw"
+    style={{
+      position: 'absolute',
+      inset: 0,
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover',
+      objectPosition: 'right 35%',
+      display: 'block',
+    }}
+  />
+</div>
+
         <div className="siteBannerOverlay" style={{ position: 'absolute', inset: 0, zIndex: 2, background: 'linear-gradient(90deg, rgba(3,96,84,0.70) 0%, rgba(4,110,100,0.60) 38%, rgba(10,140,140,0.26) 68%, rgba(69,184,204,0) 100%)' }} />
         <div data-banner-inner className={styles.heroGrid} style={{ position: 'relative', zIndex: 2, maxWidth: 1800, margin: '0 auto', padding: '0 var(--page-pad)', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(320px, 400px)', gap: 60, alignItems: 'center' }}>
           <div>

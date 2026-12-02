@@ -69,7 +69,7 @@ export const historyItems: HistoryItem[] = [
     text: 'It was handed over to Government of Maharashtra on 1st February 1988. Since then, the Hospital is working under the name of ‘Morarji Gokuldas Rural Hospital’ Mahabaleshwar.',
   },
   {
-    year: '2019 - present',
+    year: '2019 – Present',
     text: 'A Public-Private Partnership (PPP) agreement was signed in February 2019 between the Health Department of the Government of Maharashtra and the Indian Red Cross Society’s Bel-Air Hospital, Panchgani.',
     img: '/images/about-building-new.webp',
     ratio: '515 / 216',
@@ -96,4 +96,4 @@ export const whyCards: WhyCard[] = [
   },
 ];
 
-export const historyPills = ['#0A8E7B', '#2BA3B8', '#E1332A', '#0B6558'];
+export const historyPills = ['#0A8E7B', '#0A8E7B', '#0A8E7B', '#0A8E7B'];

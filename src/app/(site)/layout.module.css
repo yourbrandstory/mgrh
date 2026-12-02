@@ -3,7 +3,7 @@
    class rules, hence !important on the overrides. */
 
 .logo {
-  height: 84px;
+  height: 72px;
   width: auto;
   display: block;
 }
@@ -94,7 +94,7 @@
     gap: 34px !important;
   }
   .footerInner {
-    padding-top: 32px !important;
+    padding-top: 96px !important;
   }
   .footerLink {
     display: flex !important;
@@ -128,7 +128,7 @@
     padding-bottom: 6px !important;
   }
   .logo {
-    height: 64px !important;
+    height: 54px !important;
   }
   .menuBtn {
     margin-left: 6px;
@@ -155,7 +155,7 @@
     height: 55px !important;
   }
   .footerInner {
-    padding-top: 32px !important;
+    padding-top: 88px !important;
   }
   .footerBanner {
     padding: 18px 18px !important;
@@ -179,7 +179,7 @@
     gap: 5px !important;
   }
   .logo {
-    height: 56px !important;
+    height: 48px !important;
   }
 }
 

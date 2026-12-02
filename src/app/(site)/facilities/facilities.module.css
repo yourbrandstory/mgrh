@@ -134,7 +134,7 @@
 
 .shotFrame {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   border-radius: 10px;
   background: #eef3f1;
   flex: none;
@@ -152,6 +152,10 @@
   object-fit: cover;
   object-position: center;
   display: block;
+  /* Slight zoom so thin white borders inside uploaded photos are cropped
+     away and every image fills its frame edge to edge. */
+  transform: scale(1.06);
+  transform-origin: center;
 }
 
 .shotPlaceholder {
@@ -203,7 +207,7 @@
   z-index: 150;
   width: min(350px, calc(100vw - 32px));
   pointer-events: none;
-  animation: mgLaunchNotice 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: mgLaunchNotice 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .launchCard {
@@ -296,7 +300,12 @@
 
 @media (max-width: 767px) {
   .launchNotice {
-    width: min(300px, calc(100vw - 32px));
+    /* On phones the card sits at the bottom, clear of the banner title. */
+    top: auto;
+    bottom: 88px;
+    left: 16px;
+    right: auto;
+    width: min(300px, calc(100vw - 96px));
   }
   .launchCard {
     padding: 14px 16px 14px;

@@ -61,31 +61,19 @@ export default function AboutView() {
 
       {/* ===== HERO ===== */}
       <section data-sec="s0" className="sitePageBanner" style={{ position: 'relative', overflow: 'hidden', borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}>
-        <div style={{ position: 'absolute', inset: 0, zIndex: 0, background: '#27A08E' }} />
-        <div
-          style={{
-            position: 'absolute',
-            top: 0,
-            bottom: 0,
-            left: '46%',
-            right: 0,
-            zIndex: 1,
-            overflow: 'hidden',
-            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, #000 30%)',
-            maskImage: 'linear-gradient(90deg, transparent 0%, #000 30%)',
-          }}
-        >
+        <div style={{ position: 'absolute', inset: 0, zIndex: 0, background: 'linear-gradient(100deg, #10A08A 0%, #14A695 34%, #1BAAA8 66%, #2BB2C4 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
           <Image
-            src="/images/about-hero-aerial.webp"
-            width={652}
-            height={485}
+            src="/images/about-banner.webp"
+            width={1600}
+            height={900}
             alt=""
             style={{
               width: '100%',
               height: '100%',
               objectFit: 'cover',
-              objectPosition: 'center 40%',
-              transformOrigin: 'center 40%',
+              objectPosition: 'center 30%',
+              transformOrigin: 'center 30%',
               display: 'block',
             }}
             priority
@@ -125,21 +113,7 @@ export default function AboutView() {
         <div style={{ marginBottom: 20 }}>
           <SectionHead title="Who We Are" />
         </div>
-        <p
-          className="mgKeepParagraph"
-          style={{
-            fontWeight: 500,
-            fontSize: 42,
-            lineHeight: 1.08,
-            letterSpacing: '-0.028em',
-            color: '#0B4F45',
-            margin: '0 0 22px',
-            maxWidth: 720,
-            textWrap: 'balance',
-          }}
-        >
-          Serving Maharashtra <span style={{ fontWeight: 700 }}>since 1914</span>
-        </p>
+
         <div
           data-equal-row
           className={styles.whoGrid}
@@ -147,18 +121,25 @@ export default function AboutView() {
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(420px, 100%), 1fr))',
             gap: 56,
-            alignItems: 'start',
+            alignItems: 'stretch',
           }}
         >
-          <AboutReadMore />
-          <div>
-            <div style={{ maxWidth: 695, overflow: 'hidden', background: '#EEF3F1', borderTop: '4px solid #E1332A' }}>
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            <p className="mgKeepParagraph mgLegacyLine">
+              Serving Maharashtra <span style={{ fontWeight: 700 }}>Since 1914</span>
+            </p>
+            <div style={{ flex: 1 }}>
+              <AboutReadMore />
+            </div>
+          </div>
+          <div className={styles.whoImageCol} style={{ display: 'flex', flexDirection: 'column' }}>
+            <div className={styles.whoImageBox} style={{ flex: 1, minHeight: 320, overflow: 'hidden', background: '#EEF3F1', borderTop: '4px solid #E1332A' }}>
               <Image
                 src="/images/about-hospital-front.webp"
                 width={695}
                 height={487}
                 alt="The renovated hospital building, Mahabaleshwar"
-                style={{ width: '100%', maxWidth: 695, display: 'block' }}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
               
             loading="lazy"/>
             </div>

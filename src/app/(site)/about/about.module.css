@@ -221,3 +221,12 @@
     font-size: 18px !important;
   }
 }
+
+/* Who We Are: on mobile the image keeps its natural 4:3 shape below the text. */
+@media (max-width: 1023px) {
+  .whoImageBox {
+    flex: none !important;
+    aspect-ratio: 4 / 3;
+    min-height: 0 !important;
+  }
+}

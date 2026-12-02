@@ -46,10 +46,10 @@ export default function FacilitiesLaunchNotice() {
         </button>
         <div className={styles.launchBadge}>New departments</div>
         <h2 id="facilities-launch-title" className={styles.launchTitle}>
-          Two New Departments Opening Soon
+          Opening Early 2027!
         </h2>
         <p className={styles.launchBody}>
-          Dialysis and Ophthalmology are coming soon.
+          Two new departments, Dialysis and Ophthalmology, will soon be part of our growing range of healthcare facilities.
         </p>
         <button type="button" onClick={() => setLaunchOpen(false)} className={`mgButton ${styles.launchButton}`}>
           Got it

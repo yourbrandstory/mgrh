@@ -532,7 +532,7 @@ export default function EventsView({ items, filters }: { items: EventItem[]; fil
             </p>
           </div>
           <a
-            href="tel:+9102168260247"
+            href="tel:+912168260247"
             className={`mgButton ${styles.helpBtn}`}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 9, background: '#06A88C', color: '#fff', whiteSpace: 'nowrap' }}
           >

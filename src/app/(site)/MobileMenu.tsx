@@ -45,12 +45,12 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
   '/facilities': {
     title: 'On this page',
     items: [
-      { label: 'Casualty & Critical Care', href: '/facilities#casualty-critical-care' },
-      { label: 'Operation Theatres', href: '/facilities#operation-theatres' },
-      { label: 'Maternity & Newborn', href: '/facilities#maternity-newborn' },
-      { label: 'Diagnostics & Imaging', href: '/facilities#diagnostics-imaging' },
-      { label: 'Outpatient & Dental', href: '/facilities#outpatient-dental' },
-      { label: 'Wards & Support', href: '/facilities#wards-support' },
+      { label: 'Emergency & Critical Care', href: '/facilities#emergency' },
+      { label: 'Consultation & Clinics', href: '/facilities#consult' },
+      { label: 'Diagnostics', href: '/facilities#diagnostics' },
+      { label: 'Surgery', href: '/facilities#surgery' },
+      { label: 'Maternity & Child Care', href: '/facilities#mother' },
+      { label: 'Wards & Support Facilities', href: '/facilities#wards' },
       { label: 'Call the hospital', href: HOSPITAL_TEL, icon: phoneIcon },
       { label: 'Emergency', href: '', icon: sirenIcon, emergency: true },
     ],
@@ -66,10 +66,10 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
   '/programmes': {
     title: 'On this page',
     items: [
-      { label: 'Mother & Child Health', href: '/programmes#grp-mother-and-child-health' },
-      { label: 'National Control Programmes', href: '/programmes#grp-national-control-programmes' },
-      { label: 'Screening Camps', href: '/programmes#grp-screening-camps' },
-      { label: 'School Health Clinics', href: '/programmes#grp-school-health-clinics' },
+      { label: 'Mother & Child Health', href: '/programmes#grp-mother-child-health' },
+      { label: 'Communicable Disease Control', href: '/programmes#grp-communicable-disease-control' },
+      { label: 'Non-Communicable Disease & Prevention', href: '/programmes#grp-non-communicable-disease-prevention' },
+      { label: 'Community Outreach', href: '/programmes#grp-community-outreach' },
       { label: 'Call the hospital', href: HOSPITAL_TEL, icon: phoneIcon },
       { label: 'Emergency', href: '', icon: sirenIcon, emergency: true },
     ],
@@ -127,31 +127,6 @@ export default function MobileMenu() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [mobileMenuOpen]);
-
-  // Lock body scroll when the menu is open; restore on close or unmount.
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const html = document.documentElement;
-    const body = document.body;
-    const prevHtmlOverflow = html.style.overflow;
-    const prevBodyOverflow = body.style.overflow;
-    const prevBodyPosition = body.style.position;
-    const prevBodyWidth = body.style.width;
-
-    html.style.overflow = 'hidden';
-    body.style.overflow = 'hidden';
-    body.style.position = 'fixed';
-    body.style.width = '100%';
-    body.style.overflowX = 'hidden';
-
-    return () => {
-      html.style.overflow = prevHtmlOverflow;
-      body.style.overflow = prevBodyOverflow;
-      body.style.position = prevBodyPosition;
-      body.style.width = prevBodyWidth;
-      body.style.overflowX = '';
-    };
   }, [mobileMenuOpen]);
 
   // Close the menu when the user scrolls the main page (not the menu panel itself).

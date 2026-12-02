@@ -64,12 +64,13 @@
   }
 }
 .campBandSection {
-  padding: 24px var(--page-pad) 26px;
+  /* Equal space above and below the band. */
+  padding: 64px var(--page-pad) 64px;
 }
 @media (max-width: 767px) {
   .campBandSection {
-    padding-top: 28px !important;
-    padding-bottom: 30px !important;
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
   }
 }
 

@@ -6,6 +6,7 @@ import styles from './facilities.module.css';
 import FacilitiesBackToTop from './FacilitiesBackToTop';
 import FacilitiesJumpBar, { type FacilitiesJump } from './FacilitiesJumpBar';
 import FacilitiesLaunchNotice from './FacilitiesLaunchNotice';
+import DragMarquee from '@/components/DragMarquee';
 
 const MAX_W = 1800;
 const COMING_SOON = [
@@ -109,12 +110,10 @@ function ShotCarousel({ shots, slot }: { shots: FacilityShot[]; slot: string }) 
   return (
     <div className={`${styles.shotSetWrap} ${hasMany ? styles.hasMany : ''}`}>
       <div className={styles.shotGrid} style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}>{visibleShots.slice(0, 3).map((shot) => frame(shot, false))}</div>
-      <div className={styles.shotMarquee}>
-        <div className={styles.shotTrack}>
-          <div className={styles.shotSet}>{stripShots.map((shot) => frame(shot, false))}</div>
-          <div className={styles.shotSet} aria-hidden="true">{stripShots.map((shot) => frame(shot, true))}</div>
-        </div>
-      </div>
+      <DragMarquee className={styles.shotMarquee} trackClassName={styles.shotTrack}>
+        <div className={styles.shotSet}>{stripShots.map((shot) => frame(shot, false))}</div>
+        <div className={styles.shotSet} aria-hidden="true">{stripShots.map((shot) => frame(shot, true))}</div>
+      </DragMarquee>
     </div>
   );
 }
@@ -250,7 +249,7 @@ export default function FacilitiesView({
   const allGroups = [...groupsTop, ...groupsBottom];
   const jumps: FacilitiesJump[] = [
     ...allGroups.map((g) => ({ id: g.id, label: g.title, soon: false })),
-    ...COMING_SOON.map((s) => ({ id: s.id, label: `${s.name} · Coming Soon`, soon: true })),
+    ...COMING_SOON.map((s) => ({ id: s.id, label: `${s.name} · Coming Early 2027`, soon: true })),
   ];
   // Matches the jump bar island's initial measurements; the island updates it after measuring.
   const pageStyle = {
@@ -266,7 +265,7 @@ export default function FacilitiesView({
             position: 'absolute',
             inset: 0,
             zIndex: 0,
-            background: 'linear-gradient(122deg, #04A08A 0%, #0A9EA2 52%, #45B8CC 100%)',
+            background: 'linear-gradient(100deg, #10A08A 0%, #14A695 34%, #1BAAA8 66%, #2BB2C4 100%)',
           }}
         />
         <div style={{ position: 'absolute', inset: 0, zIndex: 1, overflow: 'hidden' }}>
@@ -376,10 +375,10 @@ export default function FacilitiesView({
           style={{ background: '#F7FBFA', borderTop: '1px solid #E6EFEC' }}
         >
           <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '42px var(--page-pad) 48px' }}>
-            <div className={styles.comingBadge}>Coming Soon</div>
+            <div className={styles.comingBadge}>Coming Early 2027</div>
             <h2 style={{ fontWeight: 600, fontSize: 27, margin: '10px 0 8px', color: '#12564C' }}>{s.name}</h2>
             <p style={{ margin: 0, fontSize: 18, color: '#4E5F5A', maxWidth: 680 }}>
-              We are expanding our care for you. {s.name} will join our facilities soon.
+              We are expanding our care for you. {s.name} will join our facilities in early 2027.
             </p>
           </div>
         </section>

@@ -14,7 +14,7 @@ export const FOOTER_GRADIENT =
   'linear-gradient(122deg, rgb(5, 145, 125) 0%, rgb(9, 144, 153) 55%, rgb(47, 169, 191) 100%)';
 export const FOOTER_COLOR = '#DCEDEA';
 export const HOSPITAL_PHONE = '+91 02168 260247';
-export const HOSPITAL_TEL = 'tel:+9102168260247';
+export const HOSPITAL_TEL = 'tel:+912168260247';
 
 export const CONTACT_PERSON_PHONE = '+91 82088 61336';
 export const CONTACT_PERSON_TEL = 'tel:+918208861336';

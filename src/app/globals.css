@@ -5,6 +5,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Stop the browser from nudging the page up/down by itself while
+       carousels and scroll animations change layout. */
+    overflow-anchor: none;
   }
   :root {
     --font-dm-sans: 'DM Sans';
@@ -153,8 +156,8 @@ main h6 {
    entry. `visible` is never removed, so scrolling back up cannot hide it. */
 .will-animate {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  transform: translateY(28px);
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--mg-reveal-delay, 0ms);
 }
 .will-animate.visible {
@@ -524,4 +527,58 @@ html body h1.siteBannerTitle span {
   [data-jump-menu] {
     display: none !important;
   }
+}
+
+
+/* ---------- Page-load animation ----------
+   Banner kicker, title, tagline and buttons fade up one after another when a
+   page opens. Pure CSS: the end state is the normal state, so nothing can stay
+   hidden if the animation does not run. */
+@keyframes mgLoadUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mgLoadFade {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+.mgLoad1, .mgLoad2, .mgLoad3, .mgLoad4 {
+  animation: mgLoadUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mgLoad1 { animation-delay: 0.05s; }
+.mgLoad2 { animation-delay: 0.18s; }
+.mgLoad3 { animation-delay: 0.31s; }
+.mgLoad4 { animation-delay: 0.44s; }
+.sitePageBanner img { animation: mgLoadFade 1.4s ease-out both; }
+.sitePageBanner .siteBannerKicker { animation: mgLoadUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+.sitePageBanner h1.siteBannerTitle { animation: mgLoadUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
+.sitePageBanner .siteBannerTagline { animation: mgLoadUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.31s both; }
+@media (prefers-reduced-motion: reduce) {
+  .mgLoad1, .mgLoad2, .mgLoad3, .mgLoad4,
+  .sitePageBanner img,
+  .sitePageBanner .siteBannerKicker,
+  .sitePageBanner h1.siteBannerTitle,
+  .sitePageBanner .siteBannerTagline {
+    animation: none !important;
+  }
+}
+
+/* One shared style for the "... Since 1914" statement lines
+   (About: "Serving Maharashtra Since 1914", Support: "Free For Every Patient Since 1914"). */
+html body p.mgLegacyLine {
+  font-family: var(--mg-body-font) !important;
+  font-weight: 500 !important;
+  font-size: 34px !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.024em !important;
+  color: #0B4F45 !important;
+  margin: 0 0 20px !important;
+  max-width: 720px;
+  text-wrap: balance;
+}
+@media (max-width: 1023px) {
+  html body p.mgLegacyLine { font-size: 28px !important; }
+}
+@media (max-width: 767px) {
+  html body p.mgLegacyLine { font-size: 24px !important; margin-bottom: 16px !important; }
 }

@@ -20,31 +20,29 @@ const FacilityCarousel = ({ includeMore = false }: { includeMore?: boolean }) =>
   const rafRef = useRef<number>(0);
   const dragRef = useRef({ x: 0, scrollLeft: 0, active: false });
   const pausedUntilRef = useRef(0);
-  const maxScrollRef = useRef(0);
 
-  useEffect(() => {
-    const firstSet = setRef.current;
-    maxScrollRef.current = Math.max(0, firstSet?.scrollWidth ?? 0);
-  }, []);
+  const posRef = useRef(0);
+  const movedRef = useRef(false);
+
+  const setWidth = () => setRef.current?.offsetWidth ?? 0;
 
   const startAutoplay = useCallback(() => {
     cancelAnimationFrame(rafRef.current);
-    const scroll = () => {
+    const tick = () => {
       const el = viewportRef.current;
-      if (!dragRef.current.active && Date.now() > pausedUntilRef.current && el) {
-        const next = el.scrollLeft + 0.55;
-        if (next >= maxScrollRef.current) {
-          el.scrollLeft = 0;
-        } else {
-          el.scrollLeft = next;
-        }
+      const w = setWidth();
+      if (el && w > 0 && !dragRef.current.active && Date.now() > pausedUntilRef.current) {
+        posRef.current += 0.55;
+        if (posRef.current >= w) posRef.current -= w;
+        el.scrollLeft = posRef.current;
       }
-      rafRef.current = requestAnimationFrame(scroll);
+      rafRef.current = requestAnimationFrame(tick);
     };
-    rafRef.current = requestAnimationFrame(scroll);
+    rafRef.current = requestAnimationFrame(tick);
   }, []);
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     startAutoplay();
     return () => cancelAnimationFrame(rafRef.current);
   }, [startAutoplay]);
@@ -56,55 +54,80 @@ const FacilityCarousel = ({ includeMore = false }: { includeMore?: boolean }) =>
 
     trackEl.style.animation = 'none';
 
+    // Keep the loop seamless when the user scrolls past either end of the first set.
+    const wrap = () => {
+      const w = setWidth();
+      if (w <= 0) return;
+      if (el.scrollLeft >= w) el.scrollLeft -= w;
+      else if (el.scrollLeft <= 0 && dragRef.current.active) el.scrollLeft += w;
+      posRef.current = el.scrollLeft;
+    };
+
     const onDown = (e: MouseEvent | TouchEvent) => {
       dragRef.current.active = true;
+      movedRef.current = false;
       pausedUntilRef.current = Date.now() + 4000;
       const clientX = ('touches' in e ? e.touches[0] : e).clientX;
       dragRef.current.x = clientX;
       dragRef.current.scrollLeft = el.scrollLeft;
-      cancelAnimationFrame(rafRef.current);
     };
     const onMove = (e: MouseEvent | TouchEvent) => {
       if (!dragRef.current.active) return;
       const clientX = ('touches' in e ? e.touches[0] : e).clientX;
-      el.scrollLeft = dragRef.current.scrollLeft - (clientX - dragRef.current.x);
+      const dx = clientX - dragRef.current.x;
+      if (Math.abs(dx) > 5) movedRef.current = true;
+      el.scrollLeft = dragRef.current.scrollLeft - dx;
+      wrap();
+      pausedUntilRef.current = Date.now() + 4000;
     };
     const onUp = () => {
+      if (!dragRef.current.active) return;
       dragRef.current.active = false;
+      pausedUntilRef.current = Date.now() + 4000;
+      posRef.current = el.scrollLeft;
     };
-
+    // A drag must not also open the card that was under the pointer.
+    const onClick = (e: MouseEvent) => {
+      if (movedRef.current) {
+        e.preventDefault();
+        e.stopPropagation();
+        movedRef.current = false;
+      }
+    };
     const onWheel = (e: WheelEvent) => {
       // Horizontal trackpad/wheel scroll moves the carousel; vertical scroll
       // is left to the page.
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
         e.preventDefault();
         el.scrollLeft += e.deltaX;
+        if (el.scrollLeft <= 0) el.scrollLeft += setWidth();
+        wrap();
         pausedUntilRef.current = Date.now() + 4000;
       }
     };
+    const onDragStart = (e: Event) => e.preventDefault();
 
     el.addEventListener('mousedown', onDown as EventListener);
-    el.addEventListener('touchstart', onDown as EventListener, { passive: false });
-    el.addEventListener('mousemove', onMove as EventListener);
-    el.addEventListener('touchmove', onMove as EventListener, { passive: false });
-    el.addEventListener('mouseup', onUp);
+    el.addEventListener('touchstart', onDown as EventListener, { passive: true });
+    window.addEventListener('mousemove', onMove as EventListener);
+    el.addEventListener('touchmove', onMove as EventListener, { passive: true });
+    window.addEventListener('mouseup', onUp);
     el.addEventListener('touchend', onUp);
-    el.addEventListener('mouseleave', onUp);
+    el.addEventListener('touchcancel', onUp);
+    el.addEventListener('click', onClick, true);
     el.addEventListener('wheel', onWheel, { passive: false });
-    const onScroll = () => {
-      if (el.scrollLeft >= maxScrollRef.current) el.scrollLeft = 0;
-    };
-    el.addEventListener('scroll', onScroll);
+    el.addEventListener('dragstart', onDragStart);
     return () => {
       el.removeEventListener('mousedown', onDown as EventListener);
       el.removeEventListener('touchstart', onDown as EventListener);
-      el.removeEventListener('mousemove', onMove as EventListener);
+      window.removeEventListener('mousemove', onMove as EventListener);
       el.removeEventListener('touchmove', onMove as EventListener);
-      el.removeEventListener('mouseup', onUp);
+      window.removeEventListener('mouseup', onUp);
       el.removeEventListener('touchend', onUp);
-      el.removeEventListener('mouseleave', onUp);
+      el.removeEventListener('touchcancel', onUp);
+      el.removeEventListener('click', onClick, true);
       el.removeEventListener('wheel', onWheel);
-      el.removeEventListener('scroll', onScroll);
+      el.removeEventListener('dragstart', onDragStart);
     };
   }, []);
 
@@ -126,46 +149,49 @@ const FacilityCarousel = ({ includeMore = false }: { includeMore?: boolean }) =>
             display: 'block',
             padding: 0,
 boxSizing: 'border-box',
-            background: '#ffffff',
+            background: 'transparent',
             border: 'none',
             borderRadius: 16,
-            overflow: 'hidden',
+            overflow: 'clip',
+            isolation: 'isolate',
             color: '#16413A',
             transition: 'transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease',
           }}
         >
 <div
+  role="img"
+  aria-label={c.name}
   style={{
     position: 'relative',
+    display: 'block',
     width: '100%',
     height: 280,
-    minHeight: 280,
-    overflow: 'hidden',
-    flexShrink: 0,
     margin: 0,
     padding: 0,
-    lineHeight: 0,
-    background: 'transparent',
+    border: 0,
+    overflow: 'clip',
+    borderRadius: '16px 16px 0 0',
+    backgroundColor: '#0B8574',
   }}
 >
-  <Image
-    src={c.img}
-    alt={c.name}
-    fill
-    sizes="(max-width: 767px) 82vw, 400px"
-    draggable={false}
+  {/* The photo is drawn slightly larger than the box (6%) so any thin white
+      border inside an uploaded image is cropped away and the picture always
+      fills the top, left and right edges of the card. */}
+  <div
+    aria-hidden="true"
     style={{
       position: 'absolute',
       inset: 0,
-      width: '100%',
-      height: '100%',
-      objectFit: 'cover',
-      objectPosition: 'center',
-      display: 'block',
+      backgroundImage: `url(${c.img})`,
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundRepeat: 'no-repeat',
+      transform: 'scale(1.06)',
+      transformOrigin: 'center',
     }}
   />
 </div>
-          <div style={{ background: '#ffffff', padding: '18px 24px 20px' }}>
+          <div style={{ background: '#ffffff', padding: '18px 24px 20px', position: 'relative' }}>
             <span style={{ fontWeight: 600, fontSize: 21, lineHeight: 1.26, color: '#0B4F45' }}>{c.name}</span>
           </div>
         </Link>
@@ -216,7 +242,7 @@ boxSizing: 'border-box',
     <div
       className={styles.facilityMarqueeViewport}
       ref={viewportRef}
-      style={{ width: '100%', overflow: 'hidden', position: 'relative' }}
+      style={{ width: '100%', overflow: 'hidden', position: 'relative', cursor: 'grab', touchAction: 'pan-y', userSelect: 'none' }}
     >
       <div
         className={styles.facilityMarqueeTrack}
@@ -248,7 +274,7 @@ export default function HomeView() {
     <div className={styles.page}>
       {/* ===== HERO ===== */}
       <section id="top" style={{ position: 'relative', overflow: 'hidden', background: '#EAF6F3' }}>
-        <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+        <div className={styles.heroPhotoWrap} style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
           <Image
             src="/images/home-hero-doctors.webp"
             width={1600}
@@ -298,13 +324,14 @@ export default function HomeView() {
                 color: '#5A6A66',
                 marginBottom: 26,
               }}
+              className="mgLoad1"
             >
               <span>MGRH</span>
               <span style={{ opacity: 0.5 }}>/</span>
               <span style={{ color: '#5A6A66' }}>Mahabaleshwar</span>
             </div>
             <h1
-              className="siteBannerTitle"
+              className="siteBannerTitle mgLoad2"
               style={{
                 fontWeight: 500,
                 fontSize: 'clamp(44px, 4.6vw, 74px)',
@@ -317,11 +344,11 @@ export default function HomeView() {
             >
               Quality healthcare, provided free of charge.
             </h1>
-            <p style={{ fontSize: 'clamp(18px, 1.5vw, 24px)', lineHeight: 1.5, color: '#45605A', margin: '0 0 40px' }}>
+            <p className={`mgLoad3 ${styles.heroParagraph}`} style={{ fontSize: 'clamp(18px, 1.5vw, 24px)', lineHeight: 1.5, color: '#45605A', margin: '0 0 40px' }}>
               Comprehensive healthcare for the local and rural population and tourists, with consultations, diagnostic
               tests, medication and hospital stay provided free of charge under one roof.
             </p>
-            <div className={styles.heroActions} style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
+            <div className={`mgLoad4 ${styles.heroActions}`} style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
               <Link
                 href="/facilities"
                 className={`mgButton ${styles.heroPrimary}`}
@@ -609,8 +636,8 @@ export default function HomeView() {
                 </div>
               ))}
             </div>
-            <a href={HOSPITAL_TEL} className={`mgButton ${styles.reachPhone}`}>
-              <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#0A8E7B" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <a href={HOSPITAL_TEL} className={`mgButton ${styles.reachPhone}`} style={{ background: '#0A8E7B', color: '#ffffff' }}>
+              <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1Z" />
               </svg>
               {HOSPITAL_PHONE}
@@ -693,13 +720,7 @@ export default function HomeView() {
               <h2 data-support-heading style={{ fontWeight: 500, fontSize: 34, margin: 0, color: '#1F3A34' }}>
                 Support <span style={{ fontWeight: 700 }}>us</span>
               </h2>
-              <Link
-                href="/support"
-                data-support-eyebrow
-                style={{ marginLeft: 'auto', fontSize: 18.5, fontWeight: 700, color: '#0B6558' }}
-              >
-                Ways to help →
-              </Link>
+
             </div>
           </div>
           <p className={styles.supportIntro} style={{ margin: '0 0 32px', fontSize: 21, lineHeight: 1.6, color: '#45605A', maxWidth: 1000 }}>
@@ -713,7 +734,10 @@ export default function HomeView() {
                   className={styles.supportCard}
                   data-support-card
                   style={{
-                    display: 'block',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    height: '100%',
+                    boxSizing: 'border-box',
                     background: SUPPORT_CARD_BACKGROUNDS[i % SUPPORT_CARD_BACKGROUNDS.length],
                     border: '1px solid rgba(6,80,68,0.08)',
                     borderLeft: `6px solid ${sp.accent}`,
@@ -725,7 +749,7 @@ export default function HomeView() {
                 >
                   <h3 style={{ fontWeight: 600, fontSize: 24, lineHeight: 1.22, margin: '0 0 10px', color: '#0B4F45' }}>{sp.title}</h3>
                   <p style={{ margin: '0 0 18px', fontSize: 18.5, lineHeight: 1.56, color: '#4E5F5A' }}>{sp.desc}</p>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, fontSize: 18, fontWeight: 700, color: '#0B6558' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, fontSize: 18, fontWeight: 700, color: '#0B6558', marginTop: 'auto' }}>
                     {sp.cta}
                     <svg data-support-icon width={17} height={17} viewBox="0 0 24 24" fill="none" stroke="#0B6558" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
                       <path d="M5 12h13M12 5.5l6.5 6.5L12 18.5" />

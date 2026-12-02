@@ -68,8 +68,8 @@ export const centres: Centre[] = [
     img: '/images/home-casualty-critical-care.webp',
   },
   { name: 'Surgery', anchor: 'surgery', img: '/images/photo-ot-banner.webp' },
-  { name: 'Maternity & Child Care', anchor: 'mother', img: '/images/maternity-ward.webp' },
-  { name: 'Diagnostics', anchor: 'diagnostics', img: '/images/photo-pathology.webp' },
+  { name: 'Maternity & Child Care', anchor: 'mother', img: '/images/home-facility-maternity.webp' },
+  { name: 'Diagnostics', anchor: 'diagnostics', img: '/images/home-facility-diagnostics.webp' },
   { name: 'Wards & Support Facilities', anchor: 'wards', img: '/images/photo-corridor.webp' },
 ];
 
