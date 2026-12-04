@@ -46,7 +46,7 @@ export default function GlobalReveal() {
         el.classList.add('visible');
         return;
       }
-      el.style.setProperty('--mg-reveal-delay', `${Math.min(index, 5) * 45}ms`);
+      el.style.setProperty('--mg-reveal-delay', `${Math.min(index, 5) * 80}ms`);
       el.classList.add('will-animate');
       io.observe(el);
     });

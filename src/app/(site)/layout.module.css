@@ -94,7 +94,7 @@
     gap: 34px !important;
   }
   .footerInner {
-    padding-top: 96px !important;
+    padding-top: 56px !important;
   }
   .footerLink {
     display: flex !important;
@@ -155,7 +155,14 @@
     height: 55px !important;
   }
   .footerInner {
-    padding-top: 88px !important;
+    padding-top: 44px !important;
+  }
+  .footerLogo {
+    width: 100px !important;
+  }
+  .footerCredit {
+    order: 3;
+    flex-basis: 100%;
   }
   .footerBanner {
     padding: 18px 18px !important;
@@ -314,4 +321,20 @@
   .bandMarquee {
     animation: none !important;
   }
+}
+
+/* Footer credit line */
+.footerCredit {
+  white-space: nowrap;
+}
+.footerCreditLink {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.footerCreditLink:hover,
+.footerCreditLink:focus-visible {
+  text-decoration: underline;
+  color: #ffffff;
 }

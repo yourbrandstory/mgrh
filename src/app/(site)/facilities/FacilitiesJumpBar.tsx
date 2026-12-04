@@ -123,7 +123,7 @@ export default function FacilitiesJumpBar({ jumps }: { jumps: FacilitiesJump[] }
               color: '#7A8C87',
             }}
           >
-            Jump to a section
+            Menu
           </span>
           <div
             ref={pillsRef}

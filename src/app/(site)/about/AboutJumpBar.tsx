@@ -123,7 +123,7 @@ export default function AboutJumpBar() {
             color: '#7A8C87',
           }}
         >
-          Jump to a section
+          Menu
         </span>
         <div className={styles.jumpLinks} style={{ flex: 1, minWidth: 0, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {aboutSections.map((section) => {

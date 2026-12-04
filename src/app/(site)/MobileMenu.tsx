@@ -22,7 +22,7 @@ type FabItem = {
 
 const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
   '/about': {
-    title: 'On this page',
+    title: 'Menu',
     items: [
       { label: 'Who We Are', href: '/about#who' },
       { label: 'Our History', href: '/about#history' },
@@ -33,7 +33,7 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
     ],
   },
   '/facilities': {
-    title: 'On this page',
+    title: 'Menu',
     items: [
       { label: 'Emergency & Critical Care', href: '/facilities#emergency' },
       { label: 'Consultation & Clinics', href: '/facilities#consult' },
@@ -46,7 +46,7 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
     ],
   },
   '/doctors': {
-    title: 'Quick links',
+    title: 'Menu',
     items: [
       { label: 'Our Medical Team', href: '/doctors#team' },
       { label: 'Call the hospital', href: HOSPITAL_TEL, icon: phoneIcon },
@@ -54,7 +54,7 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
     ],
   },
   '/programmes': {
-    title: 'On this page',
+    title: 'Menu',
     items: [
       { label: 'Programmes and Community Service', href: '/programmes#programmes' },
       { label: 'Mother & Child Health', href: '/programmes#grp-mother-child-health' },
@@ -66,7 +66,7 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
     ],
   },
   '/support': {
-    title: 'On this page',
+    title: 'Menu',
     items: [
       { label: 'Why We Need You', href: '/support#why' },
       { label: 'Make A Donation', href: '/support#donate' },
@@ -76,7 +76,7 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
     ],
   },
   '/contact': {
-    title: 'On this page',
+    title: 'Menu',
     items: [
       { label: 'Reach the Hospital', href: '/contact#reach' },
       { label: 'Finding Us', href: '/contact#finding-us' },

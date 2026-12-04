@@ -81,7 +81,6 @@ export default function AboutTimeline() {
   const tlHeight = `${Math.round(tl.shift) + (tl.vh || 900)}px`;
   const tlStickyTop = `${headerH + barH}px`;
   const tlStickyH = `calc(100vh - ${headerH + barH}px)`;
-  const tlCardMax = `${Math.max(180, (tl.viewH || 520) - 24)}px`;
   const tlImgH = `${Math.max(0, Math.min(150, (tl.viewH || 520) - 250))}px`;
   const tlTransform = `translate3d(${(-tl.p * tl.shift).toFixed(1)}px, 0, 0)`;
   const tlPct = `${Math.max(3, Math.round(tl.p * 100))}%`;
@@ -156,13 +155,17 @@ export default function AboutTimeline() {
             >
               {historyItems.map((item, i) => {
                 const lift = current === i ? 'translateY(-8px) scale(1.02)' : 'none';
+                // Long entries get a wider card and a shorter photo so the full text always fits.
+                const long = item.text.length > 140;
+                const cardImgH = long
+                  ? `${Math.max(0, Math.min(120, (tl.viewH || 520) - 340))}px`
+                  : tlImgH;
                 return (
                   <div
                     key={item.year}
                     style={{
                       flex: 'none',
-                      width: 360,
-                      maxHeight: tlCardMax,
+                      width: long ? 440 : 360,
                       overflow: 'hidden',
                       alignSelf: 'center',
                       margin: roomy ? (i % 2 === 0 ? '20px 0 0' : '0 0 20px') : '0',
@@ -180,7 +183,7 @@ export default function AboutTimeline() {
                         style={{
                           borderRadius: 14,
                           backgroundColor: '#EEF3F1',
-                          height: tlImgH,
+                          height: cardImgH,
                           backgroundImage: `url("${item.img}")`,
                           backgroundSize: 'cover',
                           backgroundPosition: 'center',

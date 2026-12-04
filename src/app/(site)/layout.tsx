@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { navItems, settings } from '@/data/siteContent';
-import FooterCurve from './FooterCurve';
 import GlobalReveal from './GlobalReveal';
 import HashAnchorFix from './HashAnchorFix';
+import LoadingScreen from './LoadingScreen';
+import SmoothScroll from './SmoothScroll';
 import styles from './layout.module.css';
 import MobileMenu from './MobileMenu';
 import SiteChrome from './SiteChrome';
@@ -13,16 +14,25 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <div style={{ fontFamily: FONT, color: INK, background: '#FFFFFF', minHeight: '100vh' }}>
+      <LoadingScreen />
       <SiteChrome hospitalName={settings.hospital_name} />
 
       <main>{children}</main>
 
       <footer style={{ position: 'relative', background: FOOTER_GRADIENT, color: FOOTER_COLOR }}>
-        <FooterCurve />
-        <div className={styles.footerInner} style={{ position: 'relative', zIndex: 2, maxWidth: 1800, margin: '0 auto', padding: '118px var(--page-pad) 0' }}>
+        <div className={styles.footerInner} style={{ position: 'relative', zIndex: 2, maxWidth: 1800, margin: '0 auto', padding: '72px var(--page-pad) 0' }}>
           <div className={styles.footerGrid} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 44, paddingBottom: 44 }}>
             <div>
-              <div style={{ fontWeight: 700, fontSize: 26, lineHeight: 1.25, color: '#FFFFFF', marginBottom: 12 }}>{settings.hospital_name}</div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/mgrh-logo-white.webp"
+                alt={settings.hospital_name}
+                className={styles.footerLogo}
+                width={120}
+                height={114}
+                loading="lazy"
+                style={{ display: 'block', width: 120, height: 'auto', marginBottom: 20 }}
+              />
               <p style={{ margin: '0 0 18px 0', fontSize: '18.5px', lineHeight: 1.6, color: '#EAF7F4', maxWidth: 420 }}>{settings.footer_description}</p>
               <p style={{ margin: 0, fontSize: '18.5px', lineHeight: 1.6, color: '#EAF7F4' }}>{settings.footer_free_note}</p>
             </div>
@@ -50,6 +60,17 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
           <div style={{ borderTop: `1px solid rgba(255, 255, 255, 0.3)`, padding: '20px 0 26px', display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', fontSize: 17, color: '#D3EDE8' }}>
             <span>© {new Date().getFullYear()} {settings.hospital_name}, {settings.town}</span>
+            <span className={styles.footerCredit}>
+              Made with <span aria-label="love" role="img">❤️</span> by{' '}
+              <a
+                href="https://www.yourbrandsstory.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.footerCreditLink}
+              >
+                Your Brand&rsquo;s Story
+              </a>
+            </span>
             <a href={`mailto:${settings.email}`} className={styles.footerMail} style={{ color: '#D3EDE8', textDecoration: 'none' }}>{settings.email}</a>
           </div>
         </div>
@@ -58,6 +79,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <MobileMenu />
       <GlobalReveal />
       <HashAnchorFix />
+      <SmoothScroll />
     </div>
   );
 }
