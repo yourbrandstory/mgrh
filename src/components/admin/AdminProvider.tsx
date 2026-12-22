@@ -25,10 +25,9 @@ import {
   updateOrder,
   updateSupportFields,
 } from '@/lib/admin/store';
-import { clearAdminSession, readAdminSession, writeAdminSession } from '@/lib/admin/session';
+import { createClient } from '@/lib/supabase/client';
 import type {
   AdminDb,
-  AdminRole,
   CategoryRecord,
   Collection,
   DoctorRecord,
@@ -46,7 +45,7 @@ interface AdminContextValue {
   user: SessionUser | null;
   db: AdminDb;
   refresh: () => Promise<void>;
-  login: (name: string, role: AdminRole) => Promise<SessionUser>;
+  login: (email: string, password: string) => Promise<SessionUser>;
   logout: () => Promise<void>;
   toast: (message: string, kind?: 'err' | '', options?: { undo?: () => void | Promise<void> }) => void;
   confirm: (options: ConfirmOptions) => Promise<boolean>;
@@ -152,12 +151,17 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
     let active = true;
     (async () => {
       try {
-        const sessionUser = readAdminSession();
-        if (!active) return;
-        setUser(sessionUser);
-        if (sessionUser) {
+        const response = await fetch('/api/admin/session', { cache: 'no-store' });
+        if (response.ok) {
+          const payload = (await response.json()) as { user: SessionUser };
           const next = await loadAll();
-          if (active) setDb(next);
+          if (active) {
+            setUser(payload.user);
+            setDb(next);
+          }
+        } else if (response.status !== 401 && response.status !== 403) {
+          const payload = (await response.json().catch(() => ({}))) as { error?: string };
+          throw new Error(payload.error || 'Could not verify the admin session.');
         }
       } catch (error) {
         console.error('MGRH admin could not load content.', error);
@@ -173,21 +177,36 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const login = useCallback(async (name: string, role: AdminRole) => {
-    const sessionUser: SessionUser = { name: name.trim() || 'Hospital staff', role };
-    writeAdminSession(sessionUser);
-    setUser(sessionUser);
+  const login = useCallback(async (email: string, password: string) => {
+    const client = createClient();
+    const { error: signInError } = await client.auth.signInWithPassword({ email, password });
+    if (signInError) throw new Error(signInError.message);
+
     try {
+      const response = await fetch('/api/admin/session', { cache: 'no-store' });
+      const payload = (await response.json().catch(() => ({}))) as {
+        user?: SessionUser;
+        error?: string;
+      };
+      if (!response.ok || !payload.user) {
+        throw new Error(payload.error || 'This account does not have admin access.');
+      }
       const next = await loadAll();
+      setUser(payload.user);
       setDb(next);
+      return payload.user;
     } catch (error) {
-      console.error('MGRH admin could not load content.', error);
+      const { error: signOutError } = await client.auth.signOut();
+      if (signOutError) {
+        throw new Error(`${messageOf(error)} Sign-out failed: ${signOutError.message}`);
+      }
+      throw error;
     }
-    return sessionUser;
   }, []);
 
   const logout = useCallback(async () => {
-    clearAdminSession();
+    const { error } = await createClient().auth.signOut();
+    if (error) throw new Error(error.message);
     setUser(null);
     setDb(EMPTY_DB);
   }, []);

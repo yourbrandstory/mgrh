@@ -68,7 +68,7 @@ p{margin:0}
 /* toolbar + rows */
 .tb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .tb .grow{flex:1 1 220px;min-width:0}
-input[type=text],input[type=date],input[type=search],select,textarea{width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=search],select,textarea{width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px}
 textarea{resize:vertical;min-height:96px;line-height:1.5}
 input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 28%,transparent)}
 .tb select{width:auto;min-width:170px}

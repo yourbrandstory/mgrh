@@ -50,8 +50,15 @@ export default function Sidebar() {
           className="btn sm"
           type="button"
           onClick={async () => {
-            await admin.logout();
-            router.replace('/admin/login');
+            try {
+              await admin.logout();
+              router.replace('/admin/login');
+            } catch (error) {
+              admin.toast(
+                error instanceof Error ? error.message : 'Could not sign out. Please try again.',
+                'err',
+              );
+            }
           }}
         >
           <Icon name="out" size={16} /> Sign out

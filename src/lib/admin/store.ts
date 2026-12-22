@@ -1,7 +1,6 @@
 'use client';
 
 import { SUPABASE_URL } from '@/lib/supabase/env';
-import { adminRequestHeaders } from './session';
 import type {
   AdminDb,
   CategoryRecord,
@@ -36,7 +35,7 @@ async function adminRequest(path: string, init: RequestInit): Promise<Record<str
   const response = await fetch(path, {
     ...init,
     cache: 'no-store',
-    headers: { ...adminRequestHeaders(), ...(init.headers as Record<string, string> | undefined) },
+    headers: { 'content-type': 'application/json', ...(init.headers as Record<string, string> | undefined) },
   });
   const text = await response.text();
   let payload: any = null;
@@ -83,7 +82,7 @@ function normalizeCrop(crop: any) {
 export async function loadAll(): Promise<AdminDb> {
   // Admin reads go through a service-role route: the anon key cannot see
   // draft/hidden rows, which the admin screens must list so they can be restored.
-  const response = await fetch('/api/admin/data', { headers: adminRequestHeaders(), cache: 'no-store' });
+  const response = await fetch('/api/admin/data', { cache: 'no-store' });
   if (!response.ok) {
     const body = (await response.json().catch(() => ({}))) as { error?: string };
     throw new Error(body.error || 'Could not load the admin content.');

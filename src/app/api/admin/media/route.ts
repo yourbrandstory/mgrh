@@ -2,10 +2,9 @@ import { NextResponse } from 'next/server';
 import { createServiceSupabase } from '@/lib/supabase/server';
 import {
   HttpError,
-  actorFromRequest,
   errorResponse,
+  getAdminActor,
   logActivity,
-  service,
 } from '@/lib/admin/server-api';
 
 const PRESETS = new Set(['doctor', 'facility', 'event', 'gallery']);
@@ -13,7 +12,7 @@ const MAX_BYTES = 2 * 1024 * 1024;
 
 export async function POST(request: Request) {
   try {
-    const actor = actorFromRequest(request);
+    const actor = await getAdminActor();
     const body = (await request.json()) as Record<string, unknown>;
     const dataUrl = typeof body.dataUrl === 'string' ? body.dataUrl : '';
     const preset = typeof body.preset === 'string' ? body.preset : '';

@@ -2,11 +2,12 @@ import { NextResponse } from 'next/server';
 import {
   COLLECTION_TABLE,
   HttpError,
-  actorFromRequest,
+  assertStatusTransition,
   asCollection,
   asId,
   asStatus,
   errorResponse,
+  getAdminActor,
   insertOrUpsert,
   logActivity,
   revalidateSite,
@@ -124,7 +125,7 @@ async function replaceImages(
 
 export async function POST(request: Request) {
   try {
-    const actor = actorFromRequest(request);
+    const actor = await getAdminActor();
     const body = (await request.json()) as Record<string, unknown>;
     const collection = asCollection(body.collection);
     const source = body.record;
@@ -139,11 +140,12 @@ export async function POST(request: Request) {
 
     const existing = await service()
       .from(COLLECTION_TABLE[collection])
-      .select('id')
+      .select('id, status')
       .eq('id', id)
       .maybeSingle();
     if (existing.error) throw new HttpError(400, existing.error.message);
 
+    await assertStatusTransition(actor, existing.data?.status, row.status);
     await insertOrUpsert(COLLECTION_TABLE[collection], row, actor);
     await replaceImages(collection, id, body.images);
     await logActivity(
@@ -162,7 +164,7 @@ export async function POST(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
-    const actor = actorFromRequest(request);
+    const actor = await getAdminActor();
     const body = (await request.json()) as Record<string, unknown>;
     const collection = asCollection(body.collection);
     const table = COLLECTION_TABLE[collection];
@@ -179,6 +181,14 @@ export async function PATCH(request: Request) {
 
     const id = asId(body.id);
     const status = asStatus(body.status);
+    const { data: current, error: readError } = await service()
+      .from(table)
+      .select('status')
+      .eq('id', id)
+      .maybeSingle();
+    if (readError) throw new HttpError(400, readError.message);
+    if (!current) throw new HttpError(404, 'That record no longer exists.');
+    await assertStatusTransition(actor, current.status, status);
     await updateById(table, id, { status }, actor);
     const title =
       typeof body.name === 'string' && body.name.trim()
@@ -194,7 +204,7 @@ export async function PATCH(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
-    const actor = actorFromRequest(request);
+    const actor = await getAdminActor();
     requireAdmin(actor);
     const url = new URL(request.url);
     const collection = asCollection(url.searchParams.get('collection'));
