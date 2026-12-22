@@ -29,6 +29,7 @@ export async function POST(request: Request) {
     const extension = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
     const fileName = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${extension}`;
     const path = `cms/${preset}/${fileName}`;
+    const storedPreset = preset === 'gallery' ? 'event' : preset;
     const client = createServiceSupabase();
 
     const upload = await client.storage.from('media').upload(path, new Blob([bytes], { type: mime }), {
@@ -51,7 +52,7 @@ export async function POST(request: Request) {
       height,
       size_bytes: bytes.length,
       mime_type: mime,
-      preset,
+      preset: storedPreset,
       crop,
       uploaded_by: null,
     });

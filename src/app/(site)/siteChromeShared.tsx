@@ -99,6 +99,7 @@ export const NAV_LINKS = [
   { label: 'Facilities', href: '/facilities' },
   { label: 'Doctors', href: '/doctors' },
   { label: 'Programmes', href: '/programmes' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Support Us', href: '/support' },
   { label: 'Contact', href: '/contact' },
 ];

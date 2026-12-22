@@ -1,9 +1,9 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useAdmin } from '@/components/admin/AdminProvider';
-import { Mark } from '@/components/admin/Icon';
 
 export default function AdminLoginPage() {
   const admin = useAdmin();
@@ -32,9 +32,14 @@ export default function AdminLoginPage() {
     <div className="login">
       <form className="lcard" id="loginF" onSubmit={submit}>
         <div className="brandrow">
-          <div className="mark">
-            <Mark />
-          </div>
+          <Image
+            src="/images/mgrh-logo-tight.webp"
+            alt="Morarji Gokuldas Rural Hospital"
+            width={186}
+            height={188}
+            style={{ height: 48, width: 'auto', objectFit: 'contain' }}
+            priority
+          />
           <div>
             <b style={{ fontSize: 18 }}>Morarji Gokuldas Rural Hospital</b>
             <small>Website content admin</small>

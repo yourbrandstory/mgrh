@@ -248,6 +248,11 @@ export function revalidateSite(): void {
   }
 }
 
+export function revalidateGallery(): void {
+  revalidatePath('/gallery');
+  revalidateTag('gallery', { expire: 0 });
+}
+
 export function errorResponse(error: unknown): NextResponse {
   if (error instanceof HttpError) {
     return NextResponse.json({ error: error.message }, { status: error.status });

@@ -8,6 +8,7 @@ import Icon, { Mark, type IconName } from './Icon';
 const NAV: [string, IconName, string][] = [
   ['doctors', 'doc', 'Doctors'],
   ['facilities', 'fac', 'Facilities'],
+  ['gallery', 'img', 'Gallery'],
   ['events', 'ev', 'Events'],
 ];
 

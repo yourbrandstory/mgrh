@@ -192,6 +192,7 @@ export const navItems: NavItem[] = [
   { label: 'Doctors', href: '/doctors' },
   { label: 'Programmes', href: '/programmes' },
   { label: 'Events', href: '/events' },
+  { label: 'Gallery', href: '/gallery' },
   { label: 'Support Us', href: '/support' },
   { label: 'Contact', href: '/contact' },
 ];
