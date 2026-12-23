@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { errorMessage, useAdmin } from './AdminProvider';
 import Icon from './Icon';
+import { usePointerReorder } from './usePointerReorder';
 import type { CategoryRecord, ManageKey, SupportRecord } from '@/lib/admin/types';
 
 interface Field {
@@ -70,6 +71,20 @@ export default function ListManager({ manage }: { manage: ManageKey }) {
   const config = CONFIG[manage];
   const list = admin.listFor(manage) as (CategoryRecord | SupportRecord)[];
   const [focusId, setFocusId] = useState<string | null>(null);
+  const rowsRef = useRef<HTMLDivElement>(null);
+  const canReorder = manage === 'support' || admin.user?.role === 'Admin';
+
+  const dnd = usePointerReorder({
+    enabled: canReorder && list.length > 1,
+    containerRef: rowsRef,
+    onReorder: async (fromId, toId) => {
+      try {
+        await admin.reorderManage(manage, fromId, toId);
+      } catch (failure) {
+        admin.toast(errorMessage(failure), 'err');
+      }
+    },
+  });
 
   useEffect(() => {
     if (!focusId) return;
@@ -148,9 +163,14 @@ export default function ListManager({ manage }: { manage: ManageKey }) {
       <div className="note info" style={{ marginBottom: 14 }}>
         {config.p}
       </div>
-      <div className="rows">
-        {list.map((record, index) => (
-          <div className="lrow" key={record.id} data-id={record.id}>
+      <div className="rows" ref={rowsRef}>
+        {list.map((record) => (
+          <div
+            className={`lrow${dnd.dragId === record.id ? ' dragging' : ''}${dnd.overId === record.id ? ' over' : ''}`}
+            key={record.id}
+            data-id={record.id}
+            data-reorder-id={record.id}
+          >
             <div className="lfields">
               {config.fields.map((field) => {
                 const id = `${manage}-${record.id}-${field.key}`;
@@ -178,24 +198,17 @@ export default function ListManager({ manage }: { manage: ManageKey }) {
               })}
             </div>
             <div className="rctl">
-              <button
-                className="ibtn"
-                type="button"
-                aria-label="Move up"
-                disabled={!index}
-                onClick={() => void admin.moveManage(manage, record.id, -1)}
-              >
-                <Icon name="up" size={17} />
-              </button>
-              <button
-                className="ibtn"
-                type="button"
-                aria-label="Move down"
-                disabled={index >= list.length - 1}
-                onClick={() => void admin.moveManage(manage, record.id, 1)}
-              >
-                <Icon name="down" size={17} />
-              </button>
+              {canReorder ? (
+                <button
+                  className="grip"
+                  type="button"
+                  aria-label={`Drag to reorder ${labelOf(record)}`}
+                  title="Drag to reorder"
+                  {...dnd.handleProps(record.id)}
+                >
+                  <Icon name="drag" size={18} />
+                </button>
+              ) : null}
               {admin.user?.role === 'Admin' ? (
                 <button
                   className="ibtn"

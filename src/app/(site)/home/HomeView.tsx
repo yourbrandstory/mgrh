@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import SupportUsReveal from '@/components/SupportUsReveal';
 import { centres, glance, support } from './data';
 import { HOSPITAL_PHONE, HOSPITAL_TEL } from '../siteChromeShared';
+import WhatsAppButton from '../WhatsAppButton';
 import styles from './home.module.css';
 
 const MAX_W = 1800;
@@ -584,7 +585,7 @@ export default function HomeView() {
               The Emergency and Casualty department provides essential facilities for effective and timely care. The hospital
               provides emergency care, intensive care and modern operation theatre facilities.
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
               <a
                 href={HOSPITAL_TEL}
                 className={`mgButton ${styles.emergencyCall}`}
@@ -592,6 +593,7 @@ export default function HomeView() {
               >
                 {HOSPITAL_PHONE}
               </a>
+              <WhatsAppButton />
             </div>
           </div>
           <div className={styles.infoCard} style={{ background: '#ffffff', border: '1px solid #DCEBE7', borderRadius: 18, padding: '42px 44px' }}>
@@ -636,12 +638,15 @@ export default function HomeView() {
                 </div>
               ))}
             </div>
-            <a href={HOSPITAL_TEL} className={`mgButton ${styles.reachPhone}`} style={{ background: '#0A8E7B', color: '#ffffff' }}>
-              <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1Z" />
-              </svg>
-              {HOSPITAL_PHONE}
-            </a>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
+              <a href={HOSPITAL_TEL} className={`mgButton ${styles.reachPhone}`} style={{ background: '#0A8E7B', color: '#ffffff' }}>
+                <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1Z" />
+                </svg>
+                {HOSPITAL_PHONE}
+              </a>
+              <WhatsAppButton />
+            </div>
           </div>
         </div>
       </section>

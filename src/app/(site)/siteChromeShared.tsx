@@ -2,7 +2,7 @@ import { aboutSections } from './about/data';
 import { fallbackGroups } from './facilities/data';
 import { programmeGroups } from './programmes/data';
 
-export const FONT = `var(--font-dm-sans), 'DM Sans', sans-serif`;
+export const FONT = `var(--font-dm-sans), 'DM Sans', 'Noto Sans Devanagari', sans-serif`;
 
 export const BAND_BG = '#2AA5AE';
 export const BAND_COLOR = '#E4F5F6';
@@ -18,6 +18,9 @@ export const HOSPITAL_TEL = 'tel:+912168260247';
 
 export const CONTACT_PERSON_PHONE = '+91 82088 61336';
 export const CONTACT_PERSON_TEL = 'tel:+918208861336';
+
+export const WHATSAPP_URL =
+  'https://wa.me/918208861336?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Morarji%20Gokuldas%20Rural%20Hospital.';
 
 export const EMERGENCY_HELPLINE = HOSPITAL_PHONE;
 export const EMERGENCY_HELPLINE_HREF = HOSPITAL_TEL;

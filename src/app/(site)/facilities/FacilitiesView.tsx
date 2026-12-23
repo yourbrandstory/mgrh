@@ -2,6 +2,7 @@ import Image from 'next/image';
 import type { CSSProperties } from 'react';
 import { fallbackGroups, type FacilityGroup, type FacilityShot } from './data';
 import { HOSPITAL_PHONE, HOSPITAL_TEL } from '../siteChromeShared';
+import WhatsAppButton from '../WhatsAppButton';
 import styles from './facilities.module.css';
 import FacilitiesBackToTop from './FacilitiesBackToTop';
 import FacilitiesJumpBar, { type FacilitiesJump } from './FacilitiesJumpBar';
@@ -86,12 +87,13 @@ function ShotCarousel({ shots, slot }: { shots: FacilityShot[]; slot: string }) 
   const visibleShots = shots.filter((shot) => shot.src);
   if (!visibleShots.length) return null;
 
-  const hasMany = visibleShots.length > 3;
+  const hasMany = visibleShots.length >= 3;
   const stripShots = visibleShots.slice(0, 4);
+  const loopedShots = hasMany && stripShots.length === 3 ? [...stripShots, ...stripShots] : stripShots;
   const columnCount = visibleShots.length >= 3 ? 3 : visibleShots.length;
-  const frame = (shot: FacilityShot, clone: boolean) => (
+  const frame = (shot: FacilityShot, clone: boolean, idx: number) => (
     <div
-      key={`${shot.id}-${clone ? 'clone' : 'main'}`}
+      key={`${shot.id}-${clone ? 'clone' : 'main'}-${idx}`}
       className={styles.shotFrame}
       style={{ '--shot-width': shot.width } as CSSProperties}
       aria-hidden={clone ? true : undefined}
@@ -109,10 +111,10 @@ function ShotCarousel({ shots, slot }: { shots: FacilityShot[]; slot: string }) 
 
   return (
     <div className={`${styles.shotSetWrap} ${hasMany ? styles.hasMany : ''}`}>
-      <div className={styles.shotGrid} style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}>{visibleShots.slice(0, 3).map((shot) => frame(shot, false))}</div>
+      <div className={styles.shotGrid} style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}>{visibleShots.slice(0, 3).map((shot, idx) => frame(shot, false, idx))}</div>
       <DragMarquee className={styles.shotMarquee} trackClassName={styles.shotTrack}>
-        <div className={styles.shotSet}>{stripShots.map((shot) => frame(shot, false))}</div>
-        <div className={styles.shotSet} aria-hidden="true">{stripShots.map((shot) => frame(shot, true))}</div>
+        <div className={styles.shotSet}>{loopedShots.map((shot, idx) => frame(shot, false, idx))}</div>
+        <div className={styles.shotSet} aria-hidden="true">{loopedShots.map((shot, idx) => frame(shot, true, idx))}</div>
       </DragMarquee>
     </div>
   );
@@ -303,13 +305,16 @@ export default function FacilitiesView({
               tests the doctor orders, and share details of government health care schemes you may be eligible for.
             </p>
           </div>
-          <a
-            href={HOSPITAL_TEL}
-            className={`mgButton ${styles.callBtn}`}
-            style={{ background: '#ffffff', color: '#0B6558' }}
-          >
-            {HOSPITAL_PHONE}
-          </a>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+            <a
+              href={HOSPITAL_TEL}
+              className={`mgButton ${styles.callBtn}`}
+              style={{ background: '#ffffff', color: '#0B6558' }}
+            >
+              {HOSPITAL_PHONE}
+            </a>
+            <WhatsAppButton variant="light" className={styles.callBtn} />
+          </div>
         </div>
       </section>
 

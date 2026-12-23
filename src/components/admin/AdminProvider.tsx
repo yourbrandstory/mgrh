@@ -71,6 +71,7 @@ interface AdminContextValue {
   removeManage: (key: ManageKey, record: CategoryRecord | SupportRecord) => Promise<void>;
   restoreManage: (key: ManageKey, record: CategoryRecord | SupportRecord) => Promise<void>;
   moveManage: (key: ManageKey, id: string, direction: -1 | 1) => Promise<void>;
+  reorderManage: (key: ManageKey, fromId: string, toId: string) => Promise<void>;
 }
 
 const EMPTY_DB: AdminDb = {
@@ -301,10 +302,17 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
       if (from < 0 || to < 0 || from === to) return;
       const [moved] = list.splice(from, 1);
       list.splice(to, 0, moved);
-      await updateOrder(collection, list);
-      await refresh();
+      const previous = db;
+      setDb((current) => ({ ...current, [collection]: list }));
+      try {
+        await updateOrder(collection, list);
+        await refresh();
+      } catch (failure) {
+        setDb(previous);
+        throw failure;
+      }
     },
-    [orderedFor, refresh],
+    [db, orderedFor, refresh],
   );
 
   const listFor = useCallback(
@@ -394,6 +402,37 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
     [listFor, refresh],
   );
 
+  const reorderManage = useCallback(
+    async (key: ManageKey, fromId: string, toId: string) => {
+      const list = [...listFor(key)];
+      const from = list.findIndex((item) => item.id === fromId);
+      const to = list.findIndex((item) => item.id === toId);
+      if (from < 0 || to < 0 || from === to) return;
+      const [moved] = list.splice(from, 1);
+      list.splice(to, 0, moved);
+      const previous = db;
+      setDb((current) =>
+        key === 'support'
+          ? { ...current, support: list as SupportRecord[] }
+          : {
+              ...current,
+              categories: {
+                ...current.categories,
+                [categoryKind(key)]: list as CategoryRecord[],
+              },
+            },
+      );
+      try {
+        await updateOrder(key, list);
+        await refresh();
+      } catch (failure) {
+        setDb(previous);
+        throw failure;
+      }
+    },
+    [db, listFor, refresh],
+  );
+
   const value = useMemo<AdminContextValue>(
     () => ({
       ready,
@@ -418,6 +457,7 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
       removeManage,
       restoreManage,
       moveManage,
+      reorderManage,
     }),
     [
       ready,
@@ -442,6 +482,7 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
       removeManage,
       restoreManage,
       moveManage,
+      reorderManage,
     ],
   );
 

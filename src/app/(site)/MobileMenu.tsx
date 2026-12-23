@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import EmergencyPopup from './EmergencyPopup';
 import { openEmergencyPopup } from './emergencyEvent';
+import { useLanguage } from './LanguageProvider';
 import styles from './layout.module.css';
 import {
   CONTACT_PERSON_TEL,
@@ -89,6 +90,7 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
 
 export default function MobileMenu() {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -158,7 +160,7 @@ export default function MobileMenu() {
             openEmergencyPopup();
           }}
         >
-          {item.icon} {item.label}
+          {item.icon} {t.emergency}
         </button>
       );
     }
@@ -178,7 +180,7 @@ export default function MobileMenu() {
       <div className={styles.mobileFab}>
         {mobileMenuOpen ? (
           <div className={styles.mobileFabPanel} id="site-floating-menu" ref={panelRef}>
-            <div className={styles.mobileFabGroupTitle}>{items.title}</div>
+            <div className={styles.mobileFabGroupTitle}>{t.menu}</div>
             {items.items.map(renderItem)}
           </div>
         ) : null}

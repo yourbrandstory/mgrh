@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   addGalleryCategory,
   deleteGalleryCategory,
@@ -21,6 +21,7 @@ import { PH } from './ImageEditor';
 import PageHead from './PageHead';
 import Tabs from './Tabs';
 import { errorMessage, useAdmin } from './AdminProvider';
+import { usePointerReorder } from './usePointerReorder';
 
 type PhotoDraft = Omit<GalleryPhotoRecord, 'id'> & { id: string | null };
 type GalleryTab = 'photos' | 'categories';
@@ -52,8 +53,8 @@ export default function GalleryAdmin({ initialTab }: { initialTab: string }) {
   const [categoryName, setCategoryName] = useState('');
   const [editingCategory, setEditingCategory] = useState<{ id: string; name: string } | null>(null);
   const [savingCategory, setSavingCategory] = useState(false);
-  const [draggedPhotoId, setDraggedPhotoId] = useState<string | null>(null);
-  const [draggedCategoryId, setDraggedCategoryId] = useState<string | null>(null);
+  const photoGridRef = useRef<HTMLDivElement>(null);
+  const categoryListRef = useRef<HTMLDivElement>(null);
   const isAdmin = admin.user?.role === 'Admin';
 
   const refresh = useCallback(async () => {
@@ -84,37 +85,61 @@ export default function GalleryAdmin({ initialTab }: { initialTab: string }) {
 
   const showError = (failure: unknown) => admin.toast(errorMessage(failure), 'err');
 
-  const reorderPhotos = async (ordered: GalleryPhotoRecord[]) => {
+  const reorderPhotos = useCallback(async (ordered: GalleryPhotoRecord[]) => {
     if (!data) return;
+    const previous = data;
+    setData({ ...data, photos: ordered });
     try {
       await reorderGalleryPhotos(ordered.map((photo) => photo.id));
       await refresh();
     } catch (failure) {
+      setData(previous);
       showError(failure);
     }
-  };
+  }, [data, refresh]);
 
-  const movePhoto = (id: string, direction: -1 | 1) => {
+  const reorderCategories = useCallback(async (ordered: AdminGalleryData['categories']) => {
     if (!data) return;
-    // Swap with the neighbour on screen, which may not be adjacent when filtered.
-    const position = visiblePhotos.findIndex((photo) => photo.id === id);
-    const neighbour = visiblePhotos[position + direction];
-    const index = data.photos.findIndex((photo) => photo.id === id);
-    const nextIndex = data.photos.findIndex((photo) => photo.id === neighbour?.id);
-    if (index < 0 || nextIndex < 0) return;
-    const ordered = data.photos.slice();
-    [ordered[index], ordered[nextIndex]] = [ordered[nextIndex], ordered[index]];
-    void reorderPhotos(ordered);
-  };
-
-  const reorderCategories = async (ordered: AdminGalleryData['categories']) => {
+    const previous = data;
+    setData({ ...data, categories: ordered });
     try {
       await reorderGalleryCategories(ordered.map((category) => category.id));
       await refresh();
     } catch (failure) {
+      setData(previous);
       showError(failure);
     }
-  };
+  }, [data, refresh]);
+
+  const photoDnD = usePointerReorder({
+    enabled: Boolean(data?.photos.length),
+    containerRef: photoGridRef,
+    onReorder: (fromId, toId) => {
+      if (!data) return;
+      const ordered = data.photos.slice();
+      const from = ordered.findIndex((item) => item.id === fromId);
+      const to = ordered.findIndex((item) => item.id === toId);
+      if (from < 0 || to < 0 || from === to) return;
+      const [moved] = ordered.splice(from, 1);
+      ordered.splice(to, 0, moved);
+      return reorderPhotos(ordered);
+    },
+  });
+
+  const categoryDnD = usePointerReorder({
+    enabled: isAdmin && Boolean(data?.categories.length),
+    containerRef: categoryListRef,
+    onReorder: (fromId, toId) => {
+      if (!data) return;
+      const ordered = data.categories.slice();
+      const from = ordered.findIndex((item) => item.id === fromId);
+      const to = ordered.findIndex((item) => item.id === toId);
+      if (from < 0 || to < 0 || from === to) return;
+      const [moved] = ordered.splice(from, 1);
+      ordered.splice(to, 0, moved);
+      return reorderCategories(ordered);
+    },
+  });
 
   const saveCategory = async () => {
     const name = categoryName.trim();
@@ -288,38 +313,26 @@ export default function GalleryAdmin({ initialTab }: { initialTab: string }) {
               {data.photos.length ? 'No photos match your search or category.' : 'No photos yet. Add a photo to get started.'}
             </div>
           ) : (
-            <div className="gal-admin-grid">
-              {visiblePhotos.map((photo, index) => {
+            <div className="gal-admin-grid" ref={photoGridRef}>
+              {visiblePhotos.map((photo) => {
                 const category = data.categories.find((item) => item.id === photo.categoryId);
                 return (
                   <article
-                    className="gal-admin-card"
+                    className={`gal-admin-card${photoDnD.dragId === photo.id ? ' dragging' : ''}${photoDnD.overId === photo.id ? ' over' : ''}`}
                     key={photo.id}
-                    draggable
-                    onDragStart={() => setDraggedPhotoId(photo.id)}
-                    onDragOver={(event) => event.preventDefault()}
-                    onDrop={() => {
-                      if (!draggedPhotoId || draggedPhotoId === photo.id || !data) return;
-                      const ordered = data.photos.slice();
-                      const from = ordered.findIndex((item) => item.id === draggedPhotoId);
-                      const to = ordered.findIndex((item) => item.id === photo.id);
-                      const [moved] = ordered.splice(from, 1);
-                      ordered.splice(to, 0, moved);
-                      setDraggedPhotoId(null);
-                      void reorderPhotos(ordered);
-                    }}
-                    onDragEnd={() => setDraggedPhotoId(null)}
+                    data-reorder-id={photo.id}
                   >
                     <div className="gal-admin-image">
                       {photo.photo ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={photo.photo.out} alt={photo.alt || photo.title} />
+                        <img src={photo.photo.out} alt={photo.alt || photo.title} draggable={false} />
                       ) : <span>Image unavailable</span>}
                       <button
                         type="button"
                         className="gal-drag"
-                        aria-label={`Reorder ${photo.title}`}
+                        aria-label={`Drag to reorder ${photo.title}`}
                         title="Drag to reorder"
+                        {...photoDnD.handleProps(photo.id)}
                       >
                         <Icon name="drag" size={18} />
                       </button>
@@ -345,12 +358,6 @@ export default function GalleryAdmin({ initialTab }: { initialTab: string }) {
                           onClick={() => void togglePhoto(photo)}
                         >
                           <Icon name="eye" size={18} />
-                        </button>
-                        <button className="ibtn" type="button" aria-label="Move photo up" disabled={index === 0} onClick={() => movePhoto(photo.id, -1)}>
-                          <Icon name="up" size={18} />
-                        </button>
-                        <button className="ibtn" type="button" aria-label="Move photo down" disabled={index === visiblePhotos.length - 1} onClick={() => movePhoto(photo.id, 1)}>
-                          <Icon name="down" size={18} />
                         </button>
                         <button
                           className="ibtn"
@@ -400,27 +407,26 @@ export default function GalleryAdmin({ initialTab }: { initialTab: string }) {
             <p className="gal-state">Only administrators can manage categories.</p>
           )}
           {!data?.categories.length ? <p className="gal-state">No categories have been added.</p> : null}
-          <div className="gal-category-list">
-            {data?.categories.map((category, index) => (
+          <div className="gal-category-list" ref={categoryListRef}>
+            {data?.categories.map((category) => (
               <div
                 key={category.id}
-                className="gal-category-row"
-                draggable={isAdmin}
-                onDragStart={() => setDraggedCategoryId(category.id)}
-                onDragOver={(event) => event.preventDefault()}
-                onDrop={() => {
-                  if (!isAdmin || !draggedCategoryId || draggedCategoryId === category.id || !data) return;
-                  const ordered = data.categories.slice();
-                  const from = ordered.findIndex((item) => item.id === draggedCategoryId);
-                  const to = ordered.findIndex((item) => item.id === category.id);
-                  const [moved] = ordered.splice(from, 1);
-                  ordered.splice(to, 0, moved);
-                  setDraggedCategoryId(null);
-                  void reorderCategories(ordered);
-                }}
-                onDragEnd={() => setDraggedCategoryId(null)}
+                data-reorder-id={category.id}
+                className={`gal-category-row${categoryDnD.dragId === category.id ? ' dragging' : ''}${categoryDnD.overId === category.id ? ' over' : ''}`}
               >
-                <Icon name="drag" size={18} />
+                {isAdmin ? (
+                  <button
+                    type="button"
+                    className="gal-cat-drag"
+                    aria-label={`Drag to reorder ${category.name}`}
+                    title="Drag to reorder"
+                    {...categoryDnD.handleProps(category.id)}
+                  >
+                    <Icon name="drag" size={18} />
+                  </button>
+                ) : (
+                  <Icon name="drag" size={18} />
+                )}
                 {editingCategory?.id === category.id ? (
                   <input
                     aria-label="Category name"
@@ -439,20 +445,6 @@ export default function GalleryAdmin({ initialTab }: { initialTab: string }) {
                       </>
                     ) : (
                       <>
-                        <button className="ibtn" type="button" aria-label="Move category up" disabled={index === 0} onClick={() => {
-                          const ordered = data!.categories.slice();
-                          [ordered[index - 1], ordered[index]] = [ordered[index], ordered[index - 1]];
-                          void reorderCategories(ordered);
-                        }}>
-                          <Icon name="up" size={18} />
-                        </button>
-                        <button className="ibtn" type="button" aria-label="Move category down" disabled={index === data.categories.length - 1} onClick={() => {
-                          const ordered = data!.categories.slice();
-                          [ordered[index], ordered[index + 1]] = [ordered[index + 1], ordered[index]];
-                          void reorderCategories(ordered);
-                        }}>
-                          <Icon name="down" size={18} />
-                        </button>
                         <button className="ibtn" type="button" aria-label="Edit category" onClick={() => setEditingCategory({ id: category.id, name: category.name })}>
                           <Icon name="edit" size={18} />
                         </button>
