@@ -220,8 +220,10 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
   };
   const emergencyIcon = sirenIcon;
 
+  const isGallery = pathname === '/gallery';
+
   return (
-    <header style={{ position: 'sticky', top: 0, zIndex: 60, background: '#FFFFFF', borderBottom: `1px solid ${variantA ? '#E0EDE9' : BORDER_LINE}` }}>
+    <header style={{ position: isGallery ? 'relative' : 'sticky', top: 0, zIndex: 60, background: '#FFFFFF', borderBottom: `1px solid ${variantA ? '#E0EDE9' : BORDER_LINE}` }}>
       <div className={styles.headerRow} style={{ maxWidth: 1800, margin: '0 auto', padding: '14px var(--page-pad)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
         <Link href="/" className={styles.logoLink} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto', padding: 0, lineHeight: 0 }} aria-label={`${hospitalName} — home`}>
           <Image src="/images/mgrh-logo-tight.webp"
