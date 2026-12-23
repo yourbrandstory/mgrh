@@ -29,6 +29,7 @@ export interface PublicDoctor {
 export interface PublicGalleryImage {
   id: string;
   mediaId: string;
+  storagePath: string;
   url: string;
   caption: string;
   alt: string;
@@ -70,6 +71,28 @@ export interface PublicEvent {
   placeholderSlots: number;
   sortOrder: number;
   status: ContentStatus;
+}
+
+export interface PublicGalleryCategory {
+  id: string;
+  name: string;
+  sortOrder: number;
+}
+
+export interface PublicGalleryPhoto {
+  id: string;
+  categoryId: string;
+  title: string;
+  caption: string;
+  alt: string;
+  url: string;
+  sortOrder: number;
+}
+
+export interface PublicGallery {
+  categories: PublicGalleryCategory[];
+  photos: PublicGalleryPhoto[];
+  error: string | null;
 }
 
 export interface PublicSupportRow {
@@ -281,6 +304,7 @@ async function loadFacilities(
         list.push({
           id: l.id,
           mediaId: l.media_id,
+          storagePath: l.media?.storage_path || '',
           url: mediaUrl(supabase, l.media?.storage_path) || '',
           caption: l.caption || '',
           alt: l.alt || '',
@@ -361,6 +385,7 @@ export async function getEvents(preview = false): Promise<ContentResult<PublicEv
         list.push({
           id: l.id,
           mediaId: l.media_id,
+          storagePath: l.media?.storage_path || '',
           url: mediaUrl(supabase, l.media?.storage_path) || '',
           caption: l.caption || '',
           alt: l.alt || '',
@@ -409,6 +434,64 @@ export async function getEvents(preview = false): Promise<ContentResult<PublicEv
     };
   } catch (error) {
     return { rows: [], preview: showDrafts, error: (error as Error).message };
+  }
+}
+
+// A to-one join can arrive as an object or a one-item array.
+function one<T>(value: T | T[] | null | undefined): T | undefined {
+  return (Array.isArray(value) ? value[0] : value) ?? undefined;
+}
+
+async function loadPublicGallery(): Promise<PublicGallery> {
+  const supabase = createPublicSupabase();
+  const [categoriesResult, photosResult] = await Promise.all([
+    supabase.from('gallery_categories').select('id, name, sort_order').order('sort_order'),
+    supabase
+      .from('gallery_photos')
+      .select('id, category_id, title, caption, alt, sort_order, media:media(storage_path)')
+      .eq('status', 'published')
+      .order('sort_order'),
+  ]);
+  if (categoriesResult.error) throw categoriesResult.error;
+  if (photosResult.error) throw photosResult.error;
+
+  return {
+    categories: (categoriesResult.data || []).map((row) => ({
+      id: row.id,
+      name: row.name,
+      sortOrder: row.sort_order,
+    })),
+    photos: (photosResult.data || []).map((row) => ({
+      id: row.id,
+      categoryId: row.category_id,
+      title: row.title || '',
+      caption: row.caption || '',
+      alt: row.alt || '',
+      url: one(row.media)?.storage_path
+        ? supabase.storage.from('media').getPublicUrl(one(row.media)!.storage_path).data.publicUrl
+        : '',
+      sortOrder: row.sort_order || 0,
+    })),
+    error: null,
+  };
+}
+
+const cachedPublicGallery = unstable_cache(
+  () => loadPublicGallery(),
+  ['public-gallery'],
+  { revalidate: 300, tags: ['gallery'] },
+);
+
+export async function getPublicGallery(): Promise<PublicGallery> {
+  // Errors are caught outside the cache, so a failure is never cached.
+  try {
+    return await cachedPublicGallery();
+  } catch (error) {
+    return {
+      categories: [],
+      photos: [],
+      error: (error as Error).message || 'Could not load Gallery photos.',
+    };
   }
 }
 

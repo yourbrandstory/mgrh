@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { createServerClient } from '@supabase/ssr';
 import fs from 'fs/promises';
 import { join } from 'path';
+import { SUPABASE_ANON_KEY, SUPABASE_URL } from '@/lib/supabase/env';
 
 const DC_REDIRECTS: Record<string, string> = {
   '/1. Home.dc.html': '/',
@@ -84,9 +86,37 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  if (path.startsWith('/admin/') && path !== '/admin/login' && path !== '/admin/login/') {
+    let response = NextResponse.next({ request });
+    const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
+        },
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+          response = NextResponse.next({ request });
+          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+        },
+      },
+    });
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/admin/login';
+      url.search = '';
+      const redirectResponse = NextResponse.redirect(url);
+      response.cookies.getAll().forEach((cookie) => redirectResponse.cookies.set(cookie));
+      return redirectResponse;
+    }
+    return response;
+  }
+
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/_ref/:path*', '/:path*.dc.html'],
+  matcher: ['/_ref/:path*', '/:path*.dc.html', '/admin/:path*'],
 };

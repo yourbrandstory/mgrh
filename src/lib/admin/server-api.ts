@@ -2,10 +2,11 @@ import 'server-only';
 
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
-import { createServiceSupabase } from '@/lib/supabase/server';
+import { createServerSupabase, createServiceSupabase } from '@/lib/supabase/server';
 import type { AdminRole, Collection, ManageKey } from './types';
 
 export interface Actor {
+  id: string;
   name: string;
   role: AdminRole;
 }
@@ -38,27 +39,55 @@ export const CATEGORY_KIND: Record<Exclude<ManageKey, 'support'>, Collection> = 
   sections: 'facilities',
 };
 
-export function actorFromRequest(request: Request): Actor {
-  const rawName = request.headers.get('x-admin-name');
-  const rawRole = request.headers.get('x-admin-role');
-  if (!rawName || !rawRole) throw new HttpError(401, 'Sign in to make changes.');
+export async function getAdminActor(): Promise<Actor> {
+  const supabase = await createServerSupabase();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+  if (authError || !user) throw new HttpError(401, 'Sign in to make changes.');
 
-  let name = rawName;
-  try {
-    name = decodeURIComponent(rawName);
-  } catch {
-    /* keep the raw value */
-  }
-  name = name.trim();
-  if (!name) throw new HttpError(401, 'Sign in to make changes.');
-  if (rawRole !== 'Admin' && rawRole !== 'Editor') {
-    throw new HttpError(403, 'That role cannot make changes.');
-  }
-  return { name, role: rawRole };
+  const { data: profile, error: profileError } = await supabase
+    .from('profiles')
+    .select('full_name, role')
+    .eq('id', user.id)
+    .maybeSingle();
+  if (profileError) throw new HttpError(500, 'Could not verify your admin profile.');
+  if (!profile) throw new HttpError(403, 'Your account does not have admin access.');
+
+  let role: AdminRole;
+  if (profile.role === 'administrator') role = 'Admin';
+  else if (profile.role === 'editor') role = 'Editor';
+  else throw new HttpError(403, 'Your account does not have admin access.');
+
+  return {
+    id: user.id,
+    name: profile.full_name.trim() || 'Hospital staff',
+    role,
+  };
 }
 
 export function requireAdmin(actor: Actor): void {
-  if (actor.role !== 'Admin') throw new HttpError(403, 'Editors cannot delete.');
+  if (actor.role !== 'Admin') throw new HttpError(403, 'Only administrators can do this.');
+}
+
+export async function assertStatusTransition(
+  actor: Actor,
+  currentStatus: unknown,
+  nextStatus: unknown,
+): Promise<void> {
+  if (actor.role === 'Admin' || currentStatus === nextStatus) return;
+  if (currentStatus !== 'published' && nextStatus !== 'published') return;
+
+  const { data, error } = await service()
+    .from('settings')
+    .select('editors_can_publish')
+    .eq('id', 1)
+    .maybeSingle();
+  if (error) throw new HttpError(500, 'Could not verify publishing permissions.');
+  if (data?.editors_can_publish !== true) {
+    throw new HttpError(403, 'Editors cannot publish or unpublish content.');
+  }
 }
 
 export function service() {
@@ -168,6 +197,7 @@ export async function logActivity(
 ): Promise<void> {
   const client = service();
   const base = {
+    actor: actor.id,
     actor_name: actor.name,
     action,
     entity_type: table,
@@ -177,7 +207,9 @@ export async function logActivity(
     .from('activity_log')
     .insert({ ...base, actor_role: actor.role, entity_id: recordId });
   if (error && isMissingColumn(error)) {
-    ({ error } = await client.from('activity_log').insert(base));
+    ({ error } = await client
+      .from('activity_log')
+      .insert({ ...base, actor_name: `${actor.name} (${actor.role})` }));
   }
   if (error) console.error('MGRH activity log could not be written.', error.message);
 }
@@ -214,6 +246,11 @@ export function revalidateSite(): void {
   for (const tag of ['categories', 'doctors', 'facilities', 'support-staff']) {
     revalidateTag(tag, 'max');
   }
+}
+
+export function revalidateGallery(): void {
+  revalidatePath('/gallery');
+  revalidateTag('gallery', { expire: 0 });
 }
 
 export function errorResponse(error: unknown): NextResponse {

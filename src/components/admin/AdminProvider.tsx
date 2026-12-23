@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import {
   createContext,
@@ -25,10 +25,9 @@ import {
   updateOrder,
   updateSupportFields,
 } from '@/lib/admin/store';
-import { clearAdminSession, readAdminSession, writeAdminSession } from '@/lib/admin/session';
+import { createClient } from '@/lib/supabase/client';
 import type {
   AdminDb,
-  AdminRole,
   CategoryRecord,
   Collection,
   DoctorRecord,
@@ -46,7 +45,7 @@ interface AdminContextValue {
   user: SessionUser | null;
   db: AdminDb;
   refresh: () => Promise<void>;
-  login: (name: string, role: AdminRole) => Promise<SessionUser>;
+  login: (email: string, password: string) => Promise<SessionUser>;
   logout: () => Promise<void>;
   toast: (message: string, kind?: 'err' | '', options?: { undo?: () => void | Promise<void> }) => void;
   confirm: (options: ConfirmOptions) => Promise<boolean>;
@@ -72,6 +71,7 @@ interface AdminContextValue {
   removeManage: (key: ManageKey, record: CategoryRecord | SupportRecord) => Promise<void>;
   restoreManage: (key: ManageKey, record: CategoryRecord | SupportRecord) => Promise<void>;
   moveManage: (key: ManageKey, id: string, direction: -1 | 1) => Promise<void>;
+  reorderManage: (key: ManageKey, fromId: string, toId: string) => Promise<void>;
 }
 
 const EMPTY_DB: AdminDb = {
@@ -152,12 +152,17 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
     let active = true;
     (async () => {
       try {
-        const sessionUser = readAdminSession();
-        if (!active) return;
-        setUser(sessionUser);
-        if (sessionUser) {
+        const response = await fetch('/api/admin/session', { cache: 'no-store' });
+        if (response.ok) {
+          const payload = (await response.json()) as { user: SessionUser };
           const next = await loadAll();
-          if (active) setDb(next);
+          if (active) {
+            setUser(payload.user);
+            setDb(next);
+          }
+        } else if (response.status !== 401 && response.status !== 403) {
+          const payload = (await response.json().catch(() => ({}))) as { error?: string };
+          throw new Error(payload.error || 'Could not verify the admin session.');
         }
       } catch (error) {
         console.error('MGRH admin could not load content.', error);
@@ -173,21 +178,36 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const login = useCallback(async (name: string, role: AdminRole) => {
-    const sessionUser: SessionUser = { name: name.trim() || 'Hospital staff', role };
-    writeAdminSession(sessionUser);
-    setUser(sessionUser);
+  const login = useCallback(async (email: string, password: string) => {
+    const client = createClient();
+    const { error: signInError } = await client.auth.signInWithPassword({ email, password });
+    if (signInError) throw new Error(signInError.message);
+
     try {
+      const response = await fetch('/api/admin/session', { cache: 'no-store' });
+      const payload = (await response.json().catch(() => ({}))) as {
+        user?: SessionUser;
+        error?: string;
+      };
+      if (!response.ok || !payload.user) {
+        throw new Error(payload.error || 'This account does not have admin access.');
+      }
       const next = await loadAll();
+      setUser(payload.user);
       setDb(next);
+      return payload.user;
     } catch (error) {
-      console.error('MGRH admin could not load content.', error);
+      const { error: signOutError } = await client.auth.signOut();
+      if (signOutError) {
+        throw new Error(`${messageOf(error)} Sign-out failed: ${signOutError.message}`);
+      }
+      throw error;
     }
-    return sessionUser;
   }, []);
 
   const logout = useCallback(async () => {
-    clearAdminSession();
+    const { error } = await createClient().auth.signOut();
+    if (error) throw new Error(error.message);
     setUser(null);
     setDb(EMPTY_DB);
   }, []);
@@ -282,10 +302,17 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
       if (from < 0 || to < 0 || from === to) return;
       const [moved] = list.splice(from, 1);
       list.splice(to, 0, moved);
-      await updateOrder(collection, list);
-      await refresh();
+      const previous = db;
+      setDb((current) => ({ ...current, [collection]: list }));
+      try {
+        await updateOrder(collection, list);
+        await refresh();
+      } catch (failure) {
+        setDb(previous);
+        throw failure;
+      }
     },
-    [orderedFor, refresh],
+    [db, orderedFor, refresh],
   );
 
   const listFor = useCallback(
@@ -375,6 +402,37 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
     [listFor, refresh],
   );
 
+  const reorderManage = useCallback(
+    async (key: ManageKey, fromId: string, toId: string) => {
+      const list = [...listFor(key)];
+      const from = list.findIndex((item) => item.id === fromId);
+      const to = list.findIndex((item) => item.id === toId);
+      if (from < 0 || to < 0 || from === to) return;
+      const [moved] = list.splice(from, 1);
+      list.splice(to, 0, moved);
+      const previous = db;
+      setDb((current) =>
+        key === 'support'
+          ? { ...current, support: list as SupportRecord[] }
+          : {
+              ...current,
+              categories: {
+                ...current.categories,
+                [categoryKind(key)]: list as CategoryRecord[],
+              },
+            },
+      );
+      try {
+        await updateOrder(key, list);
+        await refresh();
+      } catch (failure) {
+        setDb(previous);
+        throw failure;
+      }
+    },
+    [db, listFor, refresh],
+  );
+
   const value = useMemo<AdminContextValue>(
     () => ({
       ready,
@@ -399,6 +457,7 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
       removeManage,
       restoreManage,
       moveManage,
+      reorderManage,
     }),
     [
       ready,
@@ -423,6 +482,7 @@ export default function AdminProvider({ children }: { children: ReactNode }) {
       removeManage,
       restoreManage,
       moveManage,
+      reorderManage,
     ],
   );
 

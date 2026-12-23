@@ -11,6 +11,24 @@ import {
   type FacilityItem,
 } from './data';
 
+const HIDDEN_FACILITY_STORAGE_PATHS = new Set([
+  'media/cms/facility/1793796928823-1416e486.jpg',
+  'media/cms/facility/1793797022480-b1ff9611.jpg',
+  'media/cms/facility/1793797024983-34fe2d34.jpg',
+  'media/cms/facility/1793797117547-fe0380c1.jpg',
+]);
+
+function visibleFacilities(rows: PublicFacility[]) {
+  return rows
+    .filter((row) => normalizeName(row.name) !== normalizeName('Additional Facilities'))
+    .map((row) => ({
+      ...row,
+      images: row.images.filter(
+        (image) => !HIDDEN_FACILITY_STORAGE_PATHS.has(`media/${image.storagePath}`),
+      ),
+    }));
+}
+
 function itemsFor(group: FacilityGroup, rows: PublicFacility[]): FacilityItem[] {
   return rows.map((row, i) => {
     const sourceItem =
@@ -64,7 +82,7 @@ function buildGroups(rows: PublicFacility[], categories: PublicCategory[]): Faci
 
 export default async function FacilitiesPage() {
   const [{ rows }, categories] = await Promise.all([getFacilities(), getCategoryRecords('facilities')]);
-  const groups = buildGroups(rows, categories);
+  const groups = buildGroups(visibleFacilities(rows), categories);
 
   return <FacilitiesView groupsTop={groups.slice(0, 3)} groupsBottom={groups.slice(3)} />;
 }

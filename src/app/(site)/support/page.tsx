@@ -2,6 +2,7 @@ import Image from 'next/image';
 import SupportUsReveal from '@/components/SupportUsReveal';
 import { giveWays, roles } from './data';
 import { HOSPITAL_PHONE, HOSPITAL_TEL } from '../siteChromeShared';
+import WhatsAppButton from '../WhatsAppButton';
 import styles from './support.module.css';
 
 export default function SupportPage() {
@@ -89,7 +90,10 @@ export default function SupportPage() {
                 </div>
               ))}
             </div>
-            <a href={HOSPITAL_TEL} className="mgButton" style={{ background: '#06A88C', color: '#FFFFFF', marginTop: 'auto', alignSelf: 'flex-start' }}>{HOSPITAL_PHONE}</a>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', marginTop: 'auto' }}>
+              <a href={HOSPITAL_TEL} className="mgButton" style={{ background: '#06A88C', color: '#FFFFFF' }}>{HOSPITAL_PHONE}</a>
+              <WhatsAppButton />
+            </div>
           </div>
           <div className={styles.donateCard} data-support-card style={{ background: '#FFFFFF', border: '1px solid #DCEBE7', borderRadius: 16, padding: '40px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', height: '100%', animationDelay: '300ms' }}>
             <h3 style={{ fontWeight: 600, fontSize: 22, margin: '0 0 10px', color: '#1F3A34' }}>Not sure how you can help?</h3>

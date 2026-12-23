@@ -1,33 +1,45 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useAdmin } from '@/components/admin/AdminProvider';
-import { Mark } from '@/components/admin/Icon';
-import type { AdminRole } from '@/lib/admin/types';
 
 export default function AdminLoginPage() {
   const admin = useAdmin();
   const router = useRouter();
-  const [name, setName] = useState('Hospital staff');
-  const [role, setRole] = useState<AdminRole>('Admin');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (busy) return;
     setBusy(true);
-    await admin.login(name.trim() || 'Hospital staff', role);
-    router.replace('/admin/doctors');
+    setError('');
+    try {
+      await admin.login(email.trim(), password);
+      router.replace('/admin/doctors');
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Could not sign in. Please try again.');
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
     <div className="login">
       <form className="lcard" id="loginF" onSubmit={submit}>
         <div className="brandrow">
-          <div className="mark">
-            <Mark />
-          </div>
+          <Image
+            src="/images/mgrh-logo-tight.webp"
+            alt="Morarji Gokuldas Rural Hospital"
+            width={186}
+            height={188}
+            style={{ height: 48, width: 'auto', objectFit: 'contain' }}
+            priority
+          />
           <div>
             <b style={{ fontSize: 18 }}>Morarji Gokuldas Rural Hospital</b>
             <small>Website content admin</small>
@@ -35,31 +47,33 @@ export default function AdminLoginPage() {
         </div>
         <h1>Sign in</h1>
         <div className="fld" style={{ margin: 0 }}>
-          <label htmlFor="ln">Your name</label>
+          <label htmlFor="email">Email address</label>
           <input
-            type="text"
-            id="ln"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
+            type="email"
+            id="email"
+            autoComplete="username"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
           />
         </div>
         <div className="fld" style={{ margin: 0 }}>
-          <label htmlFor="lr">Role</label>
-          <select
-            id="lr"
-            value={role}
-            onChange={(event) => setRole(event.target.value as AdminRole)}
-          >
-            <option value="Admin">Admin</option>
-            <option value="Editor">Editor</option>
-          </select>
+          <label htmlFor="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+          />
         </div>
+        {error && <p className="err" role="alert">{error}</p>}
         <button className="btn pri" type="submit" disabled={busy}>
-          Sign in
+          {busy ? 'Signing in…' : 'Sign in'}
         </button>
         <p className="hint">
-          Signs you in to the website content admin. Your name and role are recorded with every
-          change you make.
+          Sign in with your hospital admin account.
         </p>
       </form>
     </div>

@@ -1,9 +1,10 @@
 'use client';
 
-import { useMemo, useState, type DragEvent as ReactDragEvent, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { errorMessage, useAdmin } from './AdminProvider';
 import Icon from './Icon';
 import LastChanged from './LastChanged';
+import { usePointerReorder } from './usePointerReorder';
 import type { Collection, DoctorRecord, EventRecord, FacilityRecord } from '@/lib/admin/types';
 
 const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
@@ -34,8 +35,7 @@ export default function RecordList({
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('');
   const [when, setWhen] = useState<'all' | 'up' | 'past'>('all');
-  const [dragId, setDragId] = useState<string | null>(null);
-  const [overId, setOverId] = useState<string | null>(null);
+  const rowsRef = useRef<HTMLDivElement>(null);
 
   const all = admin.db[kind] as (DoctorRecord | FacilityRecord | EventRecord)[];
   const specialties = admin.db.categories.doctors;
@@ -72,6 +72,18 @@ export default function RecordList({
 
   const movable = kind !== 'events' && !query && !filter;
 
+  const dnd = usePointerReorder({
+    enabled: movable,
+    containerRef: rowsRef,
+    onReorder: async (fromId, toId) => {
+      try {
+        await admin.reorderRecord(kind, fromId, toId);
+      } catch (failure) {
+        admin.toast(errorMessage(failure), 'err');
+      }
+    },
+  });
+
   const remove = async (record: DoctorRecord | FacilityRecord | EventRecord) => {
     const label = labelOf(record);
     const ok = await admin.confirm({
@@ -101,18 +113,6 @@ export default function RecordList({
   const toggle = async (record: DoctorRecord | FacilityRecord | EventRecord) => {
     try {
       await admin.toggleVisibility(kind, record);
-    } catch (failure) {
-      admin.toast(errorMessage(failure), 'err');
-    }
-  };
-
-  const drop = async (targetId: string) => {
-    const from = dragId;
-    setDragId(null);
-    setOverId(null);
-    if (!from || from === targetId) return;
-    try {
-      await admin.reorderRecord(kind, from, targetId);
     } catch (failure) {
       admin.toast(errorMessage(failure), 'err');
     }
@@ -160,7 +160,7 @@ export default function RecordList({
           </select>
         ) : null}
       </div>
-      <div className="rows" id="rows">
+      <div className="rows" id="rows" ref={rowsRef}>
         {rows.length ? (
           rows.map((item) => {
             const record = item as DoctorRecord | FacilityRecord | EventRecord;
@@ -172,7 +172,7 @@ export default function RecordList({
               const doctor = item as DoctorRecord;
               on = doctor.visible;
               thumb = doctor.photo ? (
-                <img className="th round" src={doctor.photo.out} alt="" />
+                <img className="th round" src={doctor.photo.out} alt="" draggable={false} />
               ) : (
                 <div className="th round ph">{initials(doctor.name)}</div>
               );
@@ -193,7 +193,7 @@ export default function RecordList({
               const have = facility.slots.filter((slot) => slot.photo).length;
               const total = facility.slots.filter((slot) => slot.caption || slot.photo).length;
               thumb = photo ? (
-                <img className="th wide" src={photo.out} alt="" />
+                <img className="th wide" src={photo.out} alt="" draggable={false} />
               ) : (
                 <div className="th wide ph" style={{ fontSize: 12 }}>
                   No photo
@@ -216,7 +216,7 @@ export default function RecordList({
               on = event.status === 'published';
               const parts = (event.date || '').split('-');
               thumb = event.cover ? (
-                <img className="th wide" src={event.cover.out} alt="" />
+                <img className="th wide" src={event.cover.out} alt="" draggable={false} />
               ) : (
                 <div className="th wide ph" style={{ flexDirection: 'column', lineHeight: 1.1 }}>
                   <b style={{ fontSize: 19 }}>{parts[2] || ''}</b>
@@ -251,40 +251,23 @@ export default function RecordList({
                     : !(item as DoctorRecord | FacilityRecord).visible
                       ? 'off'
                       : '') +
-                  (overId === item.id ? ' over' : '')
+                  (dnd.dragId === item.id ? ' dragging' : '') +
+                  (dnd.overId === item.id ? ' over' : '')
                 }
-                draggable={movable}
                 data-id={item.id}
+                data-reorder-id={item.id}
                 data-t={kind}
-                onDragStart={(event: ReactDragEvent<HTMLDivElement>) => {
-                  if (!movable) return;
-                  setDragId(item.id);
-                  event.dataTransfer.effectAllowed = 'move';
-                  try {
-                    event.dataTransfer.setData('text/plain', item.id);
-                  } catch {
-                    /* some browsers block the payload */
-                  }
-                }}
-                onDragOver={(event: ReactDragEvent<HTMLDivElement>) => {
-                  if (!dragId) return;
-                  event.preventDefault();
-                  if (overId !== item.id) setOverId(item.id);
-                }}
-                onDrop={(event: ReactDragEvent<HTMLDivElement>) => {
-                  if (!dragId) return;
-                  event.preventDefault();
-                  void drop(item.id);
-                }}
-                onDragEnd={() => {
-                  setDragId(null);
-                  setOverId(null);
-                }}
               >
                 {movable ? (
-                  <span className="grip" title="Drag to reorder" aria-hidden="true">
+                  <button
+                    type="button"
+                    className="grip"
+                    title="Drag to reorder"
+                    aria-label={`Drag to reorder ${labelOf(record)}`}
+                    {...dnd.handleProps(item.id)}
+                  >
                     <Icon name="drag" size={18} />
-                  </span>
+                  </button>
                 ) : null}
                 {thumb}
                 <div className="rmain">
@@ -302,26 +285,6 @@ export default function RecordList({
                     <i></i>
                     {kind === 'events' ? (on ? 'Published' : 'Draft') : on ? 'Visible' : 'Hidden'}
                   </button>
-                  {movable ? (
-                    <>
-                      <button
-                        className="ibtn"
-                        type="button"
-                        aria-label="Move up"
-                        onClick={() => void admin.moveRecord(kind, item.id, -1)}
-                      >
-                        <Icon name="up" size={17} />
-                      </button>
-                      <button
-                        className="ibtn"
-                        type="button"
-                        aria-label="Move down"
-                        onClick={() => void admin.moveRecord(kind, item.id, 1)}
-                      >
-                        <Icon name="down" size={17} />
-                      </button>
-                    </>
-                  ) : null}
                   <button className="btn sm" type="button" onClick={() => onEdit(item.id)}>
                     <Icon name="edit" size={15} /> Edit
                   </button>

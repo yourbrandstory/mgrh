@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { actorFromRequest, errorResponse, service } from '@/lib/admin/server-api';
+import { errorResponse, getAdminActor, service } from '@/lib/admin/server-api';
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
-    actorFromRequest(request);
+    await getAdminActor();
     const db = service();
 
     const [doctors, facilities, facilityImages, events, eventImages, categories] =

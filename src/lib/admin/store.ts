@@ -1,7 +1,6 @@
 'use client';
 
 import { SUPABASE_URL } from '@/lib/supabase/env';
-import { adminRequestHeaders } from './session';
 import type {
   AdminDb,
   CategoryRecord,
@@ -10,6 +9,8 @@ import type {
   EventRecord,
   FacilityRecord,
   FacilitySlot,
+  AdminGalleryData,
+  GalleryPhotoRecord,
   ManageKey,
   Photo,
   Status,
@@ -36,7 +37,7 @@ async function adminRequest(path: string, init: RequestInit): Promise<Record<str
   const response = await fetch(path, {
     ...init,
     cache: 'no-store',
-    headers: { ...adminRequestHeaders(), ...(init.headers as Record<string, string> | undefined) },
+    headers: { 'content-type': 'application/json', ...(init.headers as Record<string, string> | undefined) },
   });
   const text = await response.text();
   let payload: any = null;
@@ -83,7 +84,7 @@ function normalizeCrop(crop: any) {
 export async function loadAll(): Promise<AdminDb> {
   // Admin reads go through a service-role route: the anon key cannot see
   // draft/hidden rows, which the admin screens must list so they can be restored.
-  const response = await fetch('/api/admin/data', { headers: adminRequestHeaders(), cache: 'no-store' });
+  const response = await fetch('/api/admin/data', { cache: 'no-store' });
   if (!response.ok) {
     const body = (await response.json().catch(() => ({}))) as { error?: string };
     throw new Error(body.error || 'Could not load the admin content.');
@@ -243,7 +244,7 @@ export async function loadAll(): Promise<AdminDb> {
 
 async function mediaIdFor(
   photo: Photo | null | undefined,
-  preset: 'doctor' | 'facility' | 'event',
+  preset: 'doctor' | 'facility' | 'event' | 'gallery',
 ): Promise<string | null> {
   if (!photo) return null;
   if (photo.id && !photo.dirty) return photo.id;
@@ -497,4 +498,125 @@ export async function updateSupportFields(
 
 export async function restoreSupport(record: SupportRecord): Promise<void> {
   await addSupport(record);
+}
+
+export async function loadGallery(): Promise<AdminGalleryData> {
+  const payload = await adminRequest('/api/admin/gallery', { method: 'GET' });
+  const categories = Array.isArray(payload.categories) ? payload.categories : [];
+  const photos = Array.isArray(payload.photos) ? payload.photos : [];
+
+  return {
+    categories: categories.map((row: any) => ({
+      id: row.id,
+      name: row.name || '',
+      order: row.sort_order || 0,
+      photoCount: row.photo_count || 0,
+    })),
+    photos: photos.map((row: any): GalleryPhotoRecord => {
+      const media = row.media;
+      const url = media ? publicUrl(media.storage_path) : '';
+      return {
+        id: row.id,
+        categoryId: row.category_id,
+        title: row.title || '',
+        caption: row.caption || '',
+        alt: row.alt || '',
+        photo: media
+          ? {
+              id: media.id,
+              src: url,
+              out: url,
+              alt: row.alt || '',
+              nat: { w: media.width || 1, h: media.height || 1 },
+              crop: normalizeCrop(media.crop),
+              outW: media.width || undefined,
+              outH: media.height || undefined,
+            }
+          : null,
+        status: row.status,
+        order: row.sort_order || 0,
+        createdAt: row.created_at || '',
+        updatedAt: row.updated_at || '',
+      };
+    }),
+    editorsCanPublish: payload.editorsCanPublish === true,
+  };
+}
+
+export async function saveGalleryPhoto(
+  record: Omit<GalleryPhotoRecord, 'id' | 'photo'> & {
+    id: string | null;
+    photo: Photo | null;
+  },
+): Promise<void> {
+  const mediaId = await mediaIdFor(record.photo, 'gallery');
+  if (!mediaId) throw new Error('Choose a photo before saving.');
+
+  const photo = {
+    media_id: mediaId,
+    category_id: record.categoryId,
+    title: record.title,
+    caption: record.caption,
+    alt: record.alt,
+    status: record.status,
+    sort_order: record.order,
+  };
+  if (record.id) {
+    await adminRequest('/api/admin/gallery', {
+      method: 'PATCH',
+      body: JSON.stringify({ kind: 'photo', id: record.id, patch: photo }),
+    });
+  } else {
+    await adminRequest('/api/admin/gallery', {
+      method: 'POST',
+      body: JSON.stringify({ kind: 'photo', photo }),
+    });
+  }
+}
+
+export async function setGalleryPhotoStatus(id: string, status: Status): Promise<void> {
+  await adminRequest('/api/admin/gallery', {
+    method: 'PATCH',
+    body: JSON.stringify({ kind: 'photo', id, patch: { status } }),
+  });
+}
+
+export async function reorderGalleryPhotos(ids: string[]): Promise<void> {
+  await adminRequest('/api/admin/gallery', {
+    method: 'PATCH',
+    body: JSON.stringify({ kind: 'photos', order: ids }),
+  });
+}
+
+export async function deleteGalleryPhoto(id: string): Promise<void> {
+  await adminRequest(`/api/admin/gallery?kind=photo&id=${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  });
+}
+
+export async function addGalleryCategory(name: string): Promise<void> {
+  await adminRequest('/api/admin/gallery', {
+    method: 'POST',
+    body: JSON.stringify({ kind: 'category', category: { name } }),
+  });
+}
+
+export async function updateGalleryCategory(id: string, name: string): Promise<void> {
+  await adminRequest('/api/admin/gallery', {
+    method: 'PATCH',
+    body: JSON.stringify({ kind: 'category', id, patch: { name } }),
+  });
+}
+
+export async function reorderGalleryCategories(ids: string[]): Promise<void> {
+  await adminRequest('/api/admin/gallery', {
+    method: 'PATCH',
+    body: JSON.stringify({ kind: 'categories', order: ids }),
+  });
+}
+
+export async function deleteGalleryCategory(id: string): Promise<void> {
+  await adminRequest(`/api/admin/gallery?kind=category&id=${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  });
 }

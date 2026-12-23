@@ -2,10 +2,12 @@ import Image from 'next/image';
 import type { CSSProperties } from 'react';
 import { fallbackGroups, type FacilityGroup, type FacilityShot } from './data';
 import { HOSPITAL_PHONE, HOSPITAL_TEL } from '../siteChromeShared';
+import WhatsAppButton from '../WhatsAppButton';
 import styles from './facilities.module.css';
 import FacilitiesBackToTop from './FacilitiesBackToTop';
 import FacilitiesJumpBar, { type FacilitiesJump } from './FacilitiesJumpBar';
 import FacilitiesLaunchNotice from './FacilitiesLaunchNotice';
+import FacilitiesGroupHeading from './FacilitiesGroupHeading';
 import DragMarquee from '@/components/DragMarquee';
 
 const MAX_W = 1800;
@@ -86,12 +88,13 @@ function ShotCarousel({ shots, slot }: { shots: FacilityShot[]; slot: string }) 
   const visibleShots = shots.filter((shot) => shot.src);
   if (!visibleShots.length) return null;
 
-  const hasMany = visibleShots.length > 3;
+  const hasMany = visibleShots.length >= 3;
   const stripShots = visibleShots.slice(0, 4);
+  const loopedShots = hasMany && stripShots.length === 3 ? [...stripShots, ...stripShots] : stripShots;
   const columnCount = visibleShots.length >= 3 ? 3 : visibleShots.length;
-  const frame = (shot: FacilityShot, clone: boolean) => (
+  const frame = (shot: FacilityShot, clone: boolean, idx: number) => (
     <div
-      key={`${shot.id}-${clone ? 'clone' : 'main'}`}
+      key={`${shot.id}-${clone ? 'clone' : 'main'}-${idx}`}
       className={styles.shotFrame}
       style={{ '--shot-width': shot.width } as CSSProperties}
       aria-hidden={clone ? true : undefined}
@@ -109,10 +112,10 @@ function ShotCarousel({ shots, slot }: { shots: FacilityShot[]; slot: string }) 
 
   return (
     <div className={`${styles.shotSetWrap} ${hasMany ? styles.hasMany : ''}`}>
-      <div className={styles.shotGrid} style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}>{visibleShots.slice(0, 3).map((shot) => frame(shot, false))}</div>
+      <div className={styles.shotGrid} style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}>{visibleShots.slice(0, 3).map((shot, idx) => frame(shot, false, idx))}</div>
       <DragMarquee className={styles.shotMarquee} trackClassName={styles.shotTrack}>
-        <div className={styles.shotSet}>{stripShots.map((shot) => frame(shot, false))}</div>
-        <div className={styles.shotSet} aria-hidden="true">{stripShots.map((shot) => frame(shot, true))}</div>
+        <div className={styles.shotSet}>{loopedShots.map((shot, idx) => frame(shot, false, idx))}</div>
+        <div className={styles.shotSet} aria-hidden="true">{loopedShots.map((shot, idx) => frame(shot, true, idx))}</div>
       </DragMarquee>
     </div>
   );
@@ -122,70 +125,9 @@ function GroupSection({ group }: { group: FacilityGroup }) {
   return (
     <section id={group.id} data-sec={group.id} className={styles.anchorSection} style={{ background: group.bg }}>
       <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '40px var(--page-pad) 44px' }}>
-        <div
-          className={styles.groupBand}
-          style={{
-            background: group.bandBg,
-            borderLeft: '6px solid #06A88C',
-            borderRadius: 14,
-            padding: '24px 30px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 26,
-            marginBottom: 34,
-            flexWrap: 'wrap',
-          }}
-        >
-          <h2 style={{ fontWeight: 600, fontSize: 27, margin: 0, color: '#12564C' }}>{group.title}</h2>
-          <p className="mgBodyText" style={{ margin: 0, maxWidth: 560 }}>{group.blurb}</p>
-        </div>
+        <FacilitiesGroupHeading title={group.title} blurb={group.blurb} bandBg={group.bandBg} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 34 }}>
           {group.items.map((f) => {
-            if (f.slot === 'p-additional') {
-              const shot = f.shots.find((item) => item.src);
-              return (
-                <div key={f.slot} data-equal-row className={styles.itemGrid} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-                  <div style={{ maxWidth: 900 }}>
-                    <h3 style={{ fontWeight: 600, fontSize: 24, margin: '0 0 10px', color: '#1F3A34', lineHeight: 1.26 }}>
-                      {f.name}
-                    </h3>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                      {f.paras.map((para, i) => (
-                        <p key={i} className="mgBodyText" style={{ margin: 0 }}>
-                          {para}
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-                  <div
-                    style={{
-                      position: 'relative',
-                      width: '100%',
-                      maxWidth: 860,
-                      aspectRatio: '16 / 9',
-                      overflow: 'hidden',
-                      borderRadius: 12,
-                      background: '#eef3f1',
-                    }}
-                  >
-                    {shot ? (
-                      <Image
-                        src={shot.src}
-                        alt={shot.label}
-                        fill
-                        sizes="(max-width: 1023px) calc(100vw - 32px), 860px"
-                        className={styles.shotImage}
-                        loading="lazy"
-                        decoding="async"
-                        style={{ objectPosition: 'center' }}
-                      />
-                    ) : null}
-                  </div>
-                </div>
-              );
-            }
-
             return (
               <div
                 key={f.slot}
@@ -347,13 +289,16 @@ export default function FacilitiesView({
               tests the doctor orders, and share details of government health care schemes you may be eligible for.
             </p>
           </div>
-          <a
-            href={HOSPITAL_TEL}
-            className={`mgButton ${styles.callBtn}`}
-            style={{ background: '#ffffff', color: '#0B6558' }}
-          >
-            {HOSPITAL_PHONE}
-          </a>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+            <a
+              href={HOSPITAL_TEL}
+              className={`mgButton ${styles.callBtn}`}
+              style={{ background: '#ffffff', color: '#0B6558' }}
+            >
+              {HOSPITAL_PHONE}
+            </a>
+            <WhatsAppButton variant="light" className={styles.callBtn} />
+          </div>
         </div>
       </section>
 

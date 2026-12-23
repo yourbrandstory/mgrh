@@ -125,6 +125,32 @@ export interface AdminDb {
   categories: CategoriesState;
 }
 
+export interface GalleryCategory {
+  id: string;
+  name: string;
+  order: number;
+  photoCount: number;
+}
+
+export interface GalleryPhotoRecord {
+  id: string;
+  categoryId: string;
+  title: string;
+  caption: string;
+  alt: string;
+  photo: Photo | null;
+  status: Status;
+  order: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminGalleryData {
+  categories: GalleryCategory[];
+  photos: GalleryPhotoRecord[];
+  editorsCanPublish: boolean;
+}
+
 export interface SessionUser {
   name: string;
   role: AdminRole;

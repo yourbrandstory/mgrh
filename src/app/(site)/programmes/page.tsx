@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { introFacts } from './data';
 import ProgrammeGroups from './ProgrammeGroups';
 import { HOSPITAL_PHONE, HOSPITAL_TEL } from '../siteChromeShared';
+import WhatsAppButton from '../WhatsAppButton';
 import styles from './programmes.module.css';
 
 const MAX_W = 1800;
@@ -150,16 +151,19 @@ export default function ProgrammesPage() {
                 free of charge.
               </p>
             </div>
-            <a
-              href={HOSPITAL_TEL}
-              className={`mgButton ${styles.campBtn}`}
-              style={{ background: '#0A8E7B', color: '#ffffff' }}
-            >
-              <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1Z" />
-              </svg>
-              Call the hospital
-            </a>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+              <a
+                href={HOSPITAL_TEL}
+                className={`mgButton ${styles.campBtn}`}
+                style={{ background: '#0A8E7B', color: '#ffffff' }}
+              >
+                <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1Z" />
+                </svg>
+                Call the hospital
+              </a>
+              <WhatsAppButton />
+            </div>
           </div>
         </section>
       </ProgrammeGroups>

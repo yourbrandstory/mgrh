@@ -2,6 +2,7 @@ import Image from 'next/image';
 import DeferredMap from './DeferredMap';
 import { contactDetails, contactHours, type ContactDetailIcon } from './data';
 import { HOSPITAL_TEL } from '../siteChromeShared';
+import WhatsAppButton from '../WhatsAppButton';
 import styles from './contact.module.css';
 
 function DetailIcon({ kind }: { kind: ContactDetailIcon }) {
@@ -117,26 +118,32 @@ export default function ContactPage() {
                   <div>
                     <div style={{ fontSize: '14.5px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#0B7F73', marginBottom: 7 }}>{d.label}</div>
                     {d.label === 'Telephone' ? (
-                      <a
-                        href={HOSPITAL_TEL}
-                        className={`mgButton ${styles.callButton}`}
-                        style={{ background: '#0A8E7B', color: '#ffffff' }}
-                      >
-                        {d.value}
-                      </a>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+                        <a
+                          href={HOSPITAL_TEL}
+                          className={`mgButton ${styles.callButton}`}
+                          style={{ background: '#0A8E7B', color: '#ffffff' }}
+                        >
+                          {d.value}
+                        </a>
+                        <WhatsAppButton />
+                      </div>
                     ) : (
                       <div className={styles.detailValue} style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}>{d.value}</div>
                     )}
                     {d.mobile ? (
                       <>
                         <div className={`${styles.detailValue} ${styles.contactRole}`} style={{ lineHeight: 1.55, color: '#23423B' }}>{d.extra}</div>
-                        <a
-                          href={`tel:${d.mobile.replace(/\s/g, '')}`}
-                          className={`${styles.detailValue} ${styles.contactMobile}`}
-                          style={{ lineHeight: 1.55, color: '#23423B' }}
-                        >
-                          M : {d.mobile}
-                        </a>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', marginTop: 8 }}>
+                          <a
+                            href={`tel:${d.mobile.replace(/\s/g, '')}`}
+                            className={`${styles.detailValue} ${styles.contactMobile}`}
+                            style={{ lineHeight: 1.55, color: '#23423B' }}
+                          >
+                            M : {d.mobile}
+                          </a>
+                          <WhatsAppButton />
+                        </div>
                       </>
                     ) : (
                       d.hasExtra ? <div className={styles.detailValue} style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}>{d.extra}</div> : null

@@ -14,7 +14,7 @@
     /* Height of the sticky site header. Used for hash-link offsets site-wide. */
     --header-height: 101px;
     /* One shared body-text definition, used on every public page. */
-    --mg-body-font: var(--font-dm-sans), 'DM Sans', sans-serif;
+    --mg-body-font: var(--font-dm-sans), 'DM Sans', 'Noto Sans Devanagari', sans-serif;
     --mg-body-size: 21px;
     --mg-body-line-height: 1.6;
     --mg-body-color: #45605A;

@@ -3,10 +3,10 @@ import {
   CATEGORY_KIND,
   HttpError,
   MANAGE_TABLE,
-  actorFromRequest,
   asId,
   asManageKey,
   errorResponse,
+  getAdminActor,
   logActivity,
   manageTitle,
   revalidateSite,
@@ -45,9 +45,10 @@ function categoryRow(
 
 export async function POST(request: Request) {
   try {
-    const actor = actorFromRequest(request);
+    const actor = await getAdminActor();
     const body = (await request.json()) as Record<string, unknown>;
     const key = asManageKey(body.key);
+    if (key !== 'support') requireAdmin(actor);
     if (!body.record || typeof body.record !== 'object') {
       throw new HttpError(400, 'No record was sent.');
     }
@@ -93,9 +94,10 @@ export async function POST(request: Request) {
 
 export async function PATCH(request: Request) {
   try {
-    const actor = actorFromRequest(request);
+    const actor = await getAdminActor();
     const body = (await request.json()) as Record<string, unknown>;
     const key = asManageKey(body.key);
+    if (key !== 'support') requireAdmin(actor);
     const table = MANAGE_TABLE[key];
 
     if (Array.isArray(body.order)) {
@@ -178,7 +180,7 @@ export async function PATCH(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
-    const actor = actorFromRequest(request);
+    const actor = await getAdminActor();
     requireAdmin(actor);
     const url = new URL(request.url);
     const key = asManageKey(url.searchParams.get('key'));

@@ -1,7 +1,9 @@
 'use client';
 
+import { useRef } from 'react';
 import { useImageEditor } from './ImageEditor';
 import Icon from './Icon';
+import { usePointerReorder } from './usePointerReorder';
 import type { Photo } from '@/lib/admin/types';
 
 export default function GalleryField({
@@ -18,6 +20,22 @@ export default function GalleryField({
   onChange: (photos: Photo[]) => void;
 }) {
   const { editImage } = useImageEditor();
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  const dnd = usePointerReorder({
+    enabled: photos.length > 1,
+    containerRef: gridRef,
+    onReorder: (fromId, toId) => {
+      const from = Number(fromId);
+      const to = Number(toId);
+      if (!Number.isInteger(from) || !Number.isInteger(to) || from === to) return;
+      if (from < 0 || to < 0 || from >= photos.length || to >= photos.length) return;
+      const next = photos.slice();
+      const [moved] = next.splice(from, 1);
+      next.splice(to, 0, moved);
+      onChange(next);
+    },
+  });
 
   const adjust = async (index: number) => {
     const result = await editImage({ img: photos[index], type: 'gallery', title, subtitle });
@@ -27,56 +45,46 @@ export default function GalleryField({
     onChange(next);
   };
 
-  const move = (index: number, direction: -1 | 1) => {
-    const target = index + direction;
-    if (target < 0 || target >= photos.length) return;
-    const next = photos.slice();
-    [next[index], next[target]] = [next[target], next[index]];
-    onChange(next);
-  };
-
   if (!photos.length) {
     return hideEmpty ? null : <div className="empty">No gallery photos yet.</div>;
   }
 
   return (
-    <div className="gal">
-      {photos.map((photo, index) => (
-        <div className="gi" key={index}>
-          <img src={photo.out} alt={photo.alt} />
-          <div>
-            <button
-              className="ibtn"
-              type="button"
-              aria-label="Move earlier"
-              disabled={!index}
-              onClick={() => move(index, -1)}
-            >
-              <Icon name="up" size={15} />
-            </button>
-            <button
-              className="ibtn"
-              type="button"
-              aria-label="Move later"
-              disabled={index >= photos.length - 1}
-              onClick={() => move(index, 1)}
-            >
-              <Icon name="down" size={15} />
-            </button>
-            <button className="ibtn" type="button" aria-label="Adjust photo" onClick={() => void adjust(index)}>
-              <Icon name="edit" size={15} />
-            </button>
-            <button
-              className="ibtn"
-              type="button"
-              aria-label="Remove photo"
-              onClick={() => onChange(photos.filter((_, position) => position !== index))}
-            >
-              <Icon name="trash" size={15} />
-            </button>
+    <div className="gal" ref={gridRef}>
+      {photos.map((photo, index) => {
+        const id = String(index);
+        return (
+          <div
+            className={`gi${dnd.dragId === id ? ' dragging' : ''}${dnd.overId === id ? ' over' : ''}`}
+            key={photo.id || `${photo.out.slice(0, 24)}-${index}`}
+            data-reorder-id={id}
+          >
+            <img src={photo.out} alt={photo.alt} draggable={false} />
+            <div>
+              <button
+                className="ibtn gi-drag"
+                type="button"
+                aria-label={`Drag to reorder photo ${index + 1}`}
+                title="Drag to reorder"
+                {...dnd.handleProps(id)}
+              >
+                <Icon name="drag" size={15} />
+              </button>
+              <button className="ibtn" type="button" aria-label="Adjust photo" onClick={() => void adjust(index)}>
+                <Icon name="edit" size={15} />
+              </button>
+              <button
+                className="ibtn"
+                type="button"
+                aria-label="Remove photo"
+                onClick={() => onChange(photos.filter((_, position) => position !== index))}
+              >
+                <Icon name="trash" size={15} />
+              </button>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

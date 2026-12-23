@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import EmergencyPopup from './EmergencyPopup';
 import { openEmergencyPopup } from './emergencyEvent';
+import { useLanguage } from './LanguageProvider';
 import styles from './layout.module.css';
 import {
   CONTACT_PERSON_TEL,
@@ -41,6 +42,17 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
       { label: 'Surgery', href: '/facilities#surgery' },
       { label: 'Maternity & Child Care', href: '/facilities#mother' },
       { label: 'Wards & Support Facilities', href: '/facilities#wards' },
+      { label: 'Call the hospital', href: HOSPITAL_TEL, icon: phoneIcon },
+      { label: 'Emergency', href: '', icon: sirenIcon, emergency: true },
+    ],
+  },
+  '/gallery': {
+    title: 'Menu',
+    items: [
+      { label: 'The Hospital', href: '/gallery#gallery-hospital' },
+      { label: 'Services', href: '/gallery#gallery-services' },
+      { label: 'Our Donors', href: '/gallery#gallery-our-donors' },
+      { label: 'Staff & Residences', href: '/gallery#gallery-staff-residences' },
       { label: 'Call the hospital', href: HOSPITAL_TEL, icon: phoneIcon },
       { label: 'Emergency', href: '', icon: sirenIcon, emergency: true },
     ],
@@ -89,6 +101,7 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
 
 export default function MobileMenu() {
   const pathname = usePathname();
+  const { t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -158,7 +171,7 @@ export default function MobileMenu() {
             openEmergencyPopup();
           }}
         >
-          {item.icon} {item.label}
+          {item.icon} {t.emergency}
         </button>
       );
     }
@@ -178,7 +191,7 @@ export default function MobileMenu() {
       <div className={styles.mobileFab}>
         {mobileMenuOpen ? (
           <div className={styles.mobileFabPanel} id="site-floating-menu" ref={panelRef}>
-            <div className={styles.mobileFabGroupTitle}>{items.title}</div>
+            <div className={styles.mobileFabGroupTitle}>{t.menu}</div>
             {items.items.map(renderItem)}
           </div>
         ) : null}
