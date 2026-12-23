@@ -32,7 +32,7 @@ const whyIcons = [
   </svg>,
 ];
 
-function SectionHead({ title }: { title: string }) {
+function SectionHead({ title, id }: { title: string; id?: string }) {
   return (
     <div
       style={{
@@ -44,7 +44,7 @@ function SectionHead({ title }: { title: string }) {
       }}
     >
       <span style={{ width: 30, height: 4, borderRadius: 2, background: '#06A88C' }} />
-      <h2 style={{ fontWeight: 600, fontSize: 33, margin: 0, color: '#1F3A34' }}>{title}</h2>
+      <h2 id={id} style={{ fontWeight: 600, fontSize: 33, margin: 0, color: '#1F3A34' }}>{title}</h2>
     </div>
   );
 }
@@ -144,6 +144,35 @@ export default function AboutView() {
             loading="lazy"/>
             </div>
             <div style={{ margin: '11px 2px 0', fontSize: 18, color: '#5A6A66' }}>Renovated Hospital Building in 2019</div>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.donorWall} aria-labelledby="valued-donors-heading">
+        <div className={styles.donorWallGrid}>
+          <div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className={styles.donorWallImage}
+              src="/images/mgrh-donor-board.jpg"
+              alt="Morarji Gokuldas Rural Hospital donor board"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <SectionHead title="Our Valued Donors" id="valued-donors-heading" />
+            <div className={styles.donorWallCopy}>
+              <p className="mgBodyText">
+                The continued support and generosity of our donors have played an important role in the development of
+                Morarji Gokuldas Rural Hospital. Their contributions have helped strengthen the hospital&apos;s
+                infrastructure, enhance medical facilities and extend quality healthcare to the community, free of
+                charge.
+              </p>
+              <p className="mgBodyText">
+                We express our sincere gratitude to all our donors for their trust, generosity and commitment to the
+                hospital&apos;s mission of making healthcare accessible to all.
+              </p>
+            </div>
           </div>
         </div>
       </section>

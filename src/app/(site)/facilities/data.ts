@@ -160,12 +160,6 @@ const sourceGroups: {
         name: 'Pharmacy',
         desc: 'Dispenses medicines at no cost to patients, often based on prescriptions from doctors within the hospital.',
       },
-      {
-        slot: 'p-additional',
-        src: '/images/photo-corridor.webp',
-        name: 'Additional Facilities',
-        desc: 'The hospital campus has doctors and other staff quarters to ensure that medical personnel are available during medical emergencies.\n\nMeals provided for staff and patients typically include breakfast, lunch, and dinner, as well as snacks and beverages throughout the day.\n\nAmbulance services are available round the clock, every day of the week for emergency medical situations.\n\nAutoclave Room dedicated to sterilizing medical equipment, instruments, and supplies. A special device that uses high pressure steam to eliminate bacteria, viruses, fungi, and spores, ensuring that all items are sterile and safe for patient use.',
-      },
     ],
   },
 ];

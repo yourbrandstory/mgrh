@@ -29,6 +29,7 @@ export interface PublicDoctor {
 export interface PublicGalleryImage {
   id: string;
   mediaId: string;
+  storagePath: string;
   url: string;
   caption: string;
   alt: string;
@@ -81,7 +82,6 @@ export interface PublicGalleryCategory {
 export interface PublicGalleryPhoto {
   id: string;
   categoryId: string;
-  categoryName: string;
   title: string;
   caption: string;
   alt: string;
@@ -304,6 +304,7 @@ async function loadFacilities(
         list.push({
           id: l.id,
           mediaId: l.media_id,
+          storagePath: l.media?.storage_path || '',
           url: mediaUrl(supabase, l.media?.storage_path) || '',
           caption: l.caption || '',
           alt: l.alt || '',
@@ -384,6 +385,7 @@ export async function getEvents(preview = false): Promise<ContentResult<PublicEv
         list.push({
           id: l.id,
           mediaId: l.media_id,
+          storagePath: l.media?.storage_path || '',
           url: mediaUrl(supabase, l.media?.storage_path) || '',
           caption: l.caption || '',
           alt: l.alt || '',
@@ -446,7 +448,7 @@ async function loadPublicGallery(): Promise<PublicGallery> {
     supabase.from('gallery_categories').select('id, name, sort_order').order('sort_order'),
     supabase
       .from('gallery_photos')
-      .select('id, category_id, title, caption, alt, sort_order, category:gallery_categories(name), media:media(storage_path)')
+      .select('id, category_id, title, caption, alt, sort_order, media:media(storage_path)')
       .eq('status', 'published')
       .order('sort_order'),
   ]);
@@ -462,7 +464,6 @@ async function loadPublicGallery(): Promise<PublicGallery> {
     photos: (photosResult.data || []).map((row) => ({
       id: row.id,
       categoryId: row.category_id,
-      categoryName: one(row.category)?.name || '',
       title: row.title || '',
       caption: row.caption || '',
       alt: row.alt || '',

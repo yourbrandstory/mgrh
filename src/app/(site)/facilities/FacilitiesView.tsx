@@ -142,50 +142,6 @@ function GroupSection({ group }: { group: FacilityGroup }) {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 34 }}>
           {group.items.map((f) => {
-            if (f.slot === 'p-additional') {
-              const shot = f.shots.find((item) => item.src);
-              return (
-                <div key={f.slot} data-equal-row className={styles.itemGrid} style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-                  <div style={{ maxWidth: 900 }}>
-                    <h3 style={{ fontWeight: 600, fontSize: 24, margin: '0 0 10px', color: '#1F3A34', lineHeight: 1.26 }}>
-                      {f.name}
-                    </h3>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                      {f.paras.map((para, i) => (
-                        <p key={i} className="mgBodyText" style={{ margin: 0 }}>
-                          {para}
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-                  <div
-                    style={{
-                      position: 'relative',
-                      width: '100%',
-                      maxWidth: 860,
-                      aspectRatio: '16 / 9',
-                      overflow: 'hidden',
-                      borderRadius: 12,
-                      background: '#eef3f1',
-                    }}
-                  >
-                    {shot ? (
-                      <Image
-                        src={shot.src}
-                        alt={shot.label}
-                        fill
-                        sizes="(max-width: 1023px) calc(100vw - 32px), 860px"
-                        className={styles.shotImage}
-                        loading="lazy"
-                        decoding="async"
-                        style={{ objectPosition: 'center' }}
-                      />
-                    ) : null}
-                  </div>
-                </div>
-              );
-            }
-
             return (
               <div
                 key={f.slot}

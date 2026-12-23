@@ -7,6 +7,37 @@
   scroll-margin-top: var(--about-section-offset, 200px) !important;
 }
 
+.donorWall {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 44px var(--page-pad) 52px;
+}
+
+.donorWallGrid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 48px;
+}
+
+.donorWallImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.donorWallCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.donorWallCopy p {
+  margin: 0;
+}
+
 .readMoreBtn {
   align-self: flex-start;
   display: inline-flex;
@@ -98,8 +129,13 @@
 
   .whoGrid,
   .vmGrid,
-  .locationGrid {
+  .locationGrid,
+  .donorWallGrid {
     grid-template-columns: 1fr !important;
+  }
+
+  .donorWallGrid {
+    gap: 28px;
   }
 
   .whoGrid {
