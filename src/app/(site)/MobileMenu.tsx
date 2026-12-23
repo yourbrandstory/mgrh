@@ -45,6 +45,17 @@ const routeFabItems: Record<string, { title: string; items: FabItem[] }> = {
       { label: 'Emergency', href: '', icon: sirenIcon, emergency: true },
     ],
   },
+  '/gallery': {
+    title: 'Menu',
+    items: [
+      { label: 'The Hospital', href: '/gallery#gallery-hospital' },
+      { label: 'Services', href: '/gallery#gallery-services' },
+      { label: 'Our Donors', href: '/gallery#gallery-our-donors' },
+      { label: 'Staff & Residences', href: '/gallery#gallery-staff-residences' },
+      { label: 'Call the hospital', href: HOSPITAL_TEL, icon: phoneIcon },
+      { label: 'Emergency', href: '', icon: sirenIcon, emergency: true },
+    ],
+  },
   '/doctors': {
     title: 'Menu',
     items: [

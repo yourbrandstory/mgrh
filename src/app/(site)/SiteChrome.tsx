@@ -108,7 +108,7 @@ function TopBand({ pathname }: { pathname: string }) {
     );
   }
 
-  const compact = pathname === '/' || pathname === '/support' || pathname === '/programmes' || pathname === '/facilities';
+  const compact = pathname === '/' || pathname === '/support' || pathname === '/programmes' || pathname === '/facilities' || pathname === '/gallery';
   const isFacilities = pathname === '/' || pathname === '/facilities';
 
   return (

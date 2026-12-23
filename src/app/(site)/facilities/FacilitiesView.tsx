@@ -6,6 +6,7 @@ import styles from './facilities.module.css';
 import FacilitiesBackToTop from './FacilitiesBackToTop';
 import FacilitiesJumpBar, { type FacilitiesJump } from './FacilitiesJumpBar';
 import FacilitiesLaunchNotice from './FacilitiesLaunchNotice';
+import FacilitiesGroupHeading from './FacilitiesGroupHeading';
 import DragMarquee from '@/components/DragMarquee';
 
 const MAX_W = 1800;
@@ -122,24 +123,7 @@ function GroupSection({ group }: { group: FacilityGroup }) {
   return (
     <section id={group.id} data-sec={group.id} className={styles.anchorSection} style={{ background: group.bg }}>
       <div style={{ maxWidth: MAX_W, margin: '0 auto', padding: '40px var(--page-pad) 44px' }}>
-        <div
-          className={styles.groupBand}
-          style={{
-            background: group.bandBg,
-            borderLeft: '6px solid #06A88C',
-            borderRadius: 14,
-            padding: '24px 30px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 26,
-            marginBottom: 34,
-            flexWrap: 'wrap',
-          }}
-        >
-          <h2 style={{ fontWeight: 600, fontSize: 27, margin: 0, color: '#12564C' }}>{group.title}</h2>
-          <p className="mgBodyText" style={{ margin: 0, maxWidth: 560 }}>{group.blurb}</p>
-        </div>
+        <FacilitiesGroupHeading title={group.title} blurb={group.blurb} bandBg={group.bandBg} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 34 }}>
           {group.items.map((f) => {
             return (
