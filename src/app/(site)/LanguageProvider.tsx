@@ -2,21 +2,11 @@
 
 import {
   createContext,
-  useCallback,
   useContext,
-  useEffect,
-  useMemo,
-  useState,
   type ReactNode,
 } from 'react';
 
 export type SiteLang = 'en' | 'mr' | 'hi';
-
-export const LANGUAGE_OPTIONS: { code: SiteLang; label: string; nativeLabel: string }[] = [
-  { code: 'en', label: 'English', nativeLabel: 'English' },
-  { code: 'mr', label: 'Marathi', nativeLabel: 'मराठी' },
-  { code: 'hi', label: 'Hindi', nativeLabel: 'हिंदी' },
-];
 
 export interface SiteTranslations {
   nav: Record<string, string>;
@@ -85,61 +75,23 @@ const TRANSLATIONS: Record<SiteLang, SiteTranslations> = {
   },
 };
 
-const STORAGE_KEY = 'mgrh-lang';
-
-function isSiteLang(value: string | null): value is SiteLang {
-  return value === 'en' || value === 'mr' || value === 'hi';
-}
-
 interface LanguageContextValue {
-  lang: SiteLang;
-  setLang: (next: SiteLang) => void;
   t: SiteTranslations;
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
-  lang: 'en',
-  setLang: () => undefined,
   t: TRANSLATIONS.en,
 });
+const ENGLISH_LANGUAGE_CONTEXT: LanguageContextValue = { t: TRANSLATIONS.en };
 
 export function useLanguage() {
   return useContext(LanguageContext);
 }
 
 export default function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<SiteLang>('en');
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (isSiteLang(saved)) {
-        setLangState(saved);
-        document.documentElement.lang = saved;
-      }
-    } catch {
-      /* ignore storage errors */
-    }
-  }, []);
-
-  const setLang = useCallback((next: SiteLang) => {
-    setLangState(next);
-    document.documentElement.lang = next;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      /* ignore storage errors */
-    }
-  }, []);
-
-  const value = useMemo<LanguageContextValue>(
-    () => ({
-      lang,
-      setLang,
-      t: TRANSLATIONS[lang],
-    }),
-    [lang, setLang],
+  return (
+    <LanguageContext.Provider value={ENGLISH_LANGUAGE_CONTEXT}>
+      {children}
+    </LanguageContext.Provider>
   );
-
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }

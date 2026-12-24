@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { openEmergencyPopup } from './emergencyEvent';
-import { LANGUAGE_OPTIONS, useLanguage, type SiteLang } from './LanguageProvider';
+import { useLanguage } from './LanguageProvider';
 import styles from './layout.module.css';
 import {
   ADDRESS_LINE,
@@ -144,7 +144,7 @@ function TopBand({ pathname }: { pathname: string }) {
 
 function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { lang, setLang, t } = useLanguage();
+  const { t } = useLanguage();
   const variantA = pathname === '/emergency' || pathname === '/contact' || pathname === '/';
   const activeColor = variantA ? '#0A8E7B' : '#06A88C';
 
@@ -259,24 +259,6 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
               );
             })}
           </div>
-          <label className={styles.langWrap} aria-label={t.language}>
-            <svg width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <circle cx={12} cy={12} r={9.5} />
-              <path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19" />
-            </svg>
-            <select
-              className={styles.langSelect}
-              aria-label={t.language}
-              value={lang}
-              onChange={(event) => setLang(event.target.value as SiteLang)}
-            >
-              {LANGUAGE_OPTIONS.map((opt) => (
-                <option key={opt.code} value={opt.code}>
-                  {opt.nativeLabel}
-                </option>
-              ))}
-            </select>
-          </label>
           <button
             type="button"
             className={`site-emergency-hover mgButton ${styles.emergencyBtn}`}
@@ -307,19 +289,6 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
       </div>
       {menuOpen ? (
         <div id="site-mobile-nav" className={styles.mobilePanel}>
-          <div className={styles.mobileLangRow} role="group" aria-label={t.language}>
-            {LANGUAGE_OPTIONS.map((opt) => (
-              <button
-                key={opt.code}
-                type="button"
-                className={`${styles.mobileLangBtn} ${lang === opt.code ? styles.mobileLangBtnActive : ''}`}
-                aria-pressed={lang === opt.code}
-                onClick={() => setLang(opt.code)}
-              >
-                {opt.nativeLabel}
-              </button>
-            ))}
-          </div>
           {NAV_LINKS.map((item) => {
             const isActive = item.href === pathname;
             return (
