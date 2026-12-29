@@ -588,7 +588,7 @@ export default function HomeView() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
               <a
                 href={HOSPITAL_TEL}
-                className={`mgButton ${styles.emergencyCall}`}
+                className={`mgButton ${styles.emergencyCall} notranslate`}
                 style={{ background: '#E1332A', color: '#fff' }}
               >
                 {HOSPITAL_PHONE}
@@ -634,12 +634,17 @@ export default function HomeView() {
                   <span style={{ fontSize: 15.5, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#0B7F73' }}>
                     {r.label}
                   </span>
-                  <span style={{ fontSize: 19.5, lineHeight: 1.5, color: '#23423B' }}>{r.value}</span>
+                  <span
+                    className={r.label === 'Telephone' || r.label === 'Email' ? 'notranslate' : undefined}
+                    style={{ fontSize: 19.5, lineHeight: 1.5, color: '#23423B' }}
+                  >
+                    {r.value}
+                  </span>
                 </div>
               ))}
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'center' }}>
-              <a href={HOSPITAL_TEL} className={`mgButton ${styles.reachPhone}`} style={{ background: '#0A8E7B', color: '#ffffff' }}>
+              <a href={HOSPITAL_TEL} className={`mgButton ${styles.reachPhone} notranslate`} style={{ background: '#0A8E7B', color: '#ffffff' }}>
                 <svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth={2.1} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v3a1 1 0 0 1-1 1A16 16 0 0 1 3 5a1 1 0 0 1 1-1Z" />
                 </svg>

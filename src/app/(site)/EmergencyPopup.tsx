@@ -75,7 +75,7 @@ export default function EmergencyPopup() {
             ))}
           </div>
           <div className={styles.footerRow}>
-            <a href={HOSPITAL_TEL} className={`mgButton ${styles.helpButton}`}>{HOSPITAL_PHONE}</a>
+            <a href={HOSPITAL_TEL} className={`mgButton ${styles.helpButton} notranslate`}>{HOSPITAL_PHONE}</a>
             <span className={styles.address}>Mahabaleshwar - Medha Road, Satara – 412 806</span>
           </div>
         </div>

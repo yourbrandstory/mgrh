@@ -292,7 +292,7 @@ export default function FacilitiesView({
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
             <a
               href={HOSPITAL_TEL}
-              className={`mgButton ${styles.callBtn}`}
+              className={`mgButton ${styles.callBtn} notranslate`}
               style={{ background: '#ffffff', color: '#0B6558' }}
             >
               {HOSPITAL_PHONE}

@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { introFacts } from './data';
 import ProgrammeGroups from './ProgrammeGroups';
 import { HOSPITAL_PHONE, HOSPITAL_TEL } from '../siteChromeShared';
+import ProgrammesLabel from '../ProgrammesLabel';
 import WhatsAppButton from '../WhatsAppButton';
 import styles from './programmes.module.css';
 
@@ -59,7 +60,7 @@ export default function ProgrammesPage() {
           <div className="siteBannerKicker" style={{ display: 'flex', alignItems: 'center', gap: 9, letterSpacing: '0.12em', fontWeight: 500, textTransform: 'uppercase', color: 'rgba(255,255,255,0.72)', marginBottom: 12, flexWrap: 'wrap' }}>
             <span style={{ cursor: 'pointer' }}>Home</span>
             <span style={{ opacity: 0.5 }}>/</span>
-            <span style={{ color: 'rgba(255,255,255,0.6)' }}>Programmes</span>
+            <span style={{ color: 'rgba(255,255,255,0.6)' }}><ProgrammesLabel /></span>
           </div>
           <div style={{ maxWidth: 640 }}>
             <div className="siteBannerKicker" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', color: '#EAF7F4', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '7px 15px', borderRadius: 999 }}>

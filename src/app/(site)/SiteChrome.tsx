@@ -5,6 +5,8 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { openEmergencyPopup } from './emergencyEvent';
+import { GTranslateMobileSelect } from './GTranslate';
+import ProgrammesLabel from './ProgrammesLabel';
 import { useLanguage } from './LanguageProvider';
 import styles from './layout.module.css';
 import {
@@ -79,7 +81,7 @@ function TopBand({ pathname }: { pathname: string }) {
           <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#FFFFFF', animation: 'mgBlink 1.4s ease-in-out infinite' }} />
           Casualty ward open 24 hours · no appointment, no queue, no payment
         </span>
-        <a href={EMERGENCY_HELPLINE_HREF} className={styles.bandPhone} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: '#FFFFFF', fontWeight: 700, textDecoration: 'none' }}>
+        <a href={EMERGENCY_HELPLINE_HREF} className={`${styles.bandPhone} notranslate`} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: '#FFFFFF', fontWeight: 700, textDecoration: 'none' }}>
           {alertBandPhoneIcon}
           {EMERGENCY_HELPLINE}
         </a>
@@ -101,9 +103,9 @@ function TopBand({ pathname }: { pathname: string }) {
           </span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, color: '#FFFFFF', fontWeight: 600 }}>
             {phoneFilledIcon}
-            <a href={HOSPITAL_TEL} className={styles.bandPhone} style={{ color: '#FFFFFF', textDecoration: 'none' }}>{HOSPITAL_PHONE}</a>
+            <a href={HOSPITAL_TEL} className={`${styles.bandPhone} notranslate`} style={{ color: '#FFFFFF', textDecoration: 'none' }}>{HOSPITAL_PHONE}</a>
           </span>
-          <a className={styles.bandSecondary} href="https://www.mgrh-mahabaleshwar.org" style={{ color: '#F0FAFB', textDecoration: 'none' }}>www.mgrh-mahabaleshwar.org</a>
+          <a className={`${styles.bandSecondary} notranslate`} href="https://www.mgrh-mahabaleshwar.org" style={{ color: '#F0FAFB', textDecoration: 'none' }}>www.mgrh-mahabaleshwar.org</a>
         </div>
       </BandShell>
     );
@@ -131,11 +133,11 @@ function TopBand({ pathname }: { pathname: string }) {
       <div className={styles.bandRight} style={{ display: 'flex', alignItems: 'center', gap: 24, flexWrap: 'wrap' }}>
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 9, color: '#FFFFFF', fontWeight: 600 }}>
           {isFacilities ? phoneFilledIcon : phoneIcon}
-          <a href={HOSPITAL_TEL} className={styles.bandPhone} style={{ color: '#FFFFFF', textDecoration: 'none' }}>{HOSPITAL_PHONE}</a>
+          <a href={HOSPITAL_TEL} className={`${styles.bandPhone} notranslate`} style={{ color: '#FFFFFF', textDecoration: 'none' }}>{HOSPITAL_PHONE}</a>
         </span>
         <span className={styles.bandSecondary} style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
           {mailIcon}
-          <a href={`mailto:${EMAIL_TEXT}`} style={{ color: '#F0FAFB', textDecoration: 'none' }}>{EMAIL_TEXT}</a>
+          <a href={`mailto:${EMAIL_TEXT}`} className="notranslate" style={{ color: '#F0FAFB', textDecoration: 'none' }}>{EMAIL_TEXT}</a>
         </span>
       </div>
     </BandShell>
@@ -224,10 +226,10 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
   return (
     <header style={{ position: 'sticky', top: 0, zIndex: 60, background: '#FFFFFF', borderBottom: `1px solid ${variantA ? '#E0EDE9' : BORDER_LINE}` }}>
       <div className={styles.headerRow} style={{ maxWidth: 1800, margin: '0 auto', padding: '14px var(--page-pad)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 24 }}>
-        <Link href="/" className={styles.logoLink} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto', padding: 0, lineHeight: 0 }} aria-label={`${hospitalName} — home`}>
+        <Link href="/" className={`${styles.logoLink} notranslate`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto', padding: 0, lineHeight: 0 }} aria-label={`${hospitalName} — home`}>
           <Image src="/images/mgrh-logo-tight.webp"
             width={186}
-            height={188} alt={hospitalName} className={styles.logo} style={{
+            height={188} alt={hospitalName} className={`${styles.logo} notranslate`} style={{
   height: 72,
   width: 'auto',
   display: 'block',
@@ -254,11 +256,12 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
                     textDecoration: 'none',
                   }}
                 >
-                  {t.nav[item.href] || item.label}
+                  {item.href === '/programmes' ? <ProgrammesLabel /> : t.nav[item.href] || item.label}
                 </Link>
               );
             })}
           </div>
+          <div className={`gtranslate_wrapper notranslate ${styles.gtDesktopWrap}`} />
           <button
             type="button"
             className={`site-emergency-hover mgButton ${styles.emergencyBtn}`}
@@ -289,6 +292,7 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
       </div>
       {menuOpen ? (
         <div id="site-mobile-nav" className={styles.mobilePanel}>
+          <GTranslateMobileSelect onChanged={() => setMenuOpen(false)} />
           {NAV_LINKS.map((item) => {
             const isActive = item.href === pathname;
             return (
@@ -298,7 +302,7 @@ function SiteHeader({ pathname, hospitalName }: { pathname: string; hospitalName
                 className={`${styles.mobileLink} ${isActive ? styles.mobileLinkActive : ''}`}
                 onClick={() => setMenuOpen(false)}
               >
-                {t.nav[item.href] || item.label}
+                {item.href === '/programmes' ? <ProgrammesLabel /> : t.nav[item.href] || item.label}
               </Link>
             );
           })}

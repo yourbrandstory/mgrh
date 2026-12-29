@@ -121,7 +121,7 @@ export default function ContactPage() {
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
                         <a
                           href={HOSPITAL_TEL}
-                          className={`mgButton ${styles.callButton}`}
+                          className={`mgButton ${styles.callButton} notranslate`}
                           style={{ background: '#0A8E7B', color: '#ffffff' }}
                         >
                           {d.value}
@@ -129,7 +129,12 @@ export default function ContactPage() {
                         <WhatsAppButton />
                       </div>
                     ) : (
-                      <div className={styles.detailValue} style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}>{d.value}</div>
+                      <div
+                        className={`${styles.detailValue}${d.label === 'Email' || d.label === 'Website' ? ' notranslate' : ''}`}
+                        style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}
+                      >
+                        {d.value}
+                      </div>
                     )}
                     {d.mobile ? (
                       <>
@@ -137,7 +142,7 @@ export default function ContactPage() {
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', marginTop: 8 }}>
                           <a
                             href={`tel:${d.mobile.replace(/\s/g, '')}`}
-                            className={`${styles.detailValue} ${styles.contactMobile}`}
+                            className={`${styles.detailValue} ${styles.contactMobile} notranslate`}
                             style={{ lineHeight: 1.55, color: '#23423B' }}
                           >
                             M : {d.mobile}
@@ -146,7 +151,14 @@ export default function ContactPage() {
                         </div>
                       </>
                     ) : (
-                      d.hasExtra ? <div className={styles.detailValue} style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}>{d.extra}</div> : null
+                      d.hasExtra ? (
+                        <div
+                          className={`${styles.detailValue}${d.label === 'Email' ? ' notranslate' : ''}`}
+                          style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}
+                        >
+                          {d.extra}
+                        </div>
+                      ) : null
                     )}
                   </div>
                 </div>
