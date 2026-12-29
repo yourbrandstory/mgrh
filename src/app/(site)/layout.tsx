@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { navItems, settings } from '@/data/siteContent';
 import GlobalReveal from './GlobalReveal';
+import GTranslate from './GTranslate';
 import HashAnchorFix from './HashAnchorFix';
 import LanguageProvider from './LanguageProvider';
 import LoadingScreen from './LoadingScreen';
 import SmoothScroll from './SmoothScroll';
 import styles from './layout.module.css';
 import MobileMenu from './MobileMenu';
+import ProgrammesLabel from './ProgrammesLabel';
 import SiteChrome from './SiteChrome';
 import { FONT, FOOTER_COLOR, FOOTER_GRADIENT, INK } from './siteChromeShared';
 
@@ -29,7 +31,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 <img
                   src="/images/mgrh-logo-white.webp"
                   alt={settings.hospital_name}
-                  className={styles.footerLogo}
+                  className={`${styles.footerLogo} notranslate`}
                   width={120}
                   height={114}
                   loading="lazy"
@@ -54,7 +56,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                 <div style={{ fontWeight: 600, fontSize: 16, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#C7EDE6', marginBottom: 16 }}>Explore</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   {visibleNavItems.slice(1).map((item) => (
-                    <Link key={item.href} href={item.href} className={styles.footerLink} style={{ fontSize: '18.5px', color: '#EAF7F4', textDecoration: 'none' }}>{item.label}</Link>
+                    <Link key={item.href} href={item.href} className={styles.footerLink} style={{ fontSize: '18.5px', color: '#EAF7F4', textDecoration: 'none' }}>
+                      {item.href === '/programmes' ? <ProgrammesLabel /> : item.label}
+                    </Link>
                   ))}
                 </div>
               </div>
@@ -73,11 +77,12 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
                   Your Brand&rsquo;s Story
                 </a>
               </span>
-              <a href={`mailto:${settings.email}`} className={styles.footerMail} style={{ color: '#D3EDE8', textDecoration: 'none' }}>{settings.email}</a>
+              <a href={`mailto:${settings.email}`} className={`${styles.footerMail} notranslate`} style={{ color: '#D3EDE8', textDecoration: 'none' }}>{settings.email}</a>
             </div>
           </div>
         </footer>
 
+        <GTranslate />
         <MobileMenu />
         <GlobalReveal />
         <HashAnchorFix />

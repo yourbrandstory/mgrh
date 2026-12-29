@@ -7,6 +7,58 @@
   width: auto;
   display: block;
 }
+.gtDesktopWrap {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+}
+.gtDesktopWrap :global(select) {
+  height: 40px;
+  padding: 0 12px;
+  border: 1.5px solid #cfe4df;
+  border-radius: 999px;
+  background: #f5fbf9;
+  color: #16413a;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+.gtDesktopWrap :global(select:hover),
+.gtDesktopWrap :global(select:focus-visible) {
+  border-color: #0a8e7b;
+}
+.gtMobileRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid #eef3f1;
+}
+.gtMobileLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #16413a;
+}
+.gtMobileSelect {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid #d5e7e3;
+  border-radius: 999px;
+  background: #f6fbfa;
+  color: #23423b;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
 .menuBtn {
   display: none;
 }
@@ -30,6 +82,19 @@
   }
   .navLinks {
     display: none !important;
+  }
+  /* Keep the live GTranslate widget mounted for the mobile menu mirror. */
+  .gtDesktopWrap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    pointer-events: none;
   }
   .emergencyBtn {
     margin-left: 0 !important;

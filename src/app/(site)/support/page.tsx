@@ -91,7 +91,7 @@ export default function SupportPage() {
               ))}
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', marginTop: 'auto' }}>
-              <a href={HOSPITAL_TEL} className="mgButton" style={{ background: '#06A88C', color: '#FFFFFF' }}>{HOSPITAL_PHONE}</a>
+              <a href={HOSPITAL_TEL} className="mgButton notranslate" style={{ background: '#06A88C', color: '#FFFFFF' }}>{HOSPITAL_PHONE}</a>
               <WhatsAppButton />
             </div>
           </div>
@@ -99,7 +99,7 @@ export default function SupportPage() {
             <h3 style={{ fontWeight: 600, fontSize: 22, margin: '0 0 10px', color: '#1F3A34' }}>Not sure how you can help?</h3>
             <p style={{ margin: '0 0 18px', fontSize: '18.5px', lineHeight: 1.6, color: '#5A6A66' }}>Call the hospital office and ask what is needed this month. It may be a donation, a few hours at a camp, or equipment the wards are waiting on.</p>
             <p style={{ margin: '0 0 24px', fontSize: 17, lineHeight: 1.6, color: '#6A7A76' }}>Donations to the hospital are eligible for tax exemption under Section 80G of the Income Tax Act. A receipt and exemption certificate are issued for every contribution.</p>
-            <a href={HOSPITAL_TEL} className="mgButton" style={{ background: '#06A88C', color: '#FFFFFF', marginTop: 'auto', alignSelf: 'flex-start' }}>{HOSPITAL_PHONE}</a>
+            <a href={HOSPITAL_TEL} className="mgButton notranslate" style={{ background: '#06A88C', color: '#FFFFFF', marginTop: 'auto', alignSelf: 'flex-start' }}>{HOSPITAL_PHONE}</a>
           </div>
         </div>
       </SupportUsReveal>
