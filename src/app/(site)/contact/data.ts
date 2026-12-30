@@ -28,17 +28,10 @@ export const contactDetails: ContactDetail[] = [
   },
   {
     label: 'Email',
-    value: 'E: info@mgrh-mahabaleshwar.org',
-    extra: 'msmshwar@gmail.com',
-    hasExtra: true,
-    icon: 'mail',
-  },
-  {
-    label: 'Website',
-    value: 'www.mgrh-mahabaleshwar.org',
+    value: 'info@mgrh-mahabaleshwar.org',
     extra: '',
     hasExtra: false,
-    icon: 'website',
+    icon: 'mail',
   },
   {
     label: 'Contact Person',
