@@ -128,9 +128,17 @@ export default function ContactPage() {
                         </a>
                         <WhatsAppButton />
                       </div>
+                    ) : d.label === 'Email' ? (
+                      <a
+                        href={`mailto:${d.value}`}
+                        className={`${styles.detailValue} notranslate`}
+                        style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B', textDecoration: 'none' }}
+                      >
+                        {d.value}
+                      </a>
                     ) : (
                       <div
-                        className={`${styles.detailValue}${d.label === 'Email' || d.label === 'Website' ? ' notranslate' : ''}`}
+                        className={`${styles.detailValue}${d.label === 'Website' ? ' notranslate' : ''}`}
                         style={{ fontSize: 21, lineHeight: 1.55, color: '#23423B' }}
                       >
                         {d.value}
